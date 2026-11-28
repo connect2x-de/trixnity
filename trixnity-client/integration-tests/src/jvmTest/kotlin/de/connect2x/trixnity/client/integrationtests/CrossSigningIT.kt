@@ -36,11 +36,9 @@ import de.connect2x.trixnity.crypto.key.DeviceTrustLevel
 import de.connect2x.trixnity.crypto.key.DeviceTrustLevel.NotCrossSigned
 import de.connect2x.trixnity.crypto.key.UserTrustLevel.CrossSigned
 import de.connect2x.trixnity.crypto.key.UserTrustLevel.NotAllDevicesCrossSigned
-import de.connect2x.trixnity.test.utils.TrixnityBaseTest
 import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
-import io.ktor.http.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.filterIsInstance
@@ -48,15 +46,12 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.jetbrains.exposed.v1.r2dbc.R2dbcDatabase
-import org.testcontainers.junit.jupiter.Container
-import org.testcontainers.junit.jupiter.Testcontainers
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.time.Duration.Companion.seconds
 
-@Testcontainers
-class CrossSigningIT : TrixnityBaseTest() {
+class CrossSigningIT : SynapseTest() {
 
     private lateinit var client1: MatrixClient
     private lateinit var client2: MatrixClient
@@ -66,16 +61,9 @@ class CrossSigningIT : TrixnityBaseTest() {
     private lateinit var database3: R2dbcDatabase
     private val password = "user$1passw0rd"
 
-    @Container
-    val synapseDocker = synapseDocker()
-
     @BeforeTest
     fun beforeEach(): Unit = runBlocking {
-        val baseUrl = URLBuilder(
-            protocol = URLProtocol.HTTP,
-            host = synapseDocker.host,
-            port = synapseDocker.firstMappedPort
-        ).build()
+        val baseUrl = SynapseServers.standard
         database1 = newDatabase()
         database2 = newDatabase()
         database3 = newDatabase()
@@ -88,7 +76,7 @@ class CrossSigningIT : TrixnityBaseTest() {
             mediaStoreModule = MediaStoreModule.inMemory(),
             cryptoDriverModule = CryptoDriverModule.vodozemac(),
             authProviderData = MatrixClientAuthProviderData.classicLoginWith(baseUrl) {
-                it.register("user1", password)
+                it.register(username("user1"), password)
             }.getOrThrow(),
             configuration = {
                 name = "client1"
@@ -100,7 +88,7 @@ class CrossSigningIT : TrixnityBaseTest() {
             cryptoDriverModule = CryptoDriverModule.vodozemac(),
             authProviderData = MatrixClientAuthProviderData.classicLogin(
                 baseUrl = baseUrl,
-                identifier = IdentifierType.User("user1"),
+                identifier = IdentifierType.User(username("user1")),
                 password = password,
             ).getOrThrow(),
             configuration = {
@@ -112,7 +100,7 @@ class CrossSigningIT : TrixnityBaseTest() {
             mediaStoreModule = MediaStoreModule.inMemory(),
             cryptoDriverModule = CryptoDriverModule.vodozemac(),
             authProviderData = MatrixClientAuthProviderData.classicLoginWith(baseUrl) {
-                it.register("user3", password)
+                it.register(username("user3"), password)
             }.getOrThrow(),
             configuration = {
                 name = "client3"
@@ -355,7 +343,7 @@ class CrossSigningIT : TrixnityBaseTest() {
                 client1.key.bootstrapCrossSigning().also {
                     it.result.getOrThrow()
                         .shouldBeInstanceOf<UIA.Step<Unit>>()
-                        .authenticate(AuthenticationRequest.Password(IdentifierType.User("user1"), password))
+                        .authenticate(AuthenticationRequest.Password(IdentifierType.User(username("user1")), password))
                         .getOrThrow()
                         .shouldBeInstanceOf<UIA.Success<Unit>>()
                 }

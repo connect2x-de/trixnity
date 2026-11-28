@@ -15,10 +15,8 @@ import de.connect2x.trixnity.core.model.events.m.room.HistoryVisibilityEventCont
 import de.connect2x.trixnity.core.model.events.m.room.Membership.INVITE
 import de.connect2x.trixnity.core.model.events.m.room.Membership.JOIN
 import de.connect2x.trixnity.core.model.events.m.room.RoomMessageEventContent
-import de.connect2x.trixnity.test.utils.TrixnityBaseTest
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
-import io.ktor.http.*
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -27,28 +25,17 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
-import org.testcontainers.junit.jupiter.Container
-import org.testcontainers.junit.jupiter.Testcontainers
 
-@Testcontainers
-class HistoricKeyShareIT : TrixnityBaseTest() {
+class HistoricKeyShareIT : SynapseTest() {
 
     private lateinit var startedClient1: StartedClient
     private lateinit var startedClient2: StartedClient
 
-    @Container val synapseDocker = synapseDocker()
-
     @BeforeTest
     fun beforeEach(): Unit = runBlocking {
-        val baseUrl =
-            URLBuilder(
-                    protocol = URLProtocol.HTTP,
-                    host = synapseDocker.host,
-                    port = synapseDocker.firstMappedPort,
-                )
-                .build()
-        startedClient1 = registerAndStartClient("client1", "user1", baseUrl, RepositoriesModule.exposed(newDatabase()))
-        startedClient2 = registerAndStartClient("client2", "user2", baseUrl, RepositoriesModule.exposed(newDatabase()))
+        val baseUrl = SynapseServers.standard
+        startedClient1 = registerAndStartClient("client1", username("user1"), baseUrl, RepositoriesModule.exposed(newDatabase()))
+        startedClient2 = registerAndStartClient("client2", username("user2"), baseUrl, RepositoriesModule.exposed(newDatabase()))
     }
 
     @AfterTest

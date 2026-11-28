@@ -18,7 +18,6 @@ import de.connect2x.trixnity.core.model.events.m.room.Membership
 import de.connect2x.trixnity.core.model.events.m.rtc.CallRtcApplication
 import de.connect2x.trixnity.core.model.events.m.rtc.RtcMemberEventContent
 import de.connect2x.trixnity.core.model.events.m.rtc.RtcMemberId
-import de.connect2x.trixnity.test.utils.TrixnityBaseTest
 import io.ktor.http.*
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
@@ -30,35 +29,24 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
-import org.testcontainers.junit.jupiter.Container
-import org.testcontainers.junit.jupiter.Testcontainers
 
-@Testcontainers
 @MSC3814
-class StickyEventsIT : TrixnityBaseTest() {
+class StickyEventsIT : SynapseTest() {
     private lateinit var startedClient1: StartedClient
     private lateinit var startedClient2: StartedClient
 
     private val scope = CoroutineScope(Dispatchers.Default)
-
-    @Container val synapseDocker = synapseDocker()
 
     lateinit var baseUrl: Url
 
     @OptIn(MSC4354::class)
     @BeforeTest
     fun beforeEach(): Unit = runBlocking {
-        baseUrl =
-            URLBuilder(
-                    protocol = URLProtocol.HTTP,
-                    host = synapseDocker.host,
-                    port = synapseDocker.firstMappedPort,
-                )
-                .build()
+        baseUrl = SynapseServers.standard
         startedClient1 =
             registerAndStartClient(
                 "client1",
-                "user1",
+                username("user1"),
                 baseUrl,
                 RepositoriesModule.exposed(newDatabase()),
             ) {
@@ -67,7 +55,7 @@ class StickyEventsIT : TrixnityBaseTest() {
         startedClient2 =
             registerAndStartClient(
                 "client2",
-                "user2",
+                username("user2"),
                 baseUrl,
                 RepositoriesModule.exposed(newDatabase()),
             ) {

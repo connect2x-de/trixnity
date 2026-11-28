@@ -9,41 +9,30 @@ import de.connect2x.trixnity.clientserverapi.client.UIA
 import de.connect2x.trixnity.clientserverapi.model.authentication.IdentifierType.User
 import de.connect2x.trixnity.clientserverapi.model.uia.AuthenticationRequest.Password
 import de.connect2x.trixnity.core.model.events.m.room.RoomMessageEventContent
-import de.connect2x.trixnity.test.utils.TrixnityBaseTest
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
-import io.ktor.http.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
-import org.testcontainers.junit.jupiter.Testcontainers
 import kotlin.test.Test
 import kotlin.time.Duration.Companion.seconds
 
-@Testcontainers
-class LogoutIT : TrixnityBaseTest() {
+class LogoutIT : SynapseTest() {
 
     @Test
     fun shouldLogoutOnDeviceDeletion(): Unit = runBlocking(Dispatchers.Default) {
         withTimeout(30.seconds) {
-            val synapseDocker = synapseDocker()
-            synapseDocker.start()
-
-            fun getBaseUrl() = URLBuilder(
-                protocol = URLProtocol.HTTP,
-                host = synapseDocker.host,
-                port = synapseDocker.firstMappedPort
-            ).build()
+            val baseUrl = SynapseServers.standard
 
             val startedClient1 = registerAndStartClient(
-                "client1", "user1", getBaseUrl(),
+                "client1", username("user1"), baseUrl,
                 RepositoriesModule.exposed(newDatabase())
             )
             val startedClient2 =
-                startClient("client2", "user1", getBaseUrl(), RepositoriesModule.exposed(newDatabase()))
+                startClient("client2", username("user1"), baseUrl, RepositoriesModule.exposed(newDatabase()))
 
             withCluePrintln("check client2 is logged in and sync is running") {
                 withTimeout(30.seconds) {
@@ -54,7 +43,7 @@ class LogoutIT : TrixnityBaseTest() {
 
             val deleteStep = startedClient1.client.api.device.deleteDevice("client2").getOrThrow()
             deleteStep.shouldBeInstanceOf<UIA.Step<Unit>>()
-                .authenticate(Password(User("user1"), startedClient1.password)).getOrThrow()
+                .authenticate(Password(User(username("user1")), startedClient1.password)).getOrThrow()
                 .shouldBeInstanceOf<UIA.Success<Unit>>()
 
             withCluePrintln("check client2 is logged out and sync is stopped") {
@@ -64,25 +53,15 @@ class LogoutIT : TrixnityBaseTest() {
 
             startedClient1.client.closeSuspending()
             startedClient2.client.closeSuspending()
-            synapseDocker.stop()
         }
     }
 
     @Test
     fun shouldNotLogoutOnDMassiveRequests(): Unit = runBlocking(Dispatchers.Default) {
         withTimeout(60.seconds) {
-            val synapse = synapseDocker()
-                .apply {
-                    withEnv(mapOf("SYNAPSE_CONFIG_PATH" to "/data/homeserver-logout-access-token.yaml"))
-                    start()
-                }
-            val baseUrl = URLBuilder(
-                protocol = URLProtocol.HTTP,
-                host = synapse.host,
-                port = synapse.firstMappedPort
-            ).build()
+            val baseUrl = SynapseServers.shortAccessToken
             val startedClient = registerAndStartClient(
-                "client1", "user1", baseUrl,
+                "client1", username("user1"), baseUrl,
                 RepositoriesModule.exposed(newDatabase())
             )
             startedClient.client.syncState.firstWithTimeout { it == SyncState.RUNNING }
@@ -113,25 +92,15 @@ class LogoutIT : TrixnityBaseTest() {
             }
             startedClient.client.loginState.value shouldBe LOGGED_IN
             startedClient.client.closeSuspending()
-            synapse.stop()
         }
     }
 
     @Test
     fun shouldLogoutOnExpiredRefreshToken(): Unit = runBlocking(Dispatchers.Default) {
         withTimeout(60.seconds) {
-            val synapse = synapseDocker()
-                .apply {
-                    withEnv(mapOf("SYNAPSE_CONFIG_PATH" to "/data/homeserver-logout-refresh-token.yaml"))
-                    start()
-                }
-            val baseUrl = URLBuilder(
-                protocol = URLProtocol.HTTP,
-                host = synapse.host,
-                port = synapse.firstMappedPort
-            ).build()
+            val baseUrl = SynapseServers.shortRefreshToken
             val startedClient = registerAndStartClient(
-                "client1", "user1", baseUrl,
+                "client1", username("user1"), baseUrl,
                 RepositoriesModule.exposed(newDatabase())
             )
             startedClient.client.syncState.firstWithTimeout { it == SyncState.RUNNING }
@@ -143,7 +112,6 @@ class LogoutIT : TrixnityBaseTest() {
             startedClient.client.startSync()
             startedClient.client.loginState.firstWithTimeout { it == LoginState.LOGGED_OUT }
             startedClient.client.closeSuspending()
-            synapse.stop()
         }
     }
 }

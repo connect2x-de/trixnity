@@ -27,7 +27,6 @@ import de.connect2x.trixnity.clientserverapi.client.classicLogin
 import de.connect2x.trixnity.clientserverapi.client.classicLoginWith
 import de.connect2x.trixnity.clientserverapi.model.authentication.IdentifierType
 import de.connect2x.trixnity.clientserverapi.model.room.CreateRoom
-import de.connect2x.trixnity.clientserverapi.model.room.DirectoryVisibility
 import de.connect2x.trixnity.clientserverapi.model.room.GetEvents.Direction.BACKWARDS
 import de.connect2x.trixnity.clientserverapi.model.room.GetEvents.Direction.FORWARDS
 import de.connect2x.trixnity.core.model.EventId
@@ -49,7 +48,6 @@ import de.connect2x.trixnity.core.serialization.events.EventContentSerializerMap
 import de.connect2x.trixnity.core.serialization.events.default
 import de.connect2x.trixnity.core.serialization.events.invoke
 import de.connect2x.trixnity.core.serialization.events.messageOf
-import de.connect2x.trixnity.test.utils.TrixnityBaseTest
 import io.kotest.matchers.collections.shouldHaveSize
 import io.kotest.matchers.collections.shouldNotContain
 import io.kotest.matchers.nulls.shouldNotBeNull
@@ -89,11 +87,8 @@ import org.jetbrains.exposed.v1.r2dbc.R2dbcDatabase
 import org.jetbrains.exposed.v1.r2dbc.selectAll
 import org.jetbrains.exposed.v1.r2dbc.transactions.suspendTransaction
 import org.koin.dsl.module
-import org.testcontainers.junit.jupiter.Container
-import org.testcontainers.junit.jupiter.Testcontainers
 
-@Testcontainers
-class TimelineEventIT : TrixnityBaseTest() {
+class TimelineEventIT : SynapseTest() {
 
     private lateinit var client1: MatrixClient
     private lateinit var client2: MatrixClient
@@ -102,17 +97,9 @@ class TimelineEventIT : TrixnityBaseTest() {
     private lateinit var baseUrl: Url
     val password = "user$1passw0rd"
 
-    @Container val synapseDocker = synapseDocker()
-
     @BeforeTest
     fun beforeEach(): Unit = runBlocking {
-        baseUrl =
-            URLBuilder(
-                    protocol = URLProtocol.HTTP,
-                    host = synapseDocker.host,
-                    port = synapseDocker.firstMappedPort,
-                )
-                .build()
+        baseUrl = SynapseServers.standard
         database1 = newDatabase()
         database2 = newDatabase()
 
@@ -126,7 +113,7 @@ class TimelineEventIT : TrixnityBaseTest() {
                     cryptoDriverModule = CryptoDriverModule.vodozemac(),
                     authProviderData =
                         MatrixClientAuthProviderData.classicLoginWith(baseUrl) {
-                                it.register("user1", password)
+                                it.register(username("user1"), password)
                             }
                             .getOrThrow(),
                     configuration = {
@@ -141,7 +128,7 @@ class TimelineEventIT : TrixnityBaseTest() {
                     cryptoDriverModule = CryptoDriverModule.vodozemac(),
                     authProviderData =
                         MatrixClientAuthProviderData.classicLoginWith(baseUrl) {
-                                it.register("user2", password)
+                                it.register(username("user2"), password)
                             }
                             .getOrThrow(),
                     configuration = {
@@ -330,7 +317,7 @@ class TimelineEventIT : TrixnityBaseTest() {
                             cryptoDriverModule = CryptoDriverModule.vodozemac(),
                             authProviderData =
                                 MatrixClientAuthProviderData.classicLoginWith(baseUrl) {
-                                        it.register("user", password)
+                                        it.register(username("user"), password)
                                     }
                                     .getOrThrow(),
                         )
@@ -397,13 +384,7 @@ class TimelineEventIT : TrixnityBaseTest() {
 
                 client2.cancelSync()
 
-                val baseUrl =
-                    URLBuilder(
-                            protocol = URLProtocol.HTTP,
-                            host = synapseDocker.host,
-                            port = synapseDocker.firstMappedPort,
-                        )
-                        .build()
+                val baseUrl = SynapseServers.standard
                 val client3 =
                     MatrixClient.create(
                             repositoriesModule = RepositoriesModule.inMemory(),
@@ -412,7 +393,7 @@ class TimelineEventIT : TrixnityBaseTest() {
                             authProviderData =
                                 MatrixClientAuthProviderData.classicLogin(
                                         baseUrl = baseUrl,
-                                        identifier = IdentifierType.User("user1"),
+                                        identifier = IdentifierType.User(username("user1")),
                                         password = "user$1passw0rd",
                                     )
                                     .getOrThrow(),
@@ -682,7 +663,6 @@ class TimelineEventIT : TrixnityBaseTest() {
                     client1.api.room
                         .createRoom(
                             preset = CreateRoom.Request.Preset.PUBLIC,
-                            visibility = DirectoryVisibility.PUBLIC,
                             roomVersion = "11",
                         )
                         .getOrThrow()
@@ -729,7 +709,6 @@ class TimelineEventIT : TrixnityBaseTest() {
                     client1.api.room
                         .createRoom(
                             preset = CreateRoom.Request.Preset.PUBLIC,
-                            visibility = DirectoryVisibility.PUBLIC,
                             roomVersion = "11",
                         )
                         .getOrThrow()

@@ -17,23 +17,19 @@ import de.connect2x.trixnity.clientserverapi.client.classicLoginWith
 import de.connect2x.trixnity.core.model.events.InitialStateEvent
 import de.connect2x.trixnity.core.model.events.m.room.EncryptionEventContent
 import de.connect2x.trixnity.core.model.events.m.room.Membership.INVITE
-import de.connect2x.trixnity.test.utils.TrixnityBaseTest
 import io.ktor.http.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.jetbrains.exposed.v1.r2dbc.R2dbcDatabase
-import org.testcontainers.junit.jupiter.Container
-import org.testcontainers.junit.jupiter.Testcontainers
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
-@Testcontainers
-class ForgetRoomsIT : TrixnityBaseTest() {
+class ForgetRoomsIT : SynapseTest() {
 
     private lateinit var client1: MatrixClient
     private lateinit var client2: MatrixClient
@@ -42,16 +38,9 @@ class ForgetRoomsIT : TrixnityBaseTest() {
     private lateinit var baseUrl: Url
     val password = "user$1passw0rd"
 
-    @Container
-    val synapseDocker = synapseDocker()
-
     @BeforeTest
     fun beforeEach(): Unit = runBlocking {
-        baseUrl = URLBuilder(
-            protocol = URLProtocol.HTTP,
-            host = synapseDocker.host,
-            port = synapseDocker.firstMappedPort
-        ).build()
+        baseUrl = SynapseServers.standard
         database1 = newDatabase()
         database2 = newDatabase()
 
@@ -63,7 +52,7 @@ class ForgetRoomsIT : TrixnityBaseTest() {
             mediaStoreModule = MediaStoreModule.inMemory(),
             cryptoDriverModule = CryptoDriverModule.vodozemac(),
             authProviderData = MatrixClientAuthProviderData.classicLoginWith(baseUrl) {
-                it.register("user1", password)
+                it.register(username("user1"), password)
             }.getOrThrow(),
             configuration = {
                 name = "client1"
@@ -74,7 +63,7 @@ class ForgetRoomsIT : TrixnityBaseTest() {
             mediaStoreModule = MediaStoreModule.inMemory(),
             cryptoDriverModule = CryptoDriverModule.vodozemac(),
             authProviderData = MatrixClientAuthProviderData.classicLoginWith(baseUrl) {
-                it.register("user2", password)
+                it.register(username("user2"), password)
             }.getOrThrow(),
             configuration = {
                 name = "client2"

@@ -22,7 +22,6 @@ import de.connect2x.trixnity.core.model.events.m.room.EncryptedMessageEventConte
 import de.connect2x.trixnity.core.model.events.m.room.EncryptionEventContent
 import de.connect2x.trixnity.core.model.events.m.room.RoomMessageEventContent
 import de.connect2x.trixnity.core.subscribeEventList
-import de.connect2x.trixnity.test.utils.TrixnityBaseTest
 import de.connect2x.trixnity.utils.nextString
 import io.kotest.matchers.comparables.shouldBeLessThan
 import io.kotest.matchers.doubles.shouldBeGreaterThan
@@ -43,8 +42,6 @@ import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withTimeout
 import org.jetbrains.exposed.v1.r2dbc.R2dbcDatabase
 import org.openjdk.jol.info.GraphStats
-import org.testcontainers.containers.Network
-import org.testcontainers.junit.jupiter.Testcontainers
 import org.testcontainers.postgresql.PostgreSQLContainer
 import org.testcontainers.postgresql.PostgreSQLContainer.POSTGRESQL_PORT
 import kotlin.math.roundToInt
@@ -60,15 +57,14 @@ import kotlin.time.Instant
 
 private val log = Logger("de.connect2x.trixnity.client.integrationtests.PerformanceIT")
 
-@Testcontainers
-class PerformanceIT : TrixnityBaseTest() {
+class PerformanceIT : SynapseTest() {
 
     @Test
     fun realmVsExposedSyncSpeed(): Unit = runBlocking(Dispatchers.Default) {
         val results = measureSync(
             { baseUrl ->
                 registerAndStartClient(
-                    "exposed", "exposed", baseUrl,
+                    "exposed", username("exposed"), baseUrl,
                     repositoriesModule = RepositoriesModule.exposed(
                         R2dbcDatabase.connect("r2dbc:h2:file:///./build/tmp/test/${Random.nextString(22)};DB_CLOSE_DELAY=-1;")
                     ),
@@ -76,7 +72,7 @@ class PerformanceIT : TrixnityBaseTest() {
             },
             { baseUrl ->
                 registerAndStartClient(
-                    "room", "room", baseUrl,
+                    "room", username("room"), baseUrl,
                     repositoriesModule = RepositoriesModule.room(
                         Room.databaseBuilder<TrixnityRoomDatabase>("build/tmp/test/${Random.nextString(22)}.db").apply {
                             setDriver(BundledSQLiteDriver())
@@ -106,7 +102,7 @@ class PerformanceIT : TrixnityBaseTest() {
     fun syncSpeedAndMemoryUsage(): Unit = runBlocking(Dispatchers.Default) {
         fun client(name: String): suspend (Url) -> MatrixClient = { baseUrl ->
             registerAndStartClient(
-                name, baseUrl = baseUrl,
+                name, username(name), baseUrl,
                 repositoriesModule = RepositoriesModule.inMemory(),
             ).client
         }
@@ -140,13 +136,13 @@ class PerformanceIT : TrixnityBaseTest() {
         val results = measureSync(
             { baseUrl ->
                 registerAndStartClient(
-                    "fullClient", baseUrl = baseUrl,
+                    "fullClient", username("fullClient"), baseUrl,
                     repositoriesModule = RepositoriesModule.exposed(matrixPostgresql1.getDatabase()),
                 ).client
             },
             { baseUrl ->
                 registerAndStartClient(
-                    "bot", baseUrl = baseUrl,
+                    "bot", username("bot"), baseUrl,
                     repositoriesModule = RepositoriesModule.exposed(matrixPostgresql2.getDatabase()),
                 ) {
                     modulesFactories = createTrixnityBotModuleFactories()
@@ -154,7 +150,7 @@ class PerformanceIT : TrixnityBaseTest() {
             },
             { baseUrl ->
                 registerAndStartClient(
-                    "inMemoryBot", baseUrl = baseUrl,
+                    "inMemoryBot", username("inMemoryBot"), baseUrl,
                     repositoriesModule = RepositoriesModule.inMemory(),
                 ) {
                     modulesFactories = createTrixnityBotModuleFactories()
@@ -215,29 +211,12 @@ class PerformanceIT : TrixnityBaseTest() {
         messagesCount: Int = 10,
     ): SyncSpeedResults =
         withTimeout(timeout) {
-            val network = Network.newNetwork()
-            val synapsePostgresql = PostgreSQLContainer("postgres:16").apply {
-                withNetworkAliases("synapse-postgresql")
-                withNetwork(network)
-                withEnv(mapOf("POSTGRES_INITDB_ARGS" to "--encoding=UTF-8 --lc-collate=C --lc-ctype=C"))
-                start()
-            }
-            val synapse = synapseDocker()
-                .apply {
-                    withNetwork(network)
-                    withEnv(mapOf("SYNAPSE_CONFIG_PATH" to "/data/homeserver-postgresql.yaml"))
-                    start()
-                }
-            val baseUrl = URLBuilder(
-                protocol = URLProtocol.HTTP,
-                host = synapse.host,
-                port = synapse.firstMappedPort
-            ).build()
+            val baseUrl = SynapseServers.postgresql
             val clients = clientFactories.map { it(baseUrl) }
             clients.map { async { it.stopSync() } }.awaitAll()
 
             val prepareTestClients = (1..roomsCount).withLimitedParallelism { i ->
-                registerAndStartClient("prepare-$i", "prepare-$i", baseUrl, RepositoriesModule.inMemory()) {
+                registerAndStartClient("prepare-$i", username("prepare-$i"), baseUrl, RepositoriesModule.inMemory()) {
                     modulesFactories = createTrixnityBotModuleFactories()
                     cacheExpireDurations = MatrixClientConfiguration.CacheExpireDurations.default(5.seconds)
                 }.client
@@ -290,8 +269,6 @@ class PerformanceIT : TrixnityBaseTest() {
             val messagesResults = clients.measureSync(decrypt)
 
             clients.withLimitedParallelism { it.closeSuspending() }
-            synapse.stop()
-            synapsePostgresql.stop()
 
             SyncSpeedResults(
                 createRoom = createRoomResults,

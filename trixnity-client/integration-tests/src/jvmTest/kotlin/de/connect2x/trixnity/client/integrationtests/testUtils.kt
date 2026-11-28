@@ -35,34 +35,9 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import org.jetbrains.exposed.v1.r2dbc.R2dbcDatabase
-import org.testcontainers.containers.BindMode
-import org.testcontainers.containers.GenericContainer
-import org.testcontainers.containers.Network
-import org.testcontainers.containers.wait.strategy.Wait
-import org.testcontainers.utility.DockerImageName
 import kotlin.random.Random
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
-
-const val synapseVersion =
-    "v1.151.0" // TODO you should update this from time to time. https://github.com/element-hq/synapse/releases
-
-fun synapseDocker() =
-    GenericContainer<Nothing>(DockerImageName.parse("docker.io/matrixdotorg/synapse:$synapseVersion"))
-        .apply {
-            withEnv(
-                mapOf(
-                    "VIRTUAL_HOST" to "localhost",
-                    "VIRTUAL_PORT" to "8008",
-                    "UID" to "1000",
-                    "GID" to "1000"
-                )
-            )
-            withClasspathResourceMapping("data", "/data", BindMode.READ_WRITE)
-            withExposedPorts(8008)
-            waitingFor(Wait.forHealthcheck())
-            withNetwork(Network.SHARED)
-        }
 
 private val javaHttpClientEngine = Java.create() // reuse engine in all tests
 private const val defaultPassword = "user$1passw0rd"
@@ -96,7 +71,7 @@ data class StartedClient(
 
 suspend fun registerAndStartClient(
     name: String,
-    username: String = name,
+    username: String,
     baseUrl: Url,
     repositoriesModule: RepositoriesModule,
     configuration: MatrixClientConfiguration.() -> Unit = {}
@@ -121,7 +96,7 @@ suspend fun registerAndStartClient(
 
 suspend fun startClient(
     name: String,
-    username: String = name,
+    username: String,
     baseUrl: Url,
     repositoriesModule: RepositoriesModule,
     configuration: MatrixClientConfiguration.() -> Unit = {}

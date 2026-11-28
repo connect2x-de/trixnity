@@ -1,15 +1,12 @@
-import de.connect2x.conventions.CI
-import org.jetbrains.kotlin.konan.target.HostManager
-
 plugins {
     alias(sharedLibs.plugins.kotlin.multiplatform)
     alias(sharedLibs.plugins.kotlin.serialization)
 }
 
 kotlin {
-    addJvmTarget(testEnabled = (CI.isCI && HostManager.hostIsMac).not()) {
+    addJvmTarget {
         maxHeapSize = "8g"
-        maxParallelForks = if (CI.isCI) 3 else 1
+        maxParallelForks = 1 // Share the Synapse fixtures across all test classes.
         jvmArgs(jolOpens)
         jvmArgs("-Djol.magicFieldOffset=true")
     }
@@ -39,7 +36,6 @@ kotlin {
                 implementation(sharedLibs.ktor.client.logging)
                 implementation(libs.testcontainers)
                 implementation(libs.testcontainers.postgresql)
-                implementation(libs.testcontainers.junitJupiter)
                 implementation(libs.r2dbc.h2)
                 implementation(libs.r2dbc.postgresql)
 

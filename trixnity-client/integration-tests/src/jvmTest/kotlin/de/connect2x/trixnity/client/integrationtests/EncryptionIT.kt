@@ -27,7 +27,6 @@ import de.connect2x.trixnity.core.model.events.m.room.EncryptionEventContent
 import de.connect2x.trixnity.core.model.events.m.room.Membership.INVITE
 import de.connect2x.trixnity.core.model.events.m.room.Membership.JOIN
 import de.connect2x.trixnity.core.model.events.m.room.RoomMessageEventContent
-import de.connect2x.trixnity.test.utils.TrixnityBaseTest
 import io.kotest.assertions.nondeterministic.eventually
 import io.kotest.matchers.collections.shouldContain
 import io.kotest.matchers.collections.shouldHaveSize
@@ -48,28 +47,17 @@ import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
-import org.testcontainers.junit.jupiter.Container
-import org.testcontainers.junit.jupiter.Testcontainers
 
-@Testcontainers
-class EncryptionIT : TrixnityBaseTest() {
+class EncryptionIT : SynapseTest() {
 
     private lateinit var client1: MatrixClient
     private lateinit var client2: MatrixClient
     private lateinit var baseUrl: Url
     val password = "user$1passw0rd"
 
-    @Container val synapseDocker = synapseDocker()
-
     @BeforeTest
     fun beforeEach(): Unit = runBlocking {
-        baseUrl =
-            URLBuilder(
-                    protocol = URLProtocol.HTTP,
-                    host = synapseDocker.host,
-                    port = synapseDocker.firstMappedPort,
-                )
-                .build()
+        baseUrl = SynapseServers.standard
 
         client1 =
             MatrixClient.create(
@@ -78,7 +66,7 @@ class EncryptionIT : TrixnityBaseTest() {
                     cryptoDriverModule = CryptoDriverModule.vodozemac(),
                     authProviderData =
                         MatrixClientAuthProviderData.classicLoginWith(baseUrl) {
-                                it.register("user1", password)
+                                it.register(username("user1"), password)
                             }
                             .getOrThrow(),
                     configuration = {
@@ -93,7 +81,7 @@ class EncryptionIT : TrixnityBaseTest() {
                     cryptoDriverModule = CryptoDriverModule.vodozemac(),
                     authProviderData =
                         MatrixClientAuthProviderData.classicLoginWith(baseUrl) {
-                                it.register("user2", password)
+                                it.register(username("user2"), password)
                             }
                             .getOrThrow(),
                     configuration = {
@@ -209,7 +197,7 @@ class EncryptionIT : TrixnityBaseTest() {
                         authProviderData =
                             MatrixClientAuthProviderData.classicLogin(
                                     baseUrl = baseUrl,
-                                    identifier = IdentifierType.User("user1"),
+                                    identifier = IdentifierType.User(username("user1")),
                                     password = password,
                                 )
                                 .getOrThrow(),
@@ -231,7 +219,7 @@ class EncryptionIT : TrixnityBaseTest() {
                             authProviderData =
                                 MatrixClientAuthProviderData.classicLogin(
                                         baseUrl = baseUrl,
-                                        identifier = IdentifierType.User("user1"),
+                                        identifier = IdentifierType.User(username("user1")),
                                         password = password,
                                     )
                                     .getOrThrow(),
@@ -276,7 +264,7 @@ class EncryptionIT : TrixnityBaseTest() {
                                             authProviderData =
                                                 MatrixClientAuthProviderData.classicLogin(
                                                         baseUrl = baseUrl,
-                                                        identifier = IdentifierType.User("user2"),
+                                                        identifier = IdentifierType.User(username("user2")),
                                                         password = password,
                                                     )
                                                     .getOrThrow(),
