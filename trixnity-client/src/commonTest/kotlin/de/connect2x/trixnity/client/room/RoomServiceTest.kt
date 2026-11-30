@@ -43,6 +43,7 @@ import de.connect2x.trixnity.core.model.events.m.room.NameEventContent
 import de.connect2x.trixnity.core.model.events.m.room.RoomMessageEventContent
 import de.connect2x.trixnity.core.model.keys.Key
 import de.connect2x.trixnity.core.model.keys.MegolmMessageValue
+import de.connect2x.trixnity.core.model.keys.RoomKeyWithheldCode
 import de.connect2x.trixnity.crypto.olm.MegolmEncryptionService.DecryptMegolmError
 import de.connect2x.trixnity.test.utils.TrixnityBaseTest
 import de.connect2x.trixnity.test.utils.runTest
@@ -62,8 +63,10 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.lastOrNull
 import kotlinx.coroutines.flow.take
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.job
@@ -310,14 +313,38 @@ class RoomServiceTest : TrixnityBaseTest() {
     }
 
     @Test
+    fun `getTimelineEvent » event can be decrypted » emit error on multiple subscribers`() = runTest {
+        roomEventDecryptionServiceMock.returnDecrypt =
+            Result.failure(DecryptMegolmError.MegolmKeyWithheld(RoomKeyWithheldCode.Unverified, "dino"))
+        tm.writeTransaction { roomTimelineStore.add(encryptedTimelineEvent) }
+        val ready = MutableStateFlow(false)
+        val result1 = async {
+            cut.getTimelineEvent(room, eventId)
+                .combine(ready) { event, ready -> event to ready }
+                .first { (event, ready) -> event?.content?.isFailure == true && ready }
+                .first
+        }
+        delay(10.milliseconds)
+        val result2 = async { cut.getTimelineEvent(room, eventId).first { event -> event?.content?.isFailure == true } }
+        delay(10.milliseconds)
+        val result2Result = result2.await()
+        ready.value = true
+        assertSoftly(result2Result) {
+            assertNotNull(this)
+            event shouldBe encryptedTimelineEvent.event
+            content?.exceptionOrNull() shouldBe
+                TimelineEventContentError.DecryptionError(
+                    DecryptMegolmError.MegolmKeyWithheld(RoomKeyWithheldCode.Unverified, "dino")
+                )
+        }
+        result2Result shouldBe result1.await()
+    }
+
+    @Test
     fun `getTimelineEvent » event can be decrypted » emit error and update store when decryption succeeds later`() =
         runTest {
             val expectedDecryptedEvent = RoomMessageEventContent.TextBased.Text("decrypted")
-            val withheldError =
-                DecryptMegolmError.MegolmKeyWithheld(
-                    de.connect2x.trixnity.core.model.keys.RoomKeyWithheldCode.Unverified,
-                    "unverified",
-                )
+            val withheldError = DecryptMegolmError.MegolmKeyWithheld(RoomKeyWithheldCode.Unverified, "unverified")
             roomEventDecryptionServiceMock.returnDecryptFlow = {
                 emit(Result.failure(withheldError))
                 delay(50.milliseconds)
@@ -331,7 +358,7 @@ class RoomServiceTest : TrixnityBaseTest() {
             results[2]?.content?.getOrNull() shouldBe expectedDecryptedEvent
 
             // Once decrypted and persisted in store, subsequent calls should not re-decrypt
-            cut.getTimelineEvent(room, eventId).first()?.content?.getOrNull() shouldBe expectedDecryptedEvent
+            cut.getTimelineEvent(room, eventId).first()?.content?.getOrThrow() shouldBe expectedDecryptedEvent
             roomEventDecryptionServiceMock.decryptCounter shouldBe 1
         }
 
@@ -364,8 +391,8 @@ class RoomServiceTest : TrixnityBaseTest() {
         firstAttempt?.content?.exceptionOrNull() shouldBe TimelineEventContentError.DecryptionError(keyNotFoundError)
 
         roomEventDecryptionServiceMock.returnDecryptFlow = { emit(Result.success(expectedDecryptedEvent)) }
-        val secondAttempt = cut.getTimelineEvent(room, eventId).first { it?.content != null }
-        secondAttempt?.content?.getOrNull() shouldBe expectedDecryptedEvent
+        val secondAttempt = cut.getTimelineEvent(room, eventId).take(2).lastOrNull()
+        secondAttempt?.content?.getOrThrow() shouldBe expectedDecryptedEvent
         roomEventDecryptionServiceMock.decryptCounter shouldBe 2
     }
 
@@ -383,7 +410,7 @@ class RoomServiceTest : TrixnityBaseTest() {
         roomEventDecryptionServiceMock.returnDecryptFlow = { emit(Result.success(expectedDecryptedEvent)) }
 
         val result = cut.getTimelineEvent(room, eventId).first { it?.content?.isSuccess == true }
-        result?.content?.getOrNull() shouldBe expectedDecryptedEvent
+        result?.content?.getOrThrow() shouldBe expectedDecryptedEvent
         roomEventDecryptionServiceMock.decryptCounter shouldBe 1
     }
 

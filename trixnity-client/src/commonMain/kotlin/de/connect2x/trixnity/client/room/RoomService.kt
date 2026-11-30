@@ -74,12 +74,16 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.async
+import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.buffer
+import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
@@ -91,9 +95,11 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
+import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.transform
 import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.withTimeoutOrNull
 
@@ -328,36 +334,40 @@ class RoomServiceImpl(
         roomId: RoomId,
         eventId: EventId,
         config: GetTimelineEventConfig.() -> Unit,
-    ): Flow<TimelineEvent?> {
+    ): Flow<TimelineEvent?> = callbackFlow {
         val cfg = GetTimelineEventConfig().apply(config).copy()
-        return roomTimelineStore
-            .get(eventId, roomId)
-            .flatMapLatest { timelineEvent ->
-                val event = timelineEvent?.event
-                if (cfg.allowReplaceContent && event is MessageEvent && event.content !is RedactedRoomEventContent) {
-                    val replacedByFlow = getTimelineEventReplaceAggregation(roomId, eventId).map { it.replacedBy }
-                    replacedByFlow.flatMapLatest { replacedBy ->
-                        if (replacedBy != null) {
-                            getTimelineEvent(roomId, replacedBy).map { replacedByTimelineEvent ->
-                                val newContent =
-                                    replacedByTimelineEvent?.content?.mapCatching { content ->
-                                        val newContent =
-                                            if (content is MessageEventContent) {
-                                                val relatesTo = content.relatesTo
-                                                if (relatesTo is RelatesTo.Replace) relatesTo.newContent else null
-                                            } else null
-                                        newContent?.copyWith(event.content.relatesTo)
-                                            ?: throw TimelineEventContentError.NoContent
-                                    } ?: timelineEvent.content
-                                timelineEvent.copy(content = newContent)
-                            }
-                        } else flowOf(timelineEvent)
-                    }
-                } else flowOf(timelineEvent)
-            }
-            .transformLatest { timelineEvent ->
-                emit(timelineEvent)
-
+        val timelineEventFromStore =
+            roomTimelineStore
+                .get(eventId, roomId)
+                .flatMapLatest { timelineEvent ->
+                    val event = timelineEvent?.event
+                    if (
+                        cfg.allowReplaceContent && event is MessageEvent && event.content !is RedactedRoomEventContent
+                    ) {
+                        val replacedByFlow = getTimelineEventReplaceAggregation(roomId, eventId).map { it.replacedBy }
+                        replacedByFlow.flatMapLatest { replacedBy ->
+                            if (replacedBy != null) {
+                                getTimelineEvent(roomId, replacedBy).map { replacedByTimelineEvent ->
+                                    val newContent =
+                                        replacedByTimelineEvent?.content?.mapCatching { content ->
+                                            val newContent =
+                                                if (content is MessageEventContent) {
+                                                    val relatesTo = content.relatesTo
+                                                    if (relatesTo is RelatesTo.Replace) relatesTo.newContent else null
+                                                } else null
+                                            newContent?.copyWith(event.content.relatesTo)
+                                                ?: throw TimelineEventContentError.NoContent
+                                        } ?: timelineEvent.content
+                                    timelineEvent.copy(content = newContent)
+                                }
+                            } else flowOf(timelineEvent)
+                        }
+                    } else flowOf(timelineEvent)
+                }
+                .shareIn(this, SharingStarted.Eagerly, replay = 1)
+        launch { timelineEventFromStore.distinctUntilChanged().collect { send(it) } }
+        launch {
+            timelineEventFromStore.collectLatest { timelineEvent ->
                 if (timelineEvent == null) {
                     withTimeoutOrNull(cfg.fetchTimeout) {
                         getTimelineEventFetchMutex.withLock(eventId to roomId) {
@@ -384,85 +394,70 @@ class RoomServiceImpl(
                     log.warn {
                         "getTimelineEvent: could not find TimelineEvent $eventId in store or by fetching (timeout=${cfg.fetchTimeout})"
                     }
-                } else {
-                    val event = timelineEvent.event
-                    if (cfg.decryptionTimeout > ZERO && timelineEvent.canBeDecrypted() && event is MessageEvent) {
-                        log.trace { "getTimelineEvent: try decrypt ${timelineEvent.eventId}" }
-                        try {
-                            withTimeout(cfg.decryptionTimeout) {
-                                getTimelineEventDecryptionMutex.withLock(timelineEvent.eventId to roomId) {
-                                    roomEventEncryptionServices
-                                        .decrypt(event)
-                                        .map { decryptionResult ->
-                                            if (decryptionResult != null) {
-                                                try {
-                                                    Result.success(decryptionResult.getOrThrow())
-                                                } catch (error: Throwable) {
-                                                    if (error is CancellationException) throw error
-                                                    log.trace {
-                                                        "getTimelineEvent: failed decrypt ${timelineEvent.eventId} (${error.message})"
-                                                    }
-                                                    Result.failure(TimelineEventContentError.DecryptionError(error))
-                                                }
-                                            } else {
-                                                log.trace {
-                                                    "getTimelineEvent: failed decrypt ${timelineEvent.eventId} (algorithm not supported)"
-                                                }
-                                                Result.failure(
-                                                    TimelineEventContentError.DecryptionAlgorithmNotSupported
-                                                )
+                }
+            }
+        }
+        launch {
+            val timelineEvent = timelineEventFromStore.filterNotNull().first()
+            val event = timelineEvent.event
+            if (cfg.decryptionTimeout > ZERO && timelineEvent.canBeDecrypted() && event is MessageEvent) {
+                try {
+                    withTimeout(cfg.decryptionTimeout) {
+                        getTimelineEventDecryptionMutex.withLock(timelineEvent.eventId to roomId) {
+                            if (timelineEventFromStore.first()?.canBeDecrypted() == false) return@withLock
+                            log.trace { "getTimelineEvent: try decrypt ${timelineEvent.eventId}" }
+                            roomEventEncryptionServices
+                                .decrypt(event)
+                                .map { decryptionResult ->
+                                    if (decryptionResult != null) {
+                                        try {
+                                            Result.success(decryptionResult.getOrThrow())
+                                        } catch (error: Throwable) {
+                                            if (error is CancellationException) throw error
+                                            log.trace {
+                                                "getTimelineEvent: failed decrypt ${timelineEvent.eventId} (${error.message})"
                                             }
+                                            Result.failure(TimelineEventContentError.DecryptionError(error))
                                         }
-                                        .collect { decryptedEventContent ->
-                                            if (decryptedEventContent.isSuccess) {
-                                                log.trace {
-                                                    "getTimelineEvent: update decrypted TimelineEvent in store"
-                                                }
-                                                fun updater(oldEvent: TimelineEvent?): TimelineEvent? =
-                                                    // we check here again, because an event could be redacted at the
-                                                    // same time
-                                                    if (oldEvent?.canBeDecrypted() == true)
-                                                        timelineEvent.copy(content = decryptedEventContent)
-                                                    else oldEvent
-
-                                                if (
-                                                    this@RoomServiceImpl.matrixClientConfig
-                                                        .storeTimelineEventContentUnencrypted
-                                                ) {
-                                                    tm.writeTransaction {
-                                                        roomTimelineStore.update(
-                                                            timelineEvent.eventId,
-                                                            roomId,
-                                                            ::updater,
-                                                        )
-                                                    }
-                                                } else {
-                                                    withCacheTransaction {
-                                                        roomTimelineStore.updateCacheOnly(
-                                                            timelineEvent.eventId,
-                                                            roomId,
-                                                            ::updater,
-                                                        )
-                                                    }
-                                                }
-                                            } else {
-                                                emit(timelineEvent.copy(content = decryptedEventContent))
-                                            }
+                                    } else {
+                                        log.trace {
+                                            "getTimelineEvent: failed decrypt ${timelineEvent.eventId} (algorithm not supported)"
                                         }
+                                        Result.failure(TimelineEventContentError.DecryptionAlgorithmNotSupported)
+                                    }
                                 }
-                            }
-                        } catch (_: TimeoutCancellationException) {
-                            log.trace { "getTimelineEvent: failed decrypt ${timelineEvent.eventId} (timeout)" }
-                            emit(
-                                timelineEvent.copy(
-                                    content = Result.failure(TimelineEventContentError.DecryptionTimeout)
-                                )
-                            )
+                                .collect { decryptedEventContent ->
+                                    fun updater(oldEvent: TimelineEvent?): TimelineEvent? =
+                                        // we check here again, because an event could be redacted at the
+                                        // same time
+                                        if (oldEvent?.canBeDecrypted() == true)
+                                            timelineEvent.copy(content = decryptedEventContent)
+                                        else oldEvent
+                                    log.trace { "getTimelineEvent: update decrypted TimelineEvent in store" }
+                                    if (
+                                        decryptedEventContent.isSuccess &&
+                                            this@RoomServiceImpl.matrixClientConfig.storeTimelineEventContentUnencrypted
+                                    ) {
+                                        tm.writeTransaction {
+                                            roomTimelineStore.update(timelineEvent.eventId, roomId, ::updater)
+                                        }
+                                    } else {
+                                        withCacheTransaction {
+                                            roomTimelineStore.updateCacheOnly(timelineEvent.eventId, roomId, ::updater)
+                                        }
+                                    }
+                                }
                         }
+                    }
+                } catch (_: TimeoutCancellationException) {
+                    if (timelineEventFromStore.first()?.canBeDecrypted() == true) {
+                        log.trace { "getTimelineEvent: failed decrypt ${timelineEvent.eventId} (timeout)" }
+                        send(timelineEvent.copy(content = Result.failure(TimelineEventContentError.DecryptionTimeout)))
                     }
                 }
             }
-            .distinctUntilChanged()
+        }
+        awaitClose()
     }
 
     override fun getPreviousTimelineEvent(

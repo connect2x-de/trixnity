@@ -18,6 +18,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 ### Fixed
 
 - Isolate the Yarn cache per CI job
+- Fixed `getTimelineEvent` does not emit decryption error when called in parallel
 
 ### Security
 
