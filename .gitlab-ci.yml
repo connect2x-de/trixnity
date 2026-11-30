@@ -17,6 +17,9 @@ include:
     inputs:
       token: $MR_DISCUSSIONS_TOKEN
 
+variables:
+  YARN_CACHE_FOLDER: "$CI_PROJECT_DIR/.yarn-cache/$CI_JOB_ID"
+
 .artifact-reports: &artifact-reports
   name: reports
   when: always
