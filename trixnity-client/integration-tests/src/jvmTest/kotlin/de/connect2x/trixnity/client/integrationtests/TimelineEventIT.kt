@@ -432,7 +432,7 @@ class TimelineEventIT : SynapseTest() {
                         .getTimelineEvents(room, startFrom)
                         .toFlowList(MutableStateFlow(31), MutableStateFlow(31))
                         .firstWithTimeout()
-                        .mapNotNull { it.firstWithTimeout().removeUnsigned() }
+                        .map { it.firstWithTimeout().forTimelineComparison() }
 
                 expectedTimeline shouldHaveSize 31
 
@@ -458,7 +458,7 @@ class TimelineEventIT : SynapseTest() {
                         .getTimelineEvents(room, startFrom)
                         .toFlowList(MutableStateFlow(31), MutableStateFlow(31))
                         .firstWithTimeout()
-                        .mapNotNull { it.firstWithTimeout().removeUnsigned() }
+                        .map { it.firstWithTimeout().forTimelineComparison() }
 
                 timelineFromGappySync shouldBe expectedTimeline
             }
@@ -499,7 +499,7 @@ class TimelineEventIT : SynapseTest() {
                         .getTimelineEvents(room, expectedTimeline.last().eventId, direction = FORWARDS)
                         .toFlowList(MutableStateFlow(100), MutableStateFlow(31))
                         .firstWithTimeout { list -> list.any { it.firstWithTimeout().nextEventId == null } }
-                        .mapNotNull { it.firstWithTimeout().removeUnsigned() }
+                        .map { it.firstWithTimeout().forTimelineComparison() }
 
                 // drop because the first event may have a gap due to the FORWARDS direction
                 timelineFromGappySync.reversed().dropLast(1) shouldBe expectedTimeline.dropLast(1)
@@ -561,7 +561,7 @@ class TimelineEventIT : SynapseTest() {
                                 last.eventId,
                             )
                         }
-                        .mapNotNull { it.firstWithTimeout().removeUnsigned() }
+                        .map { it.firstWithTimeout().forTimelineComparison() }
 
                 timelineFromGappySync shouldBe expectedTimeline
             }
@@ -762,13 +762,20 @@ class TimelineEventIT : SynapseTest() {
                     last.eventId,
                 )
             }
-            .mapNotNull { it.firstWithTimeout().removeUnsigned() }
+            .map { it.firstWithTimeout().forTimelineComparison() }
 
     @Suppress("UNCHECKED_CAST")
-    private fun TimelineEvent.removeUnsigned(): TimelineEvent? {
+    private fun TimelineEvent.forTimelineComparison(): TimelineEvent {
+        // Clients may sync the same events at different server-wide stream positions.
+        val normalizedGap = when (gap) {
+            is TimelineEvent.Gap.GapBefore -> TimelineEvent.Gap.GapBefore("before")
+            is TimelineEvent.Gap.GapAfter -> TimelineEvent.Gap.GapAfter("after")
+            is TimelineEvent.Gap.GapBoth -> TimelineEvent.Gap.GapBoth("before", "after")
+            null -> null
+        }
         return when (val event = event) {
-            is MessageEvent -> copy(event = event.copy(unsigned = null))
-            is StateEvent -> copy(event = (event as StateEvent<Nothing>).copy(unsigned = null))
+            is MessageEvent -> copy(event = event.copy(unsigned = null), gap = normalizedGap)
+            is StateEvent -> copy(event = (event as StateEvent<Nothing>).copy(unsigned = null), gap = normalizedGap)
         }
     }
 }

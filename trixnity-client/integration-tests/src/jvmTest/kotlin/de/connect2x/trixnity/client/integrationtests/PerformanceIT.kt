@@ -41,6 +41,7 @@ import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withTimeout
 import org.jetbrains.exposed.v1.r2dbc.R2dbcDatabase
+import org.junit.jupiter.api.parallel.Isolated
 import org.openjdk.jol.info.GraphStats
 import org.testcontainers.postgresql.PostgreSQLContainer
 import org.testcontainers.postgresql.PostgreSQLContainer.POSTGRESQL_PORT
@@ -57,6 +58,7 @@ import kotlin.time.Instant
 
 private val log = Logger("de.connect2x.trixnity.client.integrationtests.PerformanceIT")
 
+@Isolated("Measures sync duration and heap usage in the shared test JVM")
 class PerformanceIT : SynapseTest() {
 
     @Test

@@ -8,10 +8,14 @@ import org.testcontainers.containers.wait.strategy.Wait
 import org.testcontainers.postgresql.PostgreSQLContainer
 import org.testcontainers.utility.DockerImageName
 import org.testcontainers.utility.MountableFile
-import java.util.UUID
+import java.util.concurrent.atomic.AtomicLong
 
 abstract class SynapseTest : TrixnityBaseTest() {
-    private val testId = UUID.randomUUID()
+    private companion object {
+        val nextTestId = AtomicLong()
+    }
+
+    private val testId = nextTestId.incrementAndGet()
 
     protected fun username(name: String) = "${name.lowercase()}-$testId"
 }
