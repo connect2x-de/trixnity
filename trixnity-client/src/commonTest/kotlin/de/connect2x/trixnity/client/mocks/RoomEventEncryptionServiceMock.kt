@@ -35,7 +35,9 @@ class RoomEventEncryptionServiceMock(dontReturnDecrypt: Boolean = false, private
             customFlow(event)
         } else {
             delay(decryptDelay)
-            emit(if (useInput) returnDecrypt ?: Result.success(event.content) else returnDecrypt)
+            val result = if (useInput) returnDecrypt ?: Result.success(event.content) else returnDecrypt
+            emit(result)
+            if (result?.isFailure == true) delay(Duration.INFINITE)
         }
     }
 }
