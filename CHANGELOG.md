@@ -21,6 +21,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 ### Fixed
 
 - Fixed wrong transaction scope on chunking
+- Only update keys for 25 user ids in parallel
 
 ### Security
 

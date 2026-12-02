@@ -49,6 +49,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -191,68 +192,70 @@ class OutdatedKeysHandler(
             }
 
             userIds.chunked(25).forEach { userIdChunk ->
-                userIdChunk.forEach { userId ->
-                    launch {
-                        val oldDevices = keyStore.getDeviceKeys(userId).first().orEmpty()
-                        keysResponse.masterKeys?.get(userId)?.let { masterKey ->
-                            handleOutdatedCrossSigningKey(
-                                userId = userId,
-                                crossSigningKey = masterKey,
-                                usage = CrossSigningKeysUsage.MasterKey,
-                                signingKeyForVerification = masterKey.getSelfSigningKey(),
-                                signingOptional = true,
-                            )
-                        }
-                        keysResponse.selfSigningKeys?.get(userId)?.let { selfSigningKey ->
-                            handleOutdatedCrossSigningKey(
-                                userId = userId,
-                                crossSigningKey = selfSigningKey,
-                                usage = CrossSigningKeysUsage.SelfSigningKey,
-                                signingKeyForVerification =
-                                    keyStore
-                                        .getCrossSigningKey(userId, CrossSigningKeysUsage.MasterKey)
-                                        ?.value
-                                        ?.signed
-                                        ?.get(),
-                            )
-                        }
-                        keysResponse.userSigningKeys?.get(userId)?.let { userSigningKey ->
-                            handleOutdatedCrossSigningKey(
-                                userId = userId,
-                                crossSigningKey = userSigningKey,
-                                usage = CrossSigningKeysUsage.UserSigningKey,
-                                signingKeyForVerification =
-                                    keyStore
-                                        .getCrossSigningKey(userId, CrossSigningKeysUsage.MasterKey)
-                                        ?.value
-                                        ?.signed
-                                        ?.get(),
-                            )
-                        }
-                        keysResponse.deviceKeys?.get(userId)?.let { devices ->
-                            handleOutdatedDeviceKeys(
-                                userId = userId,
-                                oldDevices = oldDevices,
-                                devices = devices,
-                                encryptedRooms = encryptedRooms,
-                                getMembershipsAllowedToReceiveKey = membershipsAllowedToReceiveKey,
-                            )
-                        }
-                        tm.writeTransaction {
-                            // indicate, that we fetched the keys of the user
-                            keyStore.updateCrossSigningKeys(userId) { it ?: setOf() }
-                            keyStore.updateDeviceKeys(userId) { it ?: mapOf() }
+                coroutineScope {
+                    userIdChunk.forEach { userId ->
+                        launch {
+                            val oldDevices = keyStore.getDeviceKeys(userId).first().orEmpty()
+                            keysResponse.masterKeys?.get(userId)?.let { masterKey ->
+                                handleOutdatedCrossSigningKey(
+                                    userId = userId,
+                                    crossSigningKey = masterKey,
+                                    usage = CrossSigningKeysUsage.MasterKey,
+                                    signingKeyForVerification = masterKey.getSelfSigningKey(),
+                                    signingOptional = true,
+                                )
+                            }
+                            keysResponse.selfSigningKeys?.get(userId)?.let { selfSigningKey ->
+                                handleOutdatedCrossSigningKey(
+                                    userId = userId,
+                                    crossSigningKey = selfSigningKey,
+                                    usage = CrossSigningKeysUsage.SelfSigningKey,
+                                    signingKeyForVerification =
+                                        keyStore
+                                            .getCrossSigningKey(userId, CrossSigningKeysUsage.MasterKey)
+                                            ?.value
+                                            ?.signed
+                                            ?.get(),
+                                )
+                            }
+                            keysResponse.userSigningKeys?.get(userId)?.let { userSigningKey ->
+                                handleOutdatedCrossSigningKey(
+                                    userId = userId,
+                                    crossSigningKey = userSigningKey,
+                                    usage = CrossSigningKeysUsage.UserSigningKey,
+                                    signingKeyForVerification =
+                                        keyStore
+                                            .getCrossSigningKey(userId, CrossSigningKeysUsage.MasterKey)
+                                            ?.value
+                                            ?.signed
+                                            ?.get(),
+                                )
+                            }
+                            keysResponse.deviceKeys?.get(userId)?.let { devices ->
+                                handleOutdatedDeviceKeys(
+                                    userId = userId,
+                                    oldDevices = oldDevices,
+                                    devices = devices,
+                                    encryptedRooms = encryptedRooms,
+                                    getMembershipsAllowedToReceiveKey = membershipsAllowedToReceiveKey,
+                                )
+                            }
+                            tm.writeTransaction {
+                                // indicate, that we fetched the keys of the user
+                                keyStore.updateCrossSigningKeys(userId) { it ?: setOf() }
+                                keyStore.updateDeviceKeys(userId) { it ?: mapOf() }
 
-                            if (
-                                userId != userInfo.userId ||
-                                    keysResponse.deviceKeys?.get(userId)?.any {
-                                        it.value.signed.deviceId == userInfo.deviceId
-                                    } == true
-                            ) {
-                                log.debug { "updated outdated keys of $userId" }
-                                keyStore.updateOutdatedKeys { it - userId }
-                            } else {
-                                throw IllegalStateException("updated outdated keys did not contain our own device")
+                                if (
+                                    userId != userInfo.userId ||
+                                        keysResponse.deviceKeys?.get(userId)?.any {
+                                            it.value.signed.deviceId == userInfo.deviceId
+                                        } == true
+                                ) {
+                                    log.debug { "updated outdated keys of $userId" }
+                                    keyStore.updateOutdatedKeys { it - userId }
+                                } else {
+                                    throw IllegalStateException("updated outdated keys did not contain our own device")
+                                }
                             }
                         }
                     }
