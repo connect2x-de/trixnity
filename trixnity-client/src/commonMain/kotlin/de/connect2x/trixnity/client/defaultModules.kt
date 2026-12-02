@@ -86,18 +86,9 @@ fun createDefaultOutboxMessageMediaUploaderMappingsModule() = module {
 fun createDefaultMatrixJsonModule() = module {
     single<Json> {
         val mappings = get<EventContentSerializerMappings>()
-        val config = get<MatrixClientConfiguration>()
         createMatrixEventJson(
             mappings,
-            customModule =
-                SerializersModule {
-                    contextual(
-                        TimelineEvent.Serializer(
-                            mappings.message + mappings.state,
-                            config.storeTimelineEventContentUnencrypted,
-                        )
-                    )
-                },
+            customModule = SerializersModule { contextual(TimelineEvent.Serializer(mappings.message + mappings.state)) },
         )
     }
 }

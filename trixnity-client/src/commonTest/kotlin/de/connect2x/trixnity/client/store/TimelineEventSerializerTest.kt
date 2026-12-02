@@ -35,8 +35,7 @@ class TimelineEventSerializerTest : TrixnityBaseTest() {
                     contextual(
                         TimelineEvent.Serializer(
                             EventContentSerializerMappings.default.message +
-                                EventContentSerializerMappings.default.state,
-                            true,
+                                EventContentSerializerMappings.default.state
                         )
                     )
                 }
@@ -166,25 +165,4 @@ class TimelineEventSerializerTest : TrixnityBaseTest() {
     fun `null » deserialize`() = runTest { json.decodeFromString<TimelineEvent>(nullResultJson) shouldBe nullResult }
 
     @Test fun `null » serialize`() = runTest { json.encodeToString(nullResult) shouldBe nullResultJson }
-
-    private val disabledJson =
-        createMatrixEventJson(
-            customModule =
-                SerializersModule {
-                    contextual(
-                        TimelineEvent.Serializer(
-                            EventContentSerializerMappings.default.message +
-                                EventContentSerializerMappings.default.state,
-                            false,
-                        )
-                    )
-                }
-        )
-    private val disabledJsonResult = timelineEvent(Result.success(RoomMessageEventContent.TextBased.Text("hi")))
-    private val disabledJsonResultJson = timelineEventJson(null)
-
-    @Test
-    fun `disabled » serialize`() = runTest {
-        disabledJson.encodeToString(disabledJsonResult) shouldBe disabledJsonResultJson
-    }
 }

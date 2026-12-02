@@ -105,10 +105,8 @@ data class TimelineEvent(
         )
     }
 
-    class Serializer(
-        private val mappings: Set<EventContentSerializerMapping<out RoomEventContent>>,
-        private val storeTimelineEventContentUnencrypted: Boolean,
-    ) : KSerializer<TimelineEvent> {
+    class Serializer(private val mappings: Set<EventContentSerializerMapping<out RoomEventContent>>) :
+        KSerializer<TimelineEvent> {
         override val descriptor: SerialDescriptor = buildClassSerialDescriptor("TimelineEvent")
 
         private val contentDeserializers: Map<String, KSerializer<out RoomEventContent>> by lazy {
@@ -160,7 +158,7 @@ data class TimelineEvent(
                 }
             val content: JsonObject? =
                 value.content?.getOrNull()?.let { content ->
-                    if (!storeTimelineEventContentUnencrypted || !value.isEncrypted) {
+                    if (!value.isEncrypted) {
                         null
                     } else {
                         var type: String? = null

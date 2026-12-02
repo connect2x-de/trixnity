@@ -2,7 +2,6 @@ package de.connect2x.trixnity.client
 
 import de.connect2x.trixnity.client.key.KeyService
 import de.connect2x.trixnity.client.store.Room
-import de.connect2x.trixnity.client.store.TimelineEvent
 import de.connect2x.trixnity.clientserverapi.client.sync
 import de.connect2x.trixnity.clientserverapi.model.server.Capability.ForgetForcedUponLeave
 import de.connect2x.trixnity.clientserverapi.model.user.Filters
@@ -22,9 +21,6 @@ import kotlinx.coroutines.CoroutineName
 data class MatrixClientConfiguration(
     /** Set a name for this instance. This is used to set a [CoroutineName] to the [CoroutineContext]. */
     var name: String? = null,
-
-    /** Allow to save [TimelineEvent]s unencrypted. */
-    var storeTimelineEventContentUnencrypted: Boolean = true,
 
     /** Sets the own read marker to the latest messages sent by this client. */
     var markOwnMessageAsRead: Boolean = false,

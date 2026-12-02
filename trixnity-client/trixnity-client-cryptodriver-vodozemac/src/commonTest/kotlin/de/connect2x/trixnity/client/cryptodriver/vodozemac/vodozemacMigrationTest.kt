@@ -43,7 +43,7 @@ class MigrationTest {
                 listOf(
                     repositoriesModule,
                     module {
-                        single { MatrixClientConfiguration(storeTimelineEventContentUnencrypted = true) }
+                        single { MatrixClientConfiguration() }
                         single { backgroundScope }
                         single<RepositoryMigration> {
                             VodozemacRepositoryMigration(get(), get(), get(), get(), get(), get(), get())
@@ -85,7 +85,7 @@ class MigrationTest {
                 listOf(
                     repositoriesModule,
                     module {
-                        single { MatrixClientConfiguration(storeTimelineEventContentUnencrypted = true) }
+                        single { MatrixClientConfiguration() }
                         single { backgroundScope }
                         single<RepositoryMigration> {
                             VodozemacRepositoryMigration(get(), get(), get(), get(), get(), get(), get())

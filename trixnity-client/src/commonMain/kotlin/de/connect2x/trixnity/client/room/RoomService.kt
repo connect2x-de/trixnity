@@ -397,10 +397,7 @@ class RoomServiceImpl(
                         if (oldEvent?.canBeDecrypted() == true) timelineEvent.copy(content = decryptedEventContent)
                         else oldEvent
                     log.trace { "getTimelineEvent: update decrypted TimelineEvent in store" }
-                    if (
-                        decryptedEventContent.isSuccess &&
-                            this@RoomServiceImpl.matrixClientConfig.storeTimelineEventContentUnencrypted
-                    ) {
+                    if (decryptedEventContent.isSuccess) {
                         tm.writeTransaction { roomTimelineStore.update(timelineEvent.eventId, roomId, ::updater) }
                     } else {
                         withCacheTransaction {
