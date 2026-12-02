@@ -209,13 +209,15 @@ class NotificationEventHandler(
         if (oldPushStates.isNotEmpty()) log.debug { "remove old push state: $oldPushStates" }
 
         completelyReadRooms.chunked(TRANSACTION_CHUNK_SIZE).forEach { chunk ->
-            chunk.forEach { roomId ->
-                tm.writeTransaction { notificationStore.updateState(roomId) { StoredNotificationState.Read(roomId) } }
+            tm.writeTransaction {
+                chunk.forEach { roomId ->
+                    notificationStore.updateState(roomId) { StoredNotificationState.Read(roomId) }
+                }
             }
         }
         removeNotificationRooms.chunked(TRANSACTION_CHUNK_SIZE).forEach { chunk ->
-            chunk.forEach { roomId ->
-                tm.writeTransaction {
+            tm.writeTransaction {
+                chunk.forEach { roomId ->
                     notificationStore.updateState(roomId) { oldState ->
                         when (oldState) {
                             is StoredNotificationState.SyncWithoutTimeline ->
