@@ -27,7 +27,7 @@ class RoomAccountDataEventHandler(
     internal suspend fun setRoomAccountData(accountData: List<RoomAccountDataEvent<RoomAccountDataEventContent>>) {
         if (accountData.isNotEmpty())
             accountData.chunked(TRANSACTION_CHUNK_SIZE).forEach { chunk ->
-                chunk.forEach { tm.writeTransaction { roomAccountDataStore.save(it) } }
+                tm.writeTransaction { chunk.forEach { roomAccountDataStore.save(it) } }
             }
     }
 }

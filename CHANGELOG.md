@@ -17,6 +17,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ### Fixed
 
+- Fixed wrong transaction scope on chunking
+
 ### Security
 
 ## 5.12.1

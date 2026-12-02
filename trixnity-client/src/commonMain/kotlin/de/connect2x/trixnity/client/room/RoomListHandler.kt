@@ -143,8 +143,8 @@ class RoomListHandler(
         updateIsDirectAndAvatarUrls(syncEvents, roomUpdates)
 
         val finalRoomUpdates = roomUpdates.read { toMap() }.mapValues { it.value.read { toList() } }
-        tm.writeTransaction {
-            finalRoomUpdates.entries.chunked(TRANSACTION_CHUNK_SIZE).forEach { chunk ->
+        finalRoomUpdates.entries.chunked(TRANSACTION_CHUNK_SIZE).forEach { chunk ->
+            tm.writeTransaction {
                 chunk.forEach { (roomId, updates) ->
                     roomStore.update(roomId) { oldRoom -> updates.fold(oldRoom) { room, update -> update(room) } }
                 }
