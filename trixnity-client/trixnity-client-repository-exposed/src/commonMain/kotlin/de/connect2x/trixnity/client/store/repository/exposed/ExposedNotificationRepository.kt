@@ -21,6 +21,10 @@ internal object ExposedNotification : Table("notification") {
     val roomId = varchar("roomId", length = 255)
     override val primaryKey = PrimaryKey(id)
     val value = text("value")
+
+    init {
+        index(isUnique = false, roomId)
+    }
 }
 
 internal class ExposedNotificationRepository(private val json: Json) : NotificationRepository {

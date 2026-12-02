@@ -30,6 +30,10 @@ internal object ExposedStickyEvent : Table("sticky_event_2") {
     override val primaryKey = PrimaryKey(roomId, eventId)
     val endTimeMs = long("end_time_ms")
     val value = text("value")
+
+    init {
+        index(isUnique = false, endTimeMs)
+    }
 }
 
 @MSC4354

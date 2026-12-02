@@ -2,6 +2,7 @@ package de.connect2x.trixnity.client.store.repository.room
 
 import androidx.room3.Dao
 import androidx.room3.Entity
+import androidx.room3.Index
 import androidx.room3.Insert
 import androidx.room3.OnConflictStrategy
 import androidx.room3.Query
@@ -14,7 +15,11 @@ import de.connect2x.trixnity.core.model.events.m.RelationType
 import de.connect2x.trixnity.utils.ReadTransaction
 import de.connect2x.trixnity.utils.WriteTransaction
 
-@Entity(tableName = "TimelineEventRelation", primaryKeys = ["roomId", "eventId", "relationType", "relatedEventId"])
+@Entity(
+    tableName = "TimelineEventRelation",
+    primaryKeys = ["roomId", "relatedEventId", "relationType", "eventId"],
+    indices = [Index(value = ["roomId", "eventId"])],
+)
 data class RoomTimelineEventRelation(
     val roomId: RoomId,
     val eventId: EventId,

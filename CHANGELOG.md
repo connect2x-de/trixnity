@@ -11,6 +11,9 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ### Changed
 
+- Added missing indexes and fixed primary key ordering for exposed and room databases. Exposed based databases may need
+  manual migrations.
+
 ### Deprecated
 
 ### Removed

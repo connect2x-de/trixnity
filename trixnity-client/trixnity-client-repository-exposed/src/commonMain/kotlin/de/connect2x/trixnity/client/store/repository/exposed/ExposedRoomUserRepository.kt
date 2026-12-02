@@ -21,7 +21,7 @@ import org.jetbrains.exposed.v1.r2dbc.upsert
 internal object ExposedRoomUser : Table("room_user") {
     val userId = varchar("user_id", length = 255)
     val roomId = varchar("room_id", length = 255)
-    override val primaryKey = PrimaryKey(userId, roomId)
+    override val primaryKey = PrimaryKey(roomId, userId)
     val value = text("value")
 }
 

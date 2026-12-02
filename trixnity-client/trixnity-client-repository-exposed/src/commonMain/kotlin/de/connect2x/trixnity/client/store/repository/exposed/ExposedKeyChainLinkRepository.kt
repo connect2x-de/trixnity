@@ -25,6 +25,10 @@ internal object ExposedKeyChainLink : Table("key_chain_link") {
     val signedKeyValue = varchar("signed_key_value", length = 128)
     override val primaryKey =
         PrimaryKey(signingUserId, signingKeyId, signingKeyValue, signedUserId, signedKeyId, signedKeyValue)
+
+    init {
+        index(isUnique = false, signedUserId, signedKeyId, signedKeyValue)
+    }
 }
 
 internal class ExposedKeyChainLinkRepository : KeyChainLinkRepository {

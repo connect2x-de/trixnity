@@ -2,6 +2,7 @@ package de.connect2x.trixnity.client.store.repository.room
 
 import androidx.room3.Dao
 import androidx.room3.Entity
+import androidx.room3.Index
 import androidx.room3.Insert
 import androidx.room3.OnConflictStrategy
 import androidx.room3.Query
@@ -14,7 +15,11 @@ import de.connect2x.trixnity.utils.ReadTransaction
 import de.connect2x.trixnity.utils.WriteTransaction
 import kotlinx.serialization.json.Json
 
-@Entity(tableName = "InboundMegolmSession", primaryKeys = ["senderKey", "sessionId", "roomId"])
+@Entity(
+    tableName = "InboundMegolmSession",
+    primaryKeys = ["senderKey", "sessionId", "roomId"],
+    indices = [Index(value = ["roomId", "sessionId"]), Index(value = ["hasBeenBackedUp"])],
+)
 data class RoomInboundMegolmSession(
     val senderKey: String,
     val sessionId: String,
