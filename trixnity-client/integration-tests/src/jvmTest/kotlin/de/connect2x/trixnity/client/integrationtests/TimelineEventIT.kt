@@ -55,7 +55,6 @@ import io.kotest.matchers.collections.shouldNotContain
 import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.shouldNotBe
-import io.kotest.matchers.string.shouldNotContain
 import io.kotest.matchers.types.shouldBeInstanceOf
 import io.ktor.http.*
 import kotlin.test.AfterTest
@@ -320,7 +319,7 @@ class TimelineEventIT : TrixnityBaseTest() {
 
     @OptIn(ExperimentalCoroutinesApi::class)
     @Test
-    fun shouldSaveUnencryptedTimelineEvent(): Unit =
+    fun shouldSaveDecryptedTimelineEvent(): Unit =
         runBlocking(Dispatchers.Default) {
             withTimeout(180.seconds) {
                 val database = newDatabase()
@@ -334,9 +333,6 @@ class TimelineEventIT : TrixnityBaseTest() {
                                         it.register("user", password)
                                     }
                                     .getOrThrow(),
-                            configuration = {
-                                storeTimelineEventContentUnencrypted = true
-                            },
                         )
                         .getOrThrow()
                 client.startSync()
@@ -377,66 +373,6 @@ class TimelineEventIT : TrixnityBaseTest() {
                             ?.get(exposedTimelineEvent.value)
                             .shouldNotBeNull()
                     "dino".toRegex().findAll(result).count() shouldBe 1
-                }
-            }
-        }
-
-    @OptIn(ExperimentalCoroutinesApi::class)
-    @Test
-    fun shouldNotSaveUnencryptedTimelineEvent(): Unit =
-        runBlocking(Dispatchers.Default) {
-            withTimeout(180.seconds) {
-                val database = newDatabase()
-                val client =
-                    MatrixClient.create(
-                            repositoriesModule = RepositoriesModule.exposed(database),
-                            mediaStoreModule = MediaStoreModule.inMemory(),
-                            cryptoDriverModule = CryptoDriverModule.vodozemac(),
-                            authProviderData =
-                                MatrixClientAuthProviderData.classicLoginWith(baseUrl) {
-                                        it.register("user", password)
-                                    }
-                                    .getOrThrow(),
-                            configuration = {
-                                storeTimelineEventContentUnencrypted = false
-                            },
-                        )
-                        .getOrThrow()
-                client.startSync()
-                val room =
-                    client.api.room
-                        .createRoom(initialState = listOf(InitialStateEvent(content = EncryptionEventContent(), "")))
-                        .getOrThrow()
-                client.room.getById(room).firstWithTimeout { it?.encrypted == true }
-                client.room.sendMessage(room) { text("dino") }
-
-                val eventId =
-                    client.room
-                        .getLastTimelineEvent(room)
-                        .flatMapLatest { it ?: flowOf(null) }
-                        .firstWithTimeout { it?.content?.getOrNull() is RoomMessageEventContent.TextBased.Text }
-                        ?.eventId
-                        .shouldNotBeNull()
-
-                client.stopSync()
-                client.closeSuspending()
-
-                val exposedTimelineEvent =
-                    object : Table("room_timeline_event") {
-                        val roomId = varchar("room_id", length = 255)
-                        val eventId = varchar("event_id", length = 255)
-                        override val primaryKey = PrimaryKey(roomId, this.eventId)
-                        val value = text("value")
-                    }
-                suspendTransaction(database) {
-                    exposedTimelineEvent
-                        .selectAll()
-                        .where {
-                            exposedTimelineEvent.eventId.eq(eventId.full) and exposedTimelineEvent.roomId.eq(room.full)
-                        }
-                        .firstOrNull()
-                        ?.get(exposedTimelineEvent.value)
-                        .shouldNotContain("dino")
                 }
             }
         }
@@ -705,7 +641,7 @@ class TimelineEventIT : TrixnityBaseTest() {
                 |# timeline from old room
                 |${timelineFromOldRoom.joinToString("\n|")}
             """
-                        .trimMargin()
+                        .trimMargin(),
                 )
                 val timelineFromNewRoom =
                     client1.room
@@ -727,7 +663,7 @@ class TimelineEventIT : TrixnityBaseTest() {
                 |# timeline from new room
                 |${timelineFromOldRoom.joinToString("\n|")}
             """
-                        .trimMargin()
+                        .trimMargin(),
                 )
 
                 timelineFromOldRoom shouldBe timelineFromNewRoom

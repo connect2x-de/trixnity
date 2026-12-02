@@ -158,7 +158,7 @@ abstract class RepositoryTestSuite(private val repositoriesModule: RepositoriesM
                     listOf(
                         repositoriesModule,
                         module {
-                            single { MatrixClientConfiguration(storeTimelineEventContentUnencrypted = true) }
+                            single { MatrixClientConfiguration() }
                             single { coroutineScope }
                         },
                         createDefaultEventContentSerializerMappingsModule(),

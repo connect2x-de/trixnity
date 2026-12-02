@@ -11,6 +11,9 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ### Changed
 
+- Removed `MatrixClientConfiguration.storeTimelineEventContentUnencrypted`, because there is no use case in skip storing
+  the decryption result while the key lies next to it.
+
 ### Deprecated
 
 ### Removed
