@@ -7,6 +7,11 @@ kotlin {
     addJvmTarget {
         maxHeapSize = "8g"
         maxParallelForks = 1 // Share the Synapse fixtures across all test classes.
+        systemProperty("junit.jupiter.execution.parallel.enabled", "true")
+        systemProperty("junit.jupiter.execution.parallel.mode.default", "same_thread")
+        systemProperty("junit.jupiter.execution.parallel.mode.classes.default", "concurrent")
+        systemProperty("junit.jupiter.execution.parallel.config.strategy", "dynamic")
+        systemProperty("junit.jupiter.execution.parallel.config.dynamic.factor", "0.5")
         jvmArgs(jolOpens)
         jvmArgs("-Djol.magicFieldOffset=true")
     }

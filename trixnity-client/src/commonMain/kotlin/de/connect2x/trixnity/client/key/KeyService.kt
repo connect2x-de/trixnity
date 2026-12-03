@@ -361,11 +361,7 @@ class KeyServiceImpl(
                 )
                 .getOrThrow()
                 .injectOnSuccessIntoUIA {
-                    tm.writeTransaction {
-                        keyStore.updateOutdatedKeys { oldOutdatedKeys ->
-                            oldOutdatedKeys + userInfo.userId
-                        } // ensure, we have updated keys
-                    }
+                    keyStore.refreshKeysAfterUpload(userInfo.userId)
                     val masterKey =
                         keyStore.getCrossSigningKey(userInfo.userId, MasterKey)?.value?.signed?.get<Ed25519Key>()
                     val ownDeviceKey =
@@ -373,11 +369,7 @@ class KeyServiceImpl(
 
                     keyTrustService.trustAndSignKeys(setOfNotNull(masterKey, ownDeviceKey), userInfo.userId)
                     log.debug { "wait for own device keys to be marked as cross signed and verified" }
-                    tm.writeTransaction {
-                        keyStore.updateOutdatedKeys { oldOutdatedKeys ->
-                            oldOutdatedKeys + userInfo.userId
-                        } // ensure, we have updated keys
-                    }
+                    keyStore.refreshKeysAfterUpload(userInfo.userId)
                     keyStore
                         .getDeviceKey(userInfo.userId, userInfo.deviceId)
                         .mapNotNull { it?.trustLevel }

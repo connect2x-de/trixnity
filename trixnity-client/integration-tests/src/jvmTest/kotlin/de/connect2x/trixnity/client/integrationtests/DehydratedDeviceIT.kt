@@ -14,7 +14,10 @@ import de.connect2x.trixnity.clientserverapi.client.UIA
 import de.connect2x.trixnity.clientserverapi.model.authentication.IdentifierType.User
 import de.connect2x.trixnity.clientserverapi.model.uia.AuthenticationRequest.Password
 import de.connect2x.trixnity.core.MSC3814
+import de.connect2x.trixnity.core.model.RoomId
+import de.connect2x.trixnity.core.model.UserId
 import de.connect2x.trixnity.core.model.events.InitialStateEvent
+import de.connect2x.trixnity.core.model.events.m.room.Membership
 import de.connect2x.trixnity.core.model.events.m.room.EncryptionEventContent
 import de.connect2x.trixnity.core.model.events.m.room.RoomMessageEventContent
 import de.connect2x.trixnity.crypto.key.DeviceTrustLevel
@@ -24,7 +27,6 @@ import io.ktor.http.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.filterNotNull
@@ -68,7 +70,7 @@ class DehydratedDeviceIT : SynapseTest() {
         scope.cancel()
     }
 
-    @OptIn(FlowPreview::class, ExperimentalCoroutinesApi::class)
+    @OptIn(ExperimentalCoroutinesApi::class)
     @Test
     fun createAndUseDehydratedDevice(): Unit = runBlocking(Dispatchers.Default) {
         withTimeout(30.seconds) {
@@ -77,19 +79,18 @@ class DehydratedDeviceIT : SynapseTest() {
                 initialState = listOf(InitialStateEvent(content = EncryptionEventContent(), ""))
             ).getOrThrow()
 
-            val recoveryKey = withCluePrintln("bootstrap client2 second time") {
+            val (recoveryKey, dehydratedDeviceId) = withCluePrintln("bootstrap client2 second time") {
                 val bootstrap = startedClient2.client.key.bootstrapCrossSigning()
                 bootstrap.result.getOrThrow()
                     .shouldBeInstanceOf<UIA.Success<Unit>>()
-                startedClient2.client.waitForDehydratedDevice()
-                bootstrap.recoveryKey
+                bootstrap.recoveryKey to startedClient2.client.waitForDehydratedDevice()
             }
             startedClient2.client.room.getById(roomId).filterNotNull().firstWithTimeout()
-            startedClient2.client.api.room.joinRoom(roomId)
+            startedClient2.client.api.room.joinRoom(roomId).getOrThrow()
             startedClient2.client.logout()
             startedClient2.client.closeSuspending()
 
-            startedClient1.client.user.getAll(roomId).firstWithTimeout { it.size == 2 }
+            startedClient1.client.waitForRecipientDevice(roomId, startedClient2.client.userId, dehydratedDeviceId)
             startedClient1.client.room.sendMessage(roomId) {
                 text("some encrypted message")
             }
@@ -129,7 +130,7 @@ class DehydratedDeviceIT : SynapseTest() {
         }
     }
 
-    @OptIn(FlowPreview::class, ExperimentalCoroutinesApi::class)
+    @OptIn(ExperimentalCoroutinesApi::class)
     @Test
     fun createAndUseDehydratedDeviceAfterAccountKeyReset(): Unit = runBlocking(Dispatchers.Default) {
         withTimeout(30.seconds) {
@@ -158,21 +159,20 @@ class DehydratedDeviceIT : SynapseTest() {
                     .authenticate(Password(User(username("user2")), startedClient1.password)).getOrThrow()
                 startedClient3.client.waitForDehydratedDevice(shouldNotBe = firstDehydratedDeviceId)
             }
-            val recoveryKey = withCluePrintln("bootstrap client3 second time") {
+            val (recoveryKey, dehydratedDeviceId) = withCluePrintln("bootstrap client3 second time") {
                 val bootstrap = startedClient3.client.key.bootstrapCrossSigning()
                 bootstrap.result.getOrThrow()
                     .shouldBeInstanceOf<UIA.Step<Unit>>()
                     .authenticate(Password(User(username("user2")), startedClient1.password)).getOrThrow()
                     .shouldBeInstanceOf<UIA.Success<Unit>>()
-                startedClient3.client.waitForDehydratedDevice(shouldNotBe = secondDehydratedDeviceId)
-                bootstrap.recoveryKey
+                bootstrap.recoveryKey to startedClient3.client.waitForDehydratedDevice(shouldNotBe = secondDehydratedDeviceId)
             }
             startedClient3.client.room.getById(roomId).filterNotNull().firstWithTimeout()
-            startedClient3.client.api.room.joinRoom(roomId)
+            startedClient3.client.api.room.joinRoom(roomId).getOrThrow()
             startedClient3.client.logout()
             startedClient3.client.closeSuspending()
 
-            startedClient1.client.user.getAll(roomId).firstWithTimeout { it.size == 2 }
+            startedClient1.client.waitForRecipientDevice(roomId, startedClient2.client.userId, dehydratedDeviceId)
             startedClient1.client.room.sendMessage(roomId) {
                 text("some encrypted message")
             }
@@ -216,7 +216,6 @@ class DehydratedDeviceIT : SynapseTest() {
         }
     }
 
-    @OptIn(FlowPreview::class, ExperimentalCoroutinesApi::class)
     @Test
     fun recreateDehydratedDeviceOnDeletion(): Unit = runBlocking(Dispatchers.Default) {
         withTimeout(30.seconds) {
@@ -236,6 +235,11 @@ class DehydratedDeviceIT : SynapseTest() {
                 startedClient2.client.waitForDehydratedDevice(shouldNotBe = firstDehydratedDeviceId)
             }
         }
+    }
+
+    private suspend fun MatrixClient.waitForRecipientDevice(roomId: RoomId, recipient: UserId, deviceId: String) {
+        user.getById(roomId, recipient).firstWithTimeout { it?.event?.content?.membership == Membership.JOIN }
+        key.getDeviceKeys(recipient).firstWithTimeout { keys -> keys?.any { it.deviceId == deviceId } == true }
     }
 
     private suspend fun MatrixClient.waitForDehydratedDevice(shouldNotBe: String? = null): String {

@@ -156,6 +156,14 @@ class KeyStore(
     suspend fun updateOutdatedKeys(updater: (Set<UserId>) -> Set<UserId>) =
         outdatedKeysCache.update(1) { updater(it.orEmpty()) }
 
+    internal suspend fun refreshKeysAfterUpload(userId: UserId) {
+        // An outstanding query may have read the keys before the upload. Let it finish
+        // before requesting a fresh query, since the outdated set coalesces requests.
+        getOutdatedKeysFlow().first { userId !in it }
+        tm.writeTransaction { updateOutdatedKeys { it + userId } }
+        getOutdatedKeysFlow().first { userId !in it }
+    }
+
     suspend fun getSecrets(): Map<SecretType, StoredSecret> = secretsCache.get(1).first().orEmpty()
 
     fun getSecretsFlow(): Flow<Map<SecretType, StoredSecret>> = secretsCache.get(1).map { it.orEmpty() }
