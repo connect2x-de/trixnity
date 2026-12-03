@@ -4,7 +4,6 @@ import de.connect2x.trixnity.client.CryptoDriverModule
 import de.connect2x.trixnity.client.MatrixClient
 import de.connect2x.trixnity.client.MediaStoreModule
 import de.connect2x.trixnity.client.RepositoriesModule
-import de.connect2x.trixnity.client.create
 import de.connect2x.trixnity.client.cryptodriver.vodozemac.vodozemac
 import de.connect2x.trixnity.client.media.inMemory
 import de.connect2x.trixnity.client.room
@@ -34,7 +33,6 @@ import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
 import io.ktor.http.*
-import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.time.Duration.Companion.seconds
@@ -60,7 +58,7 @@ class EncryptionIT : SynapseTest() {
         baseUrl = SynapseServers.standard
 
         client1 =
-            MatrixClient.create(
+            createTestClient(
                     repositoriesModule = RepositoriesModule.inMemory(),
                     mediaStoreModule = MediaStoreModule.inMemory(),
                     cryptoDriverModule = CryptoDriverModule.vodozemac(),
@@ -75,7 +73,7 @@ class EncryptionIT : SynapseTest() {
                 )
                 .getOrThrow()
         client2 =
-            MatrixClient.create(
+            createTestClient(
                     repositoriesModule = RepositoriesModule.inMemory(),
                     mediaStoreModule = MediaStoreModule.inMemory(),
                     cryptoDriverModule = CryptoDriverModule.vodozemac(),
@@ -93,12 +91,6 @@ class EncryptionIT : SynapseTest() {
         client2.startSync()
         client1.syncState.firstWithTimeout { it == SyncState.RUNNING }
         client2.syncState.firstWithTimeout { it == SyncState.RUNNING }
-    }
-
-    @AfterTest
-    fun afterEach() {
-        client1.close()
-        client2.close()
     }
 
     @Test
@@ -190,7 +182,7 @@ class EncryptionIT : SynapseTest() {
                 client2.closeSuspending()
 
                 val clientFromStoreDatabase = newDatabase()
-                MatrixClient.create(
+                createTestClient(
                         repositoriesModule = RepositoriesModule.exposed(clientFromStoreDatabase),
                         mediaStoreModule = MediaStoreModule.inMemory(),
                         cryptoDriverModule = CryptoDriverModule.vodozemac(),
@@ -212,7 +204,7 @@ class EncryptionIT : SynapseTest() {
                     }
                 val clientFromLogin = run {
                     val database = newDatabase()
-                    MatrixClient.create(
+                    createTestClient(
                             repositoriesModule = RepositoriesModule.exposed(database),
                             mediaStoreModule = MediaStoreModule.inMemory(),
                             cryptoDriverModule = CryptoDriverModule.vodozemac(),
@@ -245,7 +237,7 @@ class EncryptionIT : SynapseTest() {
                             .trimIndent(),
                     )
                     val clientFromStore = run {
-                        MatrixClient.create(
+                        createTestClient(
                                 repositoriesModule = RepositoriesModule.exposed(clientFromStoreDatabase),
                                 mediaStoreModule = MediaStoreModule.inMemory(),
                                 cryptoDriverModule = CryptoDriverModule.vodozemac(),
@@ -257,7 +249,7 @@ class EncryptionIT : SynapseTest() {
                         coroutineScope {
                             launch {
                                 repeat(messageCount) { i ->
-                                    MatrixClient.create(
+                                    createTestClient(
                                             repositoriesModule = RepositoriesModule.inMemory(),
                                             mediaStoreModule = MediaStoreModule.inMemory(),
                                             cryptoDriverModule = CryptoDriverModule.vodozemac(),

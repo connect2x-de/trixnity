@@ -4,7 +4,6 @@ import de.connect2x.trixnity.client.CryptoDriverModule
 import de.connect2x.trixnity.client.MatrixClient
 import de.connect2x.trixnity.client.MediaStoreModule
 import de.connect2x.trixnity.client.RepositoriesModule
-import de.connect2x.trixnity.client.create
 import de.connect2x.trixnity.client.cryptodriver.vodozemac.vodozemac
 import de.connect2x.trixnity.client.media
 import de.connect2x.trixnity.client.media.inMemory
@@ -20,7 +19,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.jetbrains.exposed.v1.r2dbc.R2dbcDatabase
-import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.time.Duration.Companion.seconds
@@ -38,7 +36,7 @@ class MediaIT : SynapseTest() {
 
         val repositoriesModule1 = RepositoriesModule.exposed(database)
 
-        client = MatrixClient.create(
+        client = createTestClient(
             repositoriesModule = repositoriesModule1,
             mediaStoreModule = MediaStoreModule.inMemory(),
             cryptoDriverModule = CryptoDriverModule.vodozemac(),
@@ -48,11 +46,6 @@ class MediaIT : SynapseTest() {
         ).getOrThrow()
         client.startSync()
         client.syncState.firstWithTimeout { it == SyncState.RUNNING }
-    }
-
-    @AfterTest
-    fun afterEach() {
-        client.close()
     }
 
     @Test

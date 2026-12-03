@@ -24,17 +24,14 @@ import de.connect2x.trixnity.crypto.key.DeviceTrustLevel
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
 import io.ktor.http.*
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
-import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.time.Duration.Companion.seconds
@@ -43,8 +40,6 @@ import kotlin.time.Duration.Companion.seconds
 class DehydratedDeviceIT : SynapseTest() {
     private lateinit var startedClient1: StartedClient
     private lateinit var startedClient2: StartedClient
-
-    private val scope = CoroutineScope(Dispatchers.Default)
 
     lateinit var baseUrl: Url
 
@@ -61,13 +56,6 @@ class DehydratedDeviceIT : SynapseTest() {
         ) {
             experimentalFeatures.enableMSC3814 = true
         }
-    }
-
-    @AfterTest
-    fun afterEach() {
-        startedClient1.client.close()
-        startedClient2.client.close()
-        scope.cancel()
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)

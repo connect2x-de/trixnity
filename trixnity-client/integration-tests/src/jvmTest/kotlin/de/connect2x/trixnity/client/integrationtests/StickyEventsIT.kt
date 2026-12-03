@@ -19,14 +19,11 @@ import de.connect2x.trixnity.core.model.events.m.rtc.CallRtcApplication
 import de.connect2x.trixnity.core.model.events.m.rtc.RtcMemberEventContent
 import de.connect2x.trixnity.core.model.events.m.rtc.RtcMemberId
 import io.ktor.http.*
-import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.cancel
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 
@@ -34,8 +31,6 @@ import kotlinx.coroutines.withTimeout
 class StickyEventsIT : SynapseTest() {
     private lateinit var startedClient1: StartedClient
     private lateinit var startedClient2: StartedClient
-
-    private val scope = CoroutineScope(Dispatchers.Default)
 
     lateinit var baseUrl: Url
 
@@ -61,13 +56,6 @@ class StickyEventsIT : SynapseTest() {
             ) {
                 experimentalFeatures.enableMSC4354 = true
             }
-    }
-
-    @AfterTest
-    fun afterEach() {
-        startedClient1.client.close()
-        startedClient2.client.close()
-        scope.cancel()
     }
 
     @OptIn(MSC4143::class, MSC4354::class, MSC4193::class)

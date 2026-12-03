@@ -51,8 +51,6 @@ class LogoutIT : SynapseTest() {
                 startedClient2.client.loginState.firstWithTimeout { it == LoginState.LOGGED_OUT }
             }
 
-            startedClient1.client.closeSuspending()
-            startedClient2.client.closeSuspending()
         }
     }
 
@@ -91,7 +89,6 @@ class LogoutIT : SynapseTest() {
                 }
             }
             startedClient.client.loginState.value shouldBe LOGGED_IN
-            startedClient.client.closeSuspending()
         }
     }
 
@@ -111,7 +108,6 @@ class LogoutIT : SynapseTest() {
 
             startedClient.client.startSync()
             startedClient.client.loginState.firstWithTimeout { it == LoginState.LOGGED_OUT }
-            startedClient.client.closeSuspending()
         }
     }
 }

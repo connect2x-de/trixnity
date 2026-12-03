@@ -4,7 +4,6 @@ import de.connect2x.trixnity.client.CryptoDriverModule
 import de.connect2x.trixnity.client.MatrixClient
 import de.connect2x.trixnity.client.MediaStoreModule
 import de.connect2x.trixnity.client.RepositoriesModule
-import de.connect2x.trixnity.client.create
 import de.connect2x.trixnity.client.cryptodriver.vodozemac.vodozemac
 import de.connect2x.trixnity.client.flatten
 import de.connect2x.trixnity.client.flattenValues
@@ -55,11 +54,9 @@ import io.kotest.matchers.shouldBe
 import io.kotest.matchers.shouldNotBe
 import io.kotest.matchers.types.shouldBeInstanceOf
 import io.ktor.http.*
-import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.time.Duration.Companion.seconds
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
@@ -107,7 +104,7 @@ class TimelineEventIT : SynapseTest() {
         val repositoriesModule2 = RepositoriesModule.exposed(database2)
 
         client1 =
-            MatrixClient.create(
+            createTestClient(
                     repositoriesModule = repositoriesModule1,
                     mediaStoreModule = MediaStoreModule.inMemory(),
                     cryptoDriverModule = CryptoDriverModule.vodozemac(),
@@ -122,7 +119,7 @@ class TimelineEventIT : SynapseTest() {
                 )
                 .getOrThrow()
         client2 =
-            MatrixClient.create(
+            createTestClient(
                     repositoriesModule = repositoriesModule2,
                     mediaStoreModule = MediaStoreModule.inMemory(),
                     cryptoDriverModule = CryptoDriverModule.vodozemac(),
@@ -140,12 +137,6 @@ class TimelineEventIT : SynapseTest() {
         client2.startSync()
         client1.syncState.firstWithTimeout { it == SyncState.RUNNING }
         client2.syncState.firstWithTimeout { it == SyncState.RUNNING }
-    }
-
-    @AfterTest
-    fun afterEach() {
-        client1.close()
-        client2.close()
     }
 
     @Test
@@ -241,7 +232,7 @@ class TimelineEventIT : SynapseTest() {
                         .firstWithTimeout()
 
                 client1.room.getById(room).firstWithTimeout { it?.lastEventId == eventIdD }
-                val coroutineScope = CoroutineScope(Dispatchers.Default)
+                val coroutineScope = createTestScope()
                 val timelineEvent =
                     client1.room.getTimelineEvent(room, eventIdA).filterNotNull().stateIn(coroutineScope)
                 withCluePrintln("wait for D") {
@@ -311,7 +302,7 @@ class TimelineEventIT : SynapseTest() {
             withTimeout(180.seconds) {
                 val database = newDatabase()
                 val client =
-                    MatrixClient.create(
+                    createTestClient(
                             repositoriesModule = RepositoriesModule.exposed(database),
                             mediaStoreModule = MediaStoreModule.inMemory(),
                             cryptoDriverModule = CryptoDriverModule.vodozemac(),
@@ -386,7 +377,7 @@ class TimelineEventIT : SynapseTest() {
 
                 val baseUrl = SynapseServers.standard
                 val client3 =
-                    MatrixClient.create(
+                    createTestClient(
                             repositoriesModule = RepositoriesModule.inMemory(),
                             mediaStoreModule = MediaStoreModule.inMemory(),
                             cryptoDriverModule = CryptoDriverModule.vodozemac(),

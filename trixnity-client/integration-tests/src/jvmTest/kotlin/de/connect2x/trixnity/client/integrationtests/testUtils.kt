@@ -35,6 +35,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import org.jetbrains.exposed.v1.r2dbc.R2dbcDatabase
+import org.jetbrains.exposed.v1.r2dbc.transactions.suspendTransaction
 import kotlin.random.Random
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
@@ -62,21 +63,40 @@ suspend fun MatrixClientServerApiClient.register(
     return ClassicMatrixClientAuthProviderData(baseUrl, accessToken, expiresIn, refreshToken)
 }
 
-fun newDatabase() = R2dbcDatabase.connect("r2dbc:h2:mem:///${Random.nextString(22)};DB_CLOSE_DELAY=-1;")
+fun SynapseTest.newDatabase(url: String = "r2dbc:h2:mem:///${Random.nextString(22)}"): R2dbcDatabase {
+    val database = R2dbcDatabase.connect("$url;DB_CLOSE_DELAY=-1;")
+    onCleanup { suspendTransaction(database) { exec("SET DB_CLOSE_DELAY 0") } }
+    return database
+}
 
 data class StartedClient(
     val client: MatrixClient,
     val password: String
 )
 
-suspend fun registerAndStartClient(
+internal suspend fun SynapseTest.createTestClient(
+    repositoriesModule: RepositoriesModule,
+    mediaStoreModule: MediaStoreModule,
+    cryptoDriverModule: CryptoDriverModule,
+    authProviderData: MatrixClientAuthProviderData? = null,
+    configuration: MatrixClientConfiguration.() -> Unit = {},
+): Result<MatrixClient> = MatrixClient.create(
+    repositoriesModule = repositoriesModule,
+    mediaStoreModule = mediaStoreModule,
+    cryptoDriverModule = cryptoDriverModule,
+    authProviderData = authProviderData,
+    coroutineContext = createTestScope().coroutineContext,
+    configuration = configuration,
+).onSuccess { client -> onCleanup { client.closeSuspending() } }
+
+suspend fun SynapseTest.registerAndStartClient(
     name: String,
     username: String,
     baseUrl: Url,
     repositoriesModule: RepositoriesModule,
     configuration: MatrixClientConfiguration.() -> Unit = {}
 ): StartedClient {
-    val client = MatrixClient.create(
+    val client = createTestClient(
         repositoriesModule = repositoriesModule,
         mediaStoreModule = MediaStoreModule.inMemory(),
         cryptoDriverModule = CryptoDriverModule.vodozemac(),
@@ -94,14 +114,14 @@ suspend fun registerAndStartClient(
     return StartedClient(client, defaultPassword)
 }
 
-suspend fun startClient(
+suspend fun SynapseTest.startClient(
     name: String,
     username: String,
     baseUrl: Url,
     repositoriesModule: RepositoriesModule,
     configuration: MatrixClientConfiguration.() -> Unit = {}
 ): StartedClient {
-    val client = MatrixClient.create(
+    val client = createTestClient(
         repositoriesModule = repositoriesModule,
         mediaStoreModule = MediaStoreModule.inMemory(),
         cryptoDriverModule = CryptoDriverModule.vodozemac(),

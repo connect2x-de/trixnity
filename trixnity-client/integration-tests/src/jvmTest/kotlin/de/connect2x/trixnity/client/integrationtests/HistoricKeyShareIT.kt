@@ -17,7 +17,6 @@ import de.connect2x.trixnity.core.model.events.m.room.Membership.JOIN
 import de.connect2x.trixnity.core.model.events.m.room.RoomMessageEventContent
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
-import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.time.Duration.Companion.seconds
@@ -36,12 +35,6 @@ class HistoricKeyShareIT : SynapseTest() {
         val baseUrl = SynapseServers.standard
         startedClient1 = registerAndStartClient("client1", username("user1"), baseUrl, RepositoriesModule.exposed(newDatabase()))
         startedClient2 = registerAndStartClient("client2", username("user2"), baseUrl, RepositoriesModule.exposed(newDatabase()))
-    }
-
-    @AfterTest
-    fun afterEach() {
-        startedClient1.client.close()
-        startedClient2.client.close()
     }
 
     @Test

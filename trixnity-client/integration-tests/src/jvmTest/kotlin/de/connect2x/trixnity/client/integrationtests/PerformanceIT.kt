@@ -22,7 +22,6 @@ import de.connect2x.trixnity.core.model.events.m.room.EncryptedMessageEventConte
 import de.connect2x.trixnity.core.model.events.m.room.EncryptionEventContent
 import de.connect2x.trixnity.core.model.events.m.room.RoomMessageEventContent
 import de.connect2x.trixnity.core.subscribeEventList
-import de.connect2x.trixnity.utils.nextString
 import io.kotest.matchers.comparables.shouldBeLessThan
 import io.kotest.matchers.doubles.shouldBeGreaterThan
 import io.kotest.matchers.nulls.shouldNotBeNull
@@ -41,12 +40,13 @@ import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withTimeout
 import org.jetbrains.exposed.v1.r2dbc.R2dbcDatabase
+import org.junit.jupiter.api.io.TempDir
 import org.junit.jupiter.api.parallel.Isolated
+import java.nio.file.Path
 import org.openjdk.jol.info.GraphStats
 import org.testcontainers.postgresql.PostgreSQLContainer
 import org.testcontainers.postgresql.PostgreSQLContainer.POSTGRESQL_PORT
 import kotlin.math.roundToInt
-import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.time.Clock
 import kotlin.time.Duration
@@ -62,13 +62,13 @@ private val log = Logger("de.connect2x.trixnity.client.integrationtests.Performa
 class PerformanceIT : SynapseTest() {
 
     @Test
-    fun realmVsExposedSyncSpeed(): Unit = runBlocking(Dispatchers.Default) {
+    fun realmVsExposedSyncSpeed(@TempDir directory: Path): Unit = runBlocking(Dispatchers.Default) {
         val results = measureSync(
             { baseUrl ->
                 registerAndStartClient(
                     "exposed", username("exposed"), baseUrl,
                     repositoriesModule = RepositoriesModule.exposed(
-                        R2dbcDatabase.connect("r2dbc:h2:file:///./build/tmp/test/${Random.nextString(22)};DB_CLOSE_DELAY=-1;")
+                        newDatabase("r2dbc:h2:file:///$directory/exposed")
                     ),
                 ).client
             },
@@ -76,7 +76,7 @@ class PerformanceIT : SynapseTest() {
                 registerAndStartClient(
                     "room", username("room"), baseUrl,
                     repositoriesModule = RepositoriesModule.room(
-                        Room.databaseBuilder<TrixnityRoomDatabase>("build/tmp/test/${Random.nextString(22)}.db").apply {
+                        Room.databaseBuilder<TrixnityRoomDatabase>(directory.resolve("room.db").toString()).apply {
                             setDriver(BundledSQLiteDriver())
                         }),
                 ).client
@@ -133,8 +133,8 @@ class PerformanceIT : SynapseTest() {
 
     @Test
     fun fullClientVsBotModeSyncSpeed(): Unit = runBlocking(Dispatchers.Default) {
-        val matrixPostgresql1 = PostgreSQLContainer("postgres:16").apply { start() }
-        val matrixPostgresql2 = PostgreSQLContainer("postgres:16").apply { start() }
+        val matrixPostgresql1 = startClientDatabase()
+        val matrixPostgresql2 = startClientDatabase()
         val results = measureSync(
             { baseUrl ->
                 registerAndStartClient(
@@ -181,9 +181,6 @@ class PerformanceIT : SynapseTest() {
         printTable("initialMessages", results.initialMessages)
         printTable("messages", results.messages)
         printTable("total", results.total)
-
-        matrixPostgresql1.stop()
-        matrixPostgresql2.stop()
 
         (results.total[1].duration / results.total[0].duration) shouldBeLessThan 80.0 // %
         (results.total[2].duration / results.total[1].duration) shouldBeLessThan 80.0 // %
@@ -356,6 +353,11 @@ class PerformanceIT : SynapseTest() {
                 memoryFootprint = checkNotNull(memAfter)
             )
         }
+
+    private fun startClientDatabase() = PostgreSQLContainer("postgres:16").apply {
+        onCleanup { stop() }
+        start()
+    }
 
     private fun PostgreSQLContainer.getDatabase(): R2dbcDatabase {
         return R2dbcDatabase.connect(

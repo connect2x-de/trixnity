@@ -35,13 +35,10 @@ import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldStartWith
 import io.kotest.matchers.types.shouldBeInstanceOf
-import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.time.Duration.Companion.seconds
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapNotNull
@@ -55,7 +52,7 @@ class NotificationIT : SynapseTest() {
     private lateinit var startedClient1: StartedClient
     private lateinit var startedClient2: StartedClient
 
-    private val scope = CoroutineScope(Dispatchers.Default)
+    private val scope = createTestScope()
 
     @BeforeTest
     fun beforeEach(): Unit = runBlocking {
@@ -68,13 +65,6 @@ class NotificationIT : SynapseTest() {
                 RepositoriesModule.exposed(newDatabase()),
             )
         startedClient2 = registerAndStartClient("client2", username("user2"), baseUrl, RepositoriesModule.exposed(newDatabase()))
-    }
-
-    @AfterTest
-    fun afterEach() {
-        startedClient1.client.close()
-        startedClient2.client.close()
-        scope.cancel()
     }
 
     @Test

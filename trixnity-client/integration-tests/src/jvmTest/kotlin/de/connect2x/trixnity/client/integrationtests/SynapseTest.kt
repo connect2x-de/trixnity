@@ -9,6 +9,16 @@ import org.testcontainers.postgresql.PostgreSQLContainer
 import org.testcontainers.utility.DockerImageName
 import org.testcontainers.utility.MountableFile
 import java.util.concurrent.atomic.AtomicLong
+import java.util.concurrent.ConcurrentLinkedDeque
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.job
+import kotlinx.coroutines.runBlocking
+import kotlin.test.AfterTest
+import org.junit.jupiter.api.Assertions.assertAll
+import org.junit.jupiter.api.function.Executable
 
 abstract class SynapseTest : TrixnityBaseTest() {
     private companion object {
@@ -16,6 +26,21 @@ abstract class SynapseTest : TrixnityBaseTest() {
     }
 
     private val testId = nextTestId.incrementAndGet()
+
+    private val cleanup = ConcurrentLinkedDeque<Executable>()
+
+    internal fun createTestScope() = CoroutineScope(Dispatchers.Default + SupervisorJob()).also { scope ->
+        onCleanup { scope.coroutineContext.job.cancelAndJoin() }
+    }
+
+    internal fun onCleanup(action: suspend () -> Unit) {
+        cleanup.addFirst(Executable { runBlocking { action() } })
+    }
+
+    @AfterTest
+    fun closeTestResources() {
+        assertAll(cleanup)
+    }
 
     protected fun username(name: String) = "${name.lowercase()}-$testId"
 }

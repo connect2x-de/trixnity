@@ -20,7 +20,6 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.withTimeoutOrNull
 import org.junit.jupiter.api.fail
-import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.time.Duration.Companion.milliseconds
@@ -39,13 +38,6 @@ class FallbackKeyIT : SynapseTest() {
             registerAndStartClient("client1", username("user1"), baseUrl, RepositoriesModule.exposed(newDatabase()))
         startedClient2 = startClient("client2", username("user1"), baseUrl, RepositoriesModule.exposed(newDatabase()))
         startedClient3 = startClient("client3", username("user1"), baseUrl, RepositoriesModule.exposed(newDatabase()))
-    }
-
-    @AfterTest
-    fun afterEach() {
-        startedClient1.client.close()
-        startedClient2.client.close()
-        startedClient3.client.close()
     }
 
     @Test

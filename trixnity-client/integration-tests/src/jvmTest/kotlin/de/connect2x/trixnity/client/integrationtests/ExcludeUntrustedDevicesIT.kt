@@ -4,7 +4,6 @@ import de.connect2x.trixnity.client.CryptoDriverModule
 import de.connect2x.trixnity.client.MatrixClient
 import de.connect2x.trixnity.client.MediaStoreModule
 import de.connect2x.trixnity.client.RepositoriesModule
-import de.connect2x.trixnity.client.create
 import de.connect2x.trixnity.client.cryptodriver.vodozemac.vodozemac
 import de.connect2x.trixnity.client.key
 import de.connect2x.trixnity.client.media.inMemory
@@ -34,7 +33,6 @@ import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
 import io.ktor.http.*
-import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.time.Duration.Companion.seconds
@@ -56,7 +54,7 @@ class ExcludeUntrustedDevicesIT : SynapseTest() {
         baseUrl = SynapseServers.standard
 
         client1 =
-            MatrixClient.create(
+            createTestClient(
                     repositoriesModule = RepositoriesModule.inMemory(),
                     mediaStoreModule = MediaStoreModule.inMemory(),
                     cryptoDriverModule = CryptoDriverModule.vodozemac(),
@@ -67,7 +65,7 @@ class ExcludeUntrustedDevicesIT : SynapseTest() {
                 )
                 .getOrThrow()
         client2 =
-            MatrixClient.create(
+            createTestClient(
                     repositoriesModule = RepositoriesModule.inMemory(),
                     mediaStoreModule = MediaStoreModule.inMemory(),
                     cryptoDriverModule = CryptoDriverModule.vodozemac(),
@@ -87,15 +85,8 @@ class ExcludeUntrustedDevicesIT : SynapseTest() {
         client2.syncState.firstWithTimeout { it == SyncState.RUNNING }
     }
 
-    @AfterTest
-    fun afterEach() {
-        client1.close()
-        client2.close()
-        if (::client3.isInitialized) client3.close()
-    }
-
     private suspend fun createClient3(excludeNotCrossSignedDevices: Boolean): MatrixClient =
-        MatrixClient.create(
+        createTestClient(
                 repositoriesModule = RepositoriesModule.inMemory(),
                 mediaStoreModule = MediaStoreModule.inMemory(),
                 cryptoDriverModule = CryptoDriverModule.vodozemac(),
