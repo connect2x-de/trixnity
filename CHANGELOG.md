@@ -26,6 +26,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ### Security
 
+- Addressed critical Trivy findings.
+
 ## 5.12.1
 
 ### Fixed
