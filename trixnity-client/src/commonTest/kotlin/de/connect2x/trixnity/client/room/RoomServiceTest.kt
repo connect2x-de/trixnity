@@ -59,6 +59,7 @@ import kotlin.time.Clock
 import kotlin.time.Duration.Companion.ZERO
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -423,6 +424,41 @@ class RoomServiceTest : TrixnityBaseTest() {
         result.shouldNotBeNull()
         result.content?.exceptionOrNull() shouldBe TimelineEventContentError.DecryptionAlgorithmNotSupported
     }
+
+    @Test
+    fun `getTimelineEvent » event can be decrypted » keep concurrent store changes when saving decrypted event`() =
+        runTest {
+            val expectedDecryptedEvent = RoomMessageEventContent.TextBased.Text("decrypted")
+            val decryptionStarted = CompletableDeferred<Unit>()
+            val continueDecryption = CompletableDeferred<Unit>()
+            roomEventDecryptionServiceMock.returnDecryptFlow = {
+                decryptionStarted.complete(Unit)
+                continueDecryption.await()
+                emit(Result.success(expectedDecryptedEvent))
+            }
+            tm.writeTransaction {
+                roomTimelineStore.add(encryptedTimelineEvent.copy(gap = TimelineEvent.Gap.GapAfter("batch")))
+            }
+
+            val result = async { cut.getTimelineEvent(room, eventId).first { it?.content?.isSuccess == true } }
+            decryptionStarted.await()
+
+            // the stored event changes while decryption is running (e.g. sync links the timeline)
+            val nextEventId = EventId("\$event2")
+            tm.writeTransaction {
+                roomTimelineStore.update(eventId, room) { it?.copy(nextEventId = nextEventId, gap = null) }
+            }
+            continueDecryption.complete(Unit)
+
+            val expectedTimelineEvent =
+                encryptedTimelineEvent.copy(
+                    nextEventId = nextEventId,
+                    gap = null,
+                    content = Result.success(expectedDecryptedEvent),
+                )
+            result.await() shouldBe expectedTimelineEvent
+            roomTimelineStore.get(eventId, room).first() shouldBe expectedTimelineEvent
+        }
 
     @Test
     fun `getTimelineEvent » content has been replaced » replace content with content of other timeline event`() =

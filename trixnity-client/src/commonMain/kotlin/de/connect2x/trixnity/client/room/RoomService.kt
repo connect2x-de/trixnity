@@ -394,7 +394,7 @@ class RoomServiceImpl(
                     fun updater(oldEvent: TimelineEvent?): TimelineEvent? =
                         // we check here again, because an event could be redacted at the
                         // same time
-                        if (oldEvent?.canBeDecrypted() == true) timelineEvent.copy(content = decryptedEventContent)
+                        if (oldEvent?.canBeDecrypted() == true) oldEvent.copy(content = decryptedEventContent)
                         else oldEvent
                     log.trace { "getTimelineEvent: update decrypted TimelineEvent in store" }
                     if (decryptedEventContent.isSuccess) {
