@@ -11,3 +11,7 @@ vulnerabilities:
     statement: Only affects local build tools (dokka)
   - id: CVE-2026-90711
     statement: Only affects local build tools (node-js)
+  - id: CVE-2026-140004
+    paths: ["kotlin-js-store/yarn.lock"]
+    purls: ["pkg:npm/websocket-driver@0.7.4"]
+    statement: Webpack dev server uses SockJS, which requires websocket-driver ^0.7.4.
