@@ -36,14 +36,6 @@ kotlin {
     withAndroidLibrary("$group.vodozemac.binaries")
 }
 
-androidComponents {
-    beforeVariants {
-        if (it.buildType == "debug") {
-            it.enable = false
-        }
-    }
-}
-
 data class Hashes(
     val jvmJni: Provider<String>,
     val androidJni: Provider<String>,
