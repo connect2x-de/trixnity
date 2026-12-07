@@ -1,3 +1,5 @@
+import de.connect2x.conventions.withAndroidLibrary
+
 plugins {
     alias(sharedLibs.plugins.kotlin.multiplatform)
     alias(sharedLibs.plugins.kotlin.serialization)
@@ -8,6 +10,7 @@ kotlin {
     addJvmTarget()
     addJsTarget(rootDir, browserEnabled = false)
     addAndroidTarget()
+    withAndroidLibrary("$group.client.media.okio")
     addNativeTargets()
     applyDefaultHierarchyTemplate()
     sourceSets {
