@@ -241,6 +241,7 @@ constructor(
     objects: ObjectFactory,
     private val layout: ProjectLayout,
     private val fileSystemOperations: FileSystemOperations,
+    private val archiveOperations: ArchiveOperations,
 ) : OutputDirProvider() {
 
     @get:Input val url: Property<String> = objects.property<String>()
@@ -279,7 +280,7 @@ constructor(
         }
 
         fileSystemOperations.copy {
-            from(project.tarTree(tmpFile)) { subdirectory.orNull?.also { into(it) } }
+            from(archiveOperations.tarTree(tmpFile)) { subdirectory.orNull?.also { into(it) } }
             into(outputDirectory)
         }
     }
@@ -287,7 +288,11 @@ constructor(
 
 abstract class CopyTar
 @Inject
-constructor(objects: ObjectFactory, private val fileSystemOperations: FileSystemOperations) : OutputDirProvider() {
+constructor(
+    objects: ObjectFactory,
+    private val fileSystemOperations: FileSystemOperations,
+    private val archiveOperations: ArchiveOperations,
+) : OutputDirProvider() {
 
     @get:InputFile val file: RegularFileProperty = objects.fileProperty()
 
@@ -296,7 +301,7 @@ constructor(objects: ObjectFactory, private val fileSystemOperations: FileSystem
     @TaskAction
     fun run() {
         fileSystemOperations.copy {
-            from(project.tarTree(file)) { subdirectory.orNull?.also { into(it) } }
+            from(archiveOperations.tarTree(file)) { subdirectory.orNull?.also { into(it) } }
             into(outputDir)
         }
     }
