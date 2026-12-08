@@ -21,8 +21,12 @@ import org.jetbrains.exposed.v1.r2dbc.upsert
 internal object ExposedRoomUserReceipts : Table("room_user_receipts") {
     val userId = varchar("user_id", length = 255)
     val roomId = varchar("room_id", length = 255)
-    override val primaryKey = PrimaryKey(userId, roomId)
+    override val primaryKey = PrimaryKey(roomId, userId)
     val value = text("value")
+
+    init {
+        index(isUnique = false, roomId)
+    }
 }
 
 internal class ExposedRoomUserReceiptsRepository(private val json: Json) : RoomUserReceiptsRepository {

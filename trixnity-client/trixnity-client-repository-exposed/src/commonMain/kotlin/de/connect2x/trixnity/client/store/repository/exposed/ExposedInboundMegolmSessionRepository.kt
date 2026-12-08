@@ -34,6 +34,11 @@ internal object ExposedInboundMegolmSession : Table("inbound_megolm_session") {
     val forwardingCurve25519KeyChain = text("forwarding_curve25519_key_chain").nullable()
     val pickled = text("pickled").nullable()
     val value = text("value").nullable()
+
+    init {
+        index(isUnique = false, roomId, sessionId)
+        index(isUnique = false, hasBeenBackedUp)
+    }
 }
 
 internal class ExposedInboundMegolmSessionRepository(private val json: Json) : InboundMegolmSessionRepository {

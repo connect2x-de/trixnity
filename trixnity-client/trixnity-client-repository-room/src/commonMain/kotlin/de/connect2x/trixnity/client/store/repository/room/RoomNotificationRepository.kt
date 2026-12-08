@@ -2,6 +2,7 @@ package de.connect2x.trixnity.client.store.repository.room
 
 import androidx.room3.Dao
 import androidx.room3.Entity
+import androidx.room3.Index
 import androidx.room3.Insert
 import androidx.room3.OnConflictStrategy
 import androidx.room3.Query
@@ -12,7 +13,7 @@ import de.connect2x.trixnity.utils.ReadTransaction
 import de.connect2x.trixnity.utils.WriteTransaction
 import kotlinx.serialization.json.Json
 
-@Entity(tableName = "Notification", primaryKeys = ["id"])
+@Entity(tableName = "Notification", primaryKeys = ["id"], indices = [Index(value = ["roomId"])])
 data class RoomNotification(val id: String, val roomId: RoomId, val value: String)
 
 @Dao

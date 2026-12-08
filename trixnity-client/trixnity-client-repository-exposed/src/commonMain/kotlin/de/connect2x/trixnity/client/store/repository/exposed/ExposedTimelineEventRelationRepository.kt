@@ -23,7 +23,11 @@ internal object ExposedTimelineEventRelation : Table("room_timeline_event_relati
     val eventId = varchar("event_id", length = 128)
     val relationType = varchar("relation_type", length = 128)
     val relatedEventId = varchar("related_event_id", length = 128)
-    override val primaryKey = PrimaryKey(roomId, eventId, relationType, relatedEventId)
+    override val primaryKey = PrimaryKey(roomId, relatedEventId, relationType, eventId)
+
+    init {
+        index(isUnique = false, roomId, eventId)
+    }
 }
 
 internal class ExposedTimelineEventRelationRepository : TimelineEventRelationRepository {

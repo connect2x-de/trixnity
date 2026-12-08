@@ -2,6 +2,7 @@ package de.connect2x.trixnity.client.store.repository.room
 
 import androidx.room3.Dao
 import androidx.room3.Entity
+import androidx.room3.Index
 import androidx.room3.Insert
 import androidx.room3.OnConflictStrategy
 import androidx.room3.Query
@@ -15,6 +16,7 @@ import de.connect2x.trixnity.utils.WriteTransaction
 @Entity(
     tableName = "KeyChainLink",
     primaryKeys = ["signingUserId", "signingKeyId", "signingKeyValue", "signedUserId", "signedKeyId", "signedKeyValue"],
+    indices = [Index(value = ["signedUserId", "signedKeyId", "signedKeyValue"])],
 )
 data class RoomKeyChainLink(
     val signingUserId: UserId,

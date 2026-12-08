@@ -13,7 +13,7 @@ import de.connect2x.trixnity.utils.ReadTransaction
 import de.connect2x.trixnity.utils.WriteTransaction
 import kotlinx.serialization.json.Json
 
-@Entity(tableName = "RoomUserReceipts", primaryKeys = ["userId", "roomId"])
+@Entity(tableName = "RoomUserReceipts", primaryKeys = ["roomId", "userId"])
 data class RoomRoomUserReceipts(val userId: UserId, val roomId: RoomId, val value: String)
 
 @Dao
