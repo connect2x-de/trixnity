@@ -101,6 +101,10 @@ class UserServiceMock : UserService {
         throw NotImplementedError()
     }
 
+    override fun getLastKnownPresence(userId: UserId): Flow<UserPresence?> {
+        throw NotImplementedError()
+    }
+
     override fun getPresence(userId: UserId): Flow<UserPresence?> {
         throw NotImplementedError()
     }

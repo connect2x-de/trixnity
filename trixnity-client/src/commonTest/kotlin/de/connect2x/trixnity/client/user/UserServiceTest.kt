@@ -45,6 +45,7 @@ import de.connect2x.trixnity.test.utils.runTest
 import de.connect2x.trixnity.test.utils.scheduleSetup
 import io.kotest.matchers.shouldBe
 import kotlin.test.Test
+import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Instant
@@ -53,6 +54,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.yield
 
 class UserServiceTest : TrixnityBaseTest() {
     private val tm = NoOpStoreTransactionManager
@@ -884,6 +886,28 @@ class UserServiceTest : TrixnityBaseTest() {
             }
             resultFlow.first() shouldBe false
         }
+
+    @Test
+    fun `getLastKnownPresence preserves an old offline report`() = runTest {
+        val lastActive = clock.now() - 100.days
+        val report = UserPresence(Presence.OFFLINE, lastUpdate = lastActive, lastActive = lastActive)
+        tm.writeTransaction { userPresenceStore.setPresence(alice, report) }
+
+        cut.getPresence(alice).first() shouldBe null
+        cut.getLastKnownPresence(alice).first() shouldBe report
+    }
+
+    @Test
+    fun `getLastKnownPresence emits missing data and updates before sync is running`() = runTest {
+        currentSyncState.value = SyncState.STARTED
+        val result = cut.getLastKnownPresence(alice).stateIn(backgroundScope)
+        result.value shouldBe null
+
+        val report = UserPresence(Presence.OFFLINE, lastUpdate = clock.now())
+        tm.writeTransaction { userPresenceStore.setPresence(alice, report) }
+        yield()
+        result.value shouldBe report
+    }
 
     @Test
     fun `getUserPresence - no presence in store - should be null`() = runTest {

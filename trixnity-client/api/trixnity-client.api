@@ -4793,6 +4793,7 @@ public abstract interface class de/connect2x/trixnity/client/user/UserService {
 	public abstract fun getAll-sZMse74 (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
 	public abstract fun getAllReceipts-sZMse74 (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
 	public abstract fun getById-J5qLHC4 (Ljava/lang/String;Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun getLastKnownPresence-dxpKhU0 (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
 	public abstract fun getPowerLevel-J5qLHC4 (Ljava/lang/String;Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
 	public abstract fun getPowerLevel-pFTbHVM (Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/ClientEvent$StateBaseEvent;Lde/connect2x/trixnity/core/model/events/m/room/PowerLevelsEventContent;)Lde/connect2x/trixnity/client/user/PowerLevel;
 	public abstract fun getPresence-dxpKhU0 (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
@@ -4821,6 +4822,7 @@ public final class de/connect2x/trixnity/client/user/UserServiceImpl : de/connec
 	public fun getAll-sZMse74 (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
 	public fun getAllReceipts-sZMse74 (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
 	public fun getById-J5qLHC4 (Ljava/lang/String;Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public fun getLastKnownPresence-dxpKhU0 (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
 	public fun getPowerLevel-J5qLHC4 (Ljava/lang/String;Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
 	public fun getPowerLevel-pFTbHVM (Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/ClientEvent$StateBaseEvent;Lde/connect2x/trixnity/core/model/events/m/room/PowerLevelsEventContent;)Lde/connect2x/trixnity/client/user/PowerLevel;
 	public fun getPresence-dxpKhU0 (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
