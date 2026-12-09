@@ -23,6 +23,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - Set a distinct Android namespace for `trixnity-client-media-okio`
 - Made the `trixnity-vodozemac-binaries` archive tasks compatible with the configuration cache
 - Re-enabled debug builds of `trixnity-vodozemac-binaries`, which are needed for Android tests
+- Close registered AutoCloseable singletons on explicit MatrixClient shutdown
 
 ### Security
 
