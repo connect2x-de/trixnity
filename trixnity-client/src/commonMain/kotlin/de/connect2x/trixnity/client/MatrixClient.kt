@@ -712,6 +712,7 @@ class MatrixClientImpl internal constructor(override val baseUrl: Url, override 
 
     override fun close() {
         started.delegate.value = false
+        di.getAll<AutoCloseable>().forEach(AutoCloseable::close)
         api.close()
         coroutineScope.cancel("stopped MatrixClient")
     }
@@ -719,6 +720,7 @@ class MatrixClientImpl internal constructor(override val baseUrl: Url, override 
     override suspend fun closeSuspending() {
         val job = coroutineScope.coroutineContext.job
         started.delegate.value = false
+        di.getAll<AutoCloseable>().forEach(AutoCloseable::close)
         api.closeSuspending()
         coroutineScope.cancel("stopped MatrixClient")
         job.join()

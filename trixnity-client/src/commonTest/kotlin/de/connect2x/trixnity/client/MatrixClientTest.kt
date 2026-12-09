@@ -51,7 +51,9 @@ import de.connect2x.trixnity.testutils.scopedMockEngine
 import de.connect2x.trixnity.testutils.scopedMockEngineWithEndpoints
 import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
+import io.ktor.client.*
 import io.ktor.client.engine.mock.*
+import io.ktor.client.request.*
 import io.ktor.http.*
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -64,11 +66,14 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import org.koin.core.qualifier.named
+import org.koin.dsl.bind
 import org.koin.dsl.module
 
 class MatrixClientTest : TrixnityBaseTest() {
@@ -733,6 +738,38 @@ class MatrixClientTest : TrixnityBaseTest() {
         cut.profile.value shouldBe Profile(ProfileField.DisplayName("bob"))
 
         cut.close()
+    }
+
+    @Test
+    fun `close releases all registered HTTP clients and leaves their shared engine usable`() = runTest {
+        val search = named("search")
+        val notifications = named("notifications")
+        val engine = scopedMockEngine(withDefaultResponse = false) { addHandler { respondOk() } }
+        val cut =
+            MatrixClient.create(
+                    repositoriesModule = repositoriesModule(),
+                    mediaStoreModule = MediaStoreModule.inMemory(),
+                    cryptoDriverModule = cryptoDriverModule,
+                    coroutineContext = backgroundScope.coroutineContext,
+                    configuration = {
+                        httpClientEngine = engine
+                        modulesFactories += {
+                            module {
+                                single(search) { HttpClient(engine) }.apply { bind<AutoCloseable>() }
+                                single(notifications) { HttpClient(engine) }.apply { bind<AutoCloseable>() }
+                            }
+                        }
+                    },
+                )
+                .getOrThrow()
+        val searchClient = cut.di.get<HttpClient>(search)
+        val notificationClient = cut.di.get<HttpClient>(notifications)
+        val clients = listOf(searchClient, notificationClient, cut.api.baseClient.baseClient)
+        clients.forEach { it.coroutineContext.job.isActive shouldBe true }
+        cut.close()
+        clients.forEach { it.coroutineContext.job.isActive shouldBe false }
+        engine.coroutineContext.job.isActive shouldBe true
+        HttpClient(engine).use { it.get("https://example.test/").status shouldBe HttpStatusCode.OK }
     }
 
     @Test
