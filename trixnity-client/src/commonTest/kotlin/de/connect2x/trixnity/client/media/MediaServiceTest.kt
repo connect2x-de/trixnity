@@ -8,6 +8,7 @@ import de.connect2x.trixnity.client.store.MediaCacheMapping
 import de.connect2x.trixnity.client.store.repository.NoOpStoreTransactionManager
 import de.connect2x.trixnity.clientserverapi.client.DownloadLimitExceededException
 import de.connect2x.trixnity.clientserverapi.model.media.FileTransferProgress
+import de.connect2x.trixnity.clientserverapi.model.media.ThumbnailResizingMethod
 import de.connect2x.trixnity.core.MSC4143
 import de.connect2x.trixnity.core.model.events.m.room.EncryptedFile
 import de.connect2x.trixnity.test.utils.TrixnityBaseTest
@@ -337,6 +338,99 @@ class MediaServiceTest : TrixnityBaseTest() {
         emissions shouldBe emissions.sortedBy { it.transferred }
         emissions.last().transferred shouldBe 4
         mediaStore.getMedia("$mxcUri/32x32/crop")?.toByteArray() shouldBe "test".encodeToByteArray()
+    }
+
+    @Test
+    fun `isMediaCached » is mxc uri » cached`() = runTest {
+        mediaStore.addMedia(mxcUri, "test".encodeToByteArray().toByteArrayFlow())
+        cut.isMediaCached(mxcUri) shouldBe true
+    }
+
+    @Test fun `isMediaCached » is mxc uri » not cached`() = runTest { cut.isMediaCached(mxcUri) shouldBe false }
+
+    @Test
+    fun `isMediaCached » is mxc uri » cached after getMedia`() = runTest {
+        apiConfig.endpoints {
+            addHandler {
+                it.url.encodedPath shouldBe "/_matrix/client/v1/media/download/example.com/abc"
+                respond(ByteReadChannel("test"), HttpStatusCode.OK)
+            }
+        }
+        cut.getMedia(mxcUri, maxSize = null).getOrThrow().toByteArray()
+        cut.isMediaCached(mxcUri) shouldBe true
+    }
+
+    @Test
+    fun `isMediaCached » is cache uri » cached`() = runTest {
+        mediaStore.addMedia(cacheUri, "test".encodeToByteArray().toByteArrayFlow())
+        cut.isMediaCached(cacheUri) shouldBe true
+    }
+
+    @Test
+    fun `isMediaCached » is cache uri » use mxcUri when already uploaded`() = runTest {
+        tm.writeTransaction {
+            mediaCacheMappingStore.updateMediaCacheMapping(cacheUri) { MediaCacheMapping(cacheUri, mxcUri, 4) }
+        }
+        mediaStore.addMedia(mxcUri, "test".encodeToByteArray().toByteArrayFlow())
+        cut.isMediaCached(cacheUri) shouldBe true
+    }
+
+    @Test
+    fun `isMediaCached » is cache uri » not cached when uploaded media is missing`() = runTest {
+        tm.writeTransaction {
+            mediaCacheMappingStore.updateMediaCacheMapping(cacheUri) { MediaCacheMapping(cacheUri, mxcUri, 4) }
+        }
+        cut.isMediaCached(cacheUri) shouldBe false
+    }
+
+    @Test
+    fun `isEncryptedMediaCached » cached`() = runTest {
+        mediaStore.addMedia(mxcUri, rawFile.toByteArrayFlow())
+        cut.isEncryptedMediaCached(encryptedFile) shouldBe true
+    }
+
+    @Test
+    fun `isEncryptedMediaCached » not cached`() = runTest { cut.isEncryptedMediaCached(encryptedFile) shouldBe false }
+
+    @Test
+    fun `isEncryptedMediaCached » cached after getEncryptedMedia`() = runTest {
+        apiConfig.endpoints {
+            addHandler {
+                it.url.encodedPath shouldBe "/_matrix/client/v1/media/download/example.com/abc"
+                respond(rawFile, HttpStatusCode.OK)
+            }
+        }
+        cut.getEncryptedMedia(encryptedFile, maxSize = null).getOrThrow().toByteArray()
+        cut.isEncryptedMediaCached(encryptedFile) shouldBe true
+    }
+
+    @Test
+    fun `isThumbnailCached » cached`() = runTest {
+        mediaStore.addMedia("$mxcUri/32x32/crop", "test".encodeToByteArray().toByteArrayFlow())
+        cut.isThumbnailCached(mxcUri, 32, 32) shouldBe true
+    }
+
+    @Test fun `isThumbnailCached » not cached`() = runTest { cut.isThumbnailCached(mxcUri, 32, 32) shouldBe false }
+
+    @Test
+    fun `isThumbnailCached » not cached with other size or method`() = runTest {
+        mediaStore.addMedia("$mxcUri/32x32/crop", "test".encodeToByteArray().toByteArrayFlow())
+        cut.isThumbnailCached(mxcUri, 64, 32) shouldBe false
+        cut.isThumbnailCached(mxcUri, 32, 32, ThumbnailResizingMethod.SCALE) shouldBe false
+    }
+
+    @Test
+    fun `isThumbnailCached » cached after getThumbnail`() = runTest {
+        apiConfig.endpoints {
+            addHandler {
+                it.url.encodedPath shouldBe "/_matrix/client/v1/media/thumbnail/example.com/abc"
+                respond(ByteReadChannel("test"), HttpStatusCode.OK)
+            }
+        }
+        cut.getThumbnail(mxcUri, 32, 32, maxSize = null, method = ThumbnailResizingMethod.SCALE)
+            .getOrThrow()
+            .toByteArray()
+        cut.isThumbnailCached(mxcUri, 32, 32, ThumbnailResizingMethod.SCALE) shouldBe true
     }
 
     @Test

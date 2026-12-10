@@ -48,6 +48,23 @@ class MediaServiceMock : MediaService {
         throw NotImplementedError()
     }
 
+    var returnIsMediaCached: Boolean = false
+
+    override suspend fun isMediaCached(uri: String): Boolean {
+        return returnIsMediaCached
+    }
+
+    var returnIsThumbnailCached: Boolean = false
+
+    override suspend fun isThumbnailCached(
+        uri: String,
+        width: Long,
+        height: Long,
+        method: ThumbnailResizingMethod,
+    ): Boolean {
+        return returnIsThumbnailCached
+    }
+
     val returnPrepareUploadMedia: MutableList<String> = mutableListOf()
 
     override suspend fun prepareUploadMedia(content: ByteArrayFlow, contentType: ContentType?): String {

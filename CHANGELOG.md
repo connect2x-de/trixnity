@@ -10,6 +10,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 ### Added
 
 - Added `UserService.getLastKnownPresence` to observe the latest stored presence report
+- `MediaService.isMediaCached`, `MediaService.isEncryptedMediaCached` and `MediaService.isThumbnailCached` to check
+  whether media is stored locally without downloading it.
 
 ### Changed
 
