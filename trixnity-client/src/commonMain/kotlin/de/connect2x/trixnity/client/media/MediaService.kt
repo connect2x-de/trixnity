@@ -282,7 +282,7 @@ class MediaServiceImpl(
         onProgress: ((FileTransferProgress) -> Unit)?,
         saveToCache: Boolean,
     ): Result<PlatformMedia> = kotlin.runCatching {
-        val thumbnailUrl = "$uri/${width}x$height/${api.json.encodeToJsonElement(method).jsonPrimitive.content}"
+        val thumbnailUrl = thumbnailCacheUri(uri, width, height, method)
         val existingMedia = mediaStore.getMedia(thumbnailUrl)
         if (existingMedia == null) {
             checkAvailableSpace(expectedSize)
@@ -304,6 +304,11 @@ class MediaServiceImpl(
                 }
                 .transformByteArrayFlow { it.onCompletion { if (!saveToCache) mediaStore.deleteMedia(thumbnailUrl) } }
         } else existingMedia
+    }
+
+    private fun thumbnailCacheUri(uri: String, width: Long, height: Long, method: ThumbnailResizingMethod): String {
+        val methodName = api.json.encodeToJsonElement(method).jsonPrimitive.content
+        return "$uri/${width}x$height/$methodName"
     }
 
     private suspend fun MediaApiClient.downloadThumbnailDependingOnServerVersion(
