@@ -9,6 +9,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ### Added
 
+- Added `UserService.getLastKnownPresence` to observe the latest stored presence report
+
 ### Changed
 
 - Added missing indexes and fixed primary key ordering for exposed and room databases. Exposed based databases may need

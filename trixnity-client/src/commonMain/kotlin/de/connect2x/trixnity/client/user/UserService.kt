@@ -88,6 +88,12 @@ interface UserService {
 
     fun canSendEvent(roomId: RoomId, eventContent: RoomEventContent): Flow<Boolean>
 
+    /**
+     * Emits the latest stored presence report and subsequent updates, or null if no report is stored. The report can be
+     * stale regardless of sync state. [UserPresence.lastActive] is null when unknown.
+     */
+    fun getLastKnownPresence(userId: UserId): Flow<UserPresence?>
+
     fun getPresence(userId: UserId): Flow<UserPresence?>
 
     fun <C : GlobalAccountDataEventContent> getAccountData(eventContentClass: KClass<C>, key: String = ""): Flow<C?>
@@ -324,6 +330,10 @@ class UserServiceImpl(
         key: String,
     ): Flow<C?> {
         return globalAccountDataStore.get(eventContentClass, key).map { it?.content }
+    }
+
+    override fun getLastKnownPresence(userId: UserId): Flow<UserPresence?> {
+        return userPresenceStore.getPresence(userId)
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)
