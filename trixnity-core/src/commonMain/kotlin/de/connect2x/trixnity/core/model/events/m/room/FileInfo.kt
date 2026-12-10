@@ -7,7 +7,7 @@ import kotlinx.serialization.Serializable
 data class FileInfo(
     @SerialName("mimetype") override val mimeType: String? = null,
     @SerialName("size") override val size: Long? = null,
-    @SerialName("thumbnail_url") val thumbnailUrl: String? = null,
-    @SerialName("thumbnail_file") val thumbnailFile: EncryptedFile? = null,
-    @SerialName("thumbnail_info") val thumbnailInfo: ThumbnailInfo? = null,
-) : FileBasedInfo
+    @SerialName("thumbnail_url") override val thumbnailUrl: String? = null,
+    @SerialName("thumbnail_file") override val thumbnailFile: EncryptedFile? = null,
+    @SerialName("thumbnail_info") override val thumbnailInfo: ThumbnailInfo? = null,
+) : FileBasedInfoWithThumbnail

@@ -306,6 +306,15 @@ abstract interface de.connect2x.trixnity.core.model.events.m.room/FileBasedInfo 
         abstract fun <get-size>(): kotlin/Long? // de.connect2x.trixnity.core.model.events.m.room/FileBasedInfo.size.<get-size>|<get-size>(){}[0]
 }
 
+abstract interface de.connect2x.trixnity.core.model.events.m.room/FileBasedInfoWithThumbnail : de.connect2x.trixnity.core.model.events.m.room/FileBasedInfo { // de.connect2x.trixnity.core.model.events.m.room/FileBasedInfoWithThumbnail|null[0]
+    abstract val thumbnailFile // de.connect2x.trixnity.core.model.events.m.room/FileBasedInfoWithThumbnail.thumbnailFile|{}thumbnailFile[0]
+        abstract fun <get-thumbnailFile>(): de.connect2x.trixnity.core.model.events.m.room/EncryptedFile? // de.connect2x.trixnity.core.model.events.m.room/FileBasedInfoWithThumbnail.thumbnailFile.<get-thumbnailFile>|<get-thumbnailFile>(){}[0]
+    abstract val thumbnailInfo // de.connect2x.trixnity.core.model.events.m.room/FileBasedInfoWithThumbnail.thumbnailInfo|{}thumbnailInfo[0]
+        abstract fun <get-thumbnailInfo>(): de.connect2x.trixnity.core.model.events.m.room/ThumbnailInfo? // de.connect2x.trixnity.core.model.events.m.room/FileBasedInfoWithThumbnail.thumbnailInfo.<get-thumbnailInfo>|<get-thumbnailInfo>(){}[0]
+    abstract val thumbnailUrl // de.connect2x.trixnity.core.model.events.m.room/FileBasedInfoWithThumbnail.thumbnailUrl|{}thumbnailUrl[0]
+        abstract fun <get-thumbnailUrl>(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/FileBasedInfoWithThumbnail.thumbnailUrl.<get-thumbnailUrl>|<get-thumbnailUrl>(){}[0]
+}
+
 abstract interface de.connect2x.trixnity.core.model.events.m.rtc/RtcApplicationMember { // de.connect2x.trixnity.core.model.events.m.rtc/RtcApplicationMember|null[0]
     abstract val type // de.connect2x.trixnity.core.model.events.m.rtc/RtcApplicationMember.type|{}type[0]
         abstract fun <get-type>(): kotlin/String // de.connect2x.trixnity.core.model.events.m.rtc/RtcApplicationMember.type.<get-type>|<get-type>(){}[0]
@@ -8092,7 +8101,7 @@ final class de.connect2x.trixnity.core.model.events.m.room/EncryptionEventConten
     }
 }
 
-final class de.connect2x.trixnity.core.model.events.m.room/FileInfo : de.connect2x.trixnity.core.model.events.m.room/FileBasedInfo { // de.connect2x.trixnity.core.model.events.m.room/FileInfo|null[0]
+final class de.connect2x.trixnity.core.model.events.m.room/FileInfo : de.connect2x.trixnity.core.model.events.m.room/FileBasedInfoWithThumbnail { // de.connect2x.trixnity.core.model.events.m.room/FileInfo|null[0]
     constructor <init>(kotlin/String? = ..., kotlin/Long? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m.room/EncryptedFile? = ..., de.connect2x.trixnity.core.model.events.m.room/ThumbnailInfo? = ...) // de.connect2x.trixnity.core.model.events.m.room/FileInfo.<init>|<init>(kotlin.String?;kotlin.Long?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.room.EncryptedFile?;de.connect2x.trixnity.core.model.events.m.room.ThumbnailInfo?){}[0]
 
     final val mimeType // de.connect2x.trixnity.core.model.events.m.room/FileInfo.mimeType|{}mimeType[0]
@@ -8226,7 +8235,7 @@ final class de.connect2x.trixnity.core.model.events.m.room/HistoryVisibilityEven
     }
 }
 
-final class de.connect2x.trixnity.core.model.events.m.room/ImageInfo : de.connect2x.trixnity.core.model.events.m.room/FileBasedInfo { // de.connect2x.trixnity.core.model.events.m.room/ImageInfo|null[0]
+final class de.connect2x.trixnity.core.model.events.m.room/ImageInfo : de.connect2x.trixnity.core.model.events.m.room/FileBasedInfoWithThumbnail { // de.connect2x.trixnity.core.model.events.m.room/ImageInfo|null[0]
     constructor <init>(kotlin/Int? = ..., kotlin/Int? = ..., kotlin/String? = ..., kotlin/Long? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m.room/EncryptedFile? = ..., de.connect2x.trixnity.core.model.events.m.room/ThumbnailInfo? = ..., kotlin/Boolean? = ..., kotlin/String? = ...) // de.connect2x.trixnity.core.model.events.m.room/ImageInfo.<init>|<init>(kotlin.Int?;kotlin.Int?;kotlin.String?;kotlin.Long?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.room.EncryptedFile?;de.connect2x.trixnity.core.model.events.m.room.ThumbnailInfo?;kotlin.Boolean?;kotlin.String?){}[0]
 
     final val blurhash // de.connect2x.trixnity.core.model.events.m.room/ImageInfo.blurhash|{}blurhash[0]
@@ -9148,7 +9157,7 @@ final class de.connect2x.trixnity.core.model.events.m.room/TopicEventContent : d
     final object Serializer : de.connect2x.trixnity.core.serialization.events/ExtensibleEventContentSerializer<de.connect2x.trixnity.core.model.events.m.room/TopicEventContent.Legacy, de.connect2x.trixnity.core.model.events.m.room/TopicEventContent> // de.connect2x.trixnity.core.model.events.m.room/TopicEventContent.Serializer|null[0]
 }
 
-final class de.connect2x.trixnity.core.model.events.m.room/VideoInfo : de.connect2x.trixnity.core.model.events.m.room/FileBasedInfo { // de.connect2x.trixnity.core.model.events.m.room/VideoInfo|null[0]
+final class de.connect2x.trixnity.core.model.events.m.room/VideoInfo : de.connect2x.trixnity.core.model.events.m.room/FileBasedInfoWithThumbnail { // de.connect2x.trixnity.core.model.events.m.room/VideoInfo|null[0]
     constructor <init>(kotlin/Long? = ..., kotlin/Int? = ..., kotlin/Int? = ..., kotlin/String? = ..., kotlin/Long? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m.room/EncryptedFile? = ..., de.connect2x.trixnity.core.model.events.m.room/ThumbnailInfo? = ...) // de.connect2x.trixnity.core.model.events.m.room/VideoInfo.<init>|<init>(kotlin.Long?;kotlin.Int?;kotlin.Int?;kotlin.String?;kotlin.Long?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.room.EncryptedFile?;de.connect2x.trixnity.core.model.events.m.room.ThumbnailInfo?){}[0]
 
     final val duration // de.connect2x.trixnity.core.model.events.m.room/VideoInfo.duration|{}duration[0]
