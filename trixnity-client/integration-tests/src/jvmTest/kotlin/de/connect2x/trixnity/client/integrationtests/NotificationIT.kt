@@ -30,20 +30,15 @@ import de.connect2x.trixnity.core.model.events.m.room.RoomMessageEventContent
 import de.connect2x.trixnity.core.model.push.PushCondition
 import de.connect2x.trixnity.core.model.push.PushRuleKind
 import de.connect2x.trixnity.core.model.push.ServerDefaultPushRules
-import de.connect2x.trixnity.test.utils.TrixnityBaseTest
 import io.kotest.matchers.collections.shouldBeIn
 import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldStartWith
 import io.kotest.matchers.types.shouldBeInstanceOf
-import io.ktor.http.*
-import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.time.Duration.Companion.seconds
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapNotNull
@@ -51,43 +46,25 @@ import kotlinx.coroutines.flow.scan
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
-import org.testcontainers.junit.jupiter.Container
-import org.testcontainers.junit.jupiter.Testcontainers
 
-@Testcontainers
-class NotificationIT : TrixnityBaseTest() {
+class NotificationIT : SynapseTest() {
 
     private lateinit var startedClient1: StartedClient
     private lateinit var startedClient2: StartedClient
 
-    private val scope = CoroutineScope(Dispatchers.Default)
-
-    @Container val synapseDocker = synapseDocker()
+    private val scope = createTestScope()
 
     @BeforeTest
     fun beforeEach(): Unit = runBlocking {
-        val baseUrl =
-            URLBuilder(
-                    protocol = URLProtocol.HTTP,
-                    host = synapseDocker.host,
-                    port = synapseDocker.firstMappedPort,
-                )
-                .build()
+        val baseUrl = SynapseServers.standard
         startedClient1 =
             registerAndStartClient(
                 "client1",
-                "user1",
+                username("user1"),
                 baseUrl,
                 RepositoriesModule.exposed(newDatabase()),
             )
-        startedClient2 = registerAndStartClient("client2", "user2", baseUrl, RepositoriesModule.exposed(newDatabase()))
-    }
-
-    @AfterTest
-    fun afterEach() {
-        startedClient1.client.close()
-        startedClient2.client.close()
-        scope.cancel()
+        startedClient2 = registerAndStartClient("client2", username("user2"), baseUrl, RepositoriesModule.exposed(newDatabase()))
     }
 
     @Test
@@ -280,7 +257,7 @@ class NotificationIT : TrixnityBaseTest() {
                         .forEach { notification ->
                             val stateEvent = notification.shouldBeInstanceOf<Notification.State>().stateEvent
                             stateEvent.roomId shouldBeIn rooms.take(roomsWithNotifications)
-                            stateEvent.content.shouldBeInstanceOf<MemberEventContent>().displayName shouldBe "user2"
+                            stateEvent.content.shouldBeInstanceOf<MemberEventContent>().displayName shouldBe username("user2")
                         }
                 }
 
@@ -489,7 +466,7 @@ class NotificationIT : TrixnityBaseTest() {
                         .shouldBeInstanceOf<ClientEvent.StateBaseEvent<*>>()
                         .content
                         .shouldBeInstanceOf<MemberEventContent>()
-                        .displayName shouldBe "user2"
+                        .displayName shouldBe username("user2")
                 }
 
                 startedClient2.client.room.getById(room).firstWithTimeout { it?.membership == INVITE }

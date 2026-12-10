@@ -4,7 +4,6 @@ import de.connect2x.trixnity.client.CryptoDriverModule
 import de.connect2x.trixnity.client.MatrixClient
 import de.connect2x.trixnity.client.MediaStoreModule
 import de.connect2x.trixnity.client.RepositoriesModule
-import de.connect2x.trixnity.client.create
 import de.connect2x.trixnity.client.cryptodriver.vodozemac.vodozemac
 import de.connect2x.trixnity.client.key
 import de.connect2x.trixnity.client.media.inMemory
@@ -27,12 +26,9 @@ import de.connect2x.trixnity.clientserverapi.client.classicLoginWith
 import de.connect2x.trixnity.clientserverapi.model.authentication.IdentifierType
 import de.connect2x.trixnity.core.model.events.m.key.verification.VerificationMethod
 import de.connect2x.trixnity.crypto.key.DeviceTrustLevel
-import de.connect2x.trixnity.test.utils.TrixnityBaseTest
 import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
-import io.ktor.http.*
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.cancel
@@ -42,15 +38,11 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.jetbrains.exposed.v1.r2dbc.R2dbcDatabase
-import org.testcontainers.junit.jupiter.Container
-import org.testcontainers.junit.jupiter.Testcontainers
-import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.time.Duration.Companion.seconds
 
-@Testcontainers
-class SasVerificationIT : TrixnityBaseTest() {
+class SasVerificationIT : SynapseTest() {
 
     private lateinit var client1: MatrixClient
     private lateinit var client2: MatrixClient
@@ -59,17 +51,10 @@ class SasVerificationIT : TrixnityBaseTest() {
     private lateinit var database2: R2dbcDatabase
     private lateinit var database3: R2dbcDatabase
 
-    @Container
-    val synapseDocker = synapseDocker()
-
     @BeforeTest
     fun beforeEach(): Unit = runBlocking {
         val password = "user$1passw0rd"
-        val baseUrl = URLBuilder(
-            protocol = URLProtocol.HTTP,
-            host = synapseDocker.host,
-            port = synapseDocker.firstMappedPort
-        ).build()
+        val baseUrl = SynapseServers.standard
         database1 = newDatabase()
         database2 = newDatabase()
         database3 = newDatabase()
@@ -77,35 +62,35 @@ class SasVerificationIT : TrixnityBaseTest() {
         val repositoriesModule2 = RepositoriesModule.exposed(database2)
         val repositoriesModule3 = RepositoriesModule.exposed(database3)
 
-        client1 = MatrixClient.create(
+        client1 = createTestClient(
             repositoriesModule = repositoriesModule1,
             mediaStoreModule = MediaStoreModule.inMemory(),
             cryptoDriverModule = CryptoDriverModule.vodozemac(),
             authProviderData = MatrixClientAuthProviderData.classicLoginWith(baseUrl) {
-                it.register("user1", password)
+                it.register(username("user1"), password)
             }.getOrThrow(),
             configuration = {
                 name = "client1"
             },
         ).getOrThrow()
-        client2 = MatrixClient.create(
+        client2 = createTestClient(
             repositoriesModule = repositoriesModule2,
             mediaStoreModule = MediaStoreModule.inMemory(),
             cryptoDriverModule = CryptoDriverModule.vodozemac(),
             authProviderData = MatrixClientAuthProviderData.classicLoginWith(baseUrl) {
-                it.register("user2", password)
+                it.register(username("user2"), password)
             }.getOrThrow(),
             configuration = {
                 name = "client2"
             },
         ).getOrThrow()
-        client3 = MatrixClient.create(
+        client3 = createTestClient(
             repositoriesModule = repositoriesModule3,
             mediaStoreModule = MediaStoreModule.inMemory(),
             cryptoDriverModule = CryptoDriverModule.vodozemac(),
             authProviderData = MatrixClientAuthProviderData.classicLogin(
                 baseUrl = baseUrl,
-                identifier = IdentifierType.User("user1"),
+                identifier = IdentifierType.User(username("user1")),
                 password = password,
             ).getOrThrow(),
             configuration = {
@@ -118,13 +103,6 @@ class SasVerificationIT : TrixnityBaseTest() {
         client1.syncState.firstWithTimeout { it == SyncState.RUNNING }
         client2.syncState.firstWithTimeout { it == SyncState.RUNNING }
         client3.syncState.firstWithTimeout { it == SyncState.RUNNING }
-    }
-
-    @AfterTest
-    fun afterEach() {
-        client1.close()
-        client2.close()
-        client3.close()
     }
 
     @Test
@@ -242,7 +220,7 @@ class SasVerificationIT : TrixnityBaseTest() {
         client1Verification: ActiveVerification?,
         client2Verification: ActiveVerification?,
     ) {
-        val coroutineScope = CoroutineScope(Dispatchers.Default)
+        val coroutineScope = createTestScope()
         try {
             client1Verification.shouldNotBeNull()
             client2Verification.shouldNotBeNull()

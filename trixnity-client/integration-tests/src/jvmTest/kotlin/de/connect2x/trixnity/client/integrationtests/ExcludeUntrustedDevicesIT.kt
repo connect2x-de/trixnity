@@ -4,7 +4,6 @@ import de.connect2x.trixnity.client.CryptoDriverModule
 import de.connect2x.trixnity.client.MatrixClient
 import de.connect2x.trixnity.client.MediaStoreModule
 import de.connect2x.trixnity.client.RepositoriesModule
-import de.connect2x.trixnity.client.create
 import de.connect2x.trixnity.client.cryptodriver.vodozemac.vodozemac
 import de.connect2x.trixnity.client.key
 import de.connect2x.trixnity.client.media.inMemory
@@ -30,12 +29,10 @@ import de.connect2x.trixnity.core.model.events.m.room.RoomMessageEventContent
 import de.connect2x.trixnity.core.model.keys.RoomKeyWithheldCode
 import de.connect2x.trixnity.crypto.key.DeviceTrustLevel
 import de.connect2x.trixnity.crypto.olm.MegolmEncryptionService
-import de.connect2x.trixnity.test.utils.TrixnityBaseTest
 import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
 import io.ktor.http.*
-import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.time.Duration.Companion.seconds
@@ -43,11 +40,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
-import org.testcontainers.junit.jupiter.Container
-import org.testcontainers.junit.jupiter.Testcontainers
 
-@Testcontainers
-class ExcludeUntrustedDevicesIT : TrixnityBaseTest() {
+class ExcludeUntrustedDevicesIT : SynapseTest() {
 
     private lateinit var baseUrl: Url
     private lateinit var client1: MatrixClient
@@ -55,38 +49,30 @@ class ExcludeUntrustedDevicesIT : TrixnityBaseTest() {
     private lateinit var client3: MatrixClient
     private val password = "user$1passw0rd"
 
-    @Container val synapseDocker = synapseDocker()
-
     @BeforeTest
     fun beforeEach(): Unit = runBlocking {
-        baseUrl =
-            URLBuilder(
-                    protocol = URLProtocol.HTTP,
-                    host = synapseDocker.host,
-                    port = synapseDocker.firstMappedPort,
-                )
-                .build()
+        baseUrl = SynapseServers.standard
 
         client1 =
-            MatrixClient.create(
+            createTestClient(
                     repositoriesModule = RepositoriesModule.inMemory(),
                     mediaStoreModule = MediaStoreModule.inMemory(),
                     cryptoDriverModule = CryptoDriverModule.vodozemac(),
                     authProviderData =
-                        MatrixClientAuthProviderData.classicLoginWith(baseUrl) { it.register("user1", password) }
+                        MatrixClientAuthProviderData.classicLoginWith(baseUrl) { it.register(username("user1"), password) }
                             .getOrThrow(),
                     configuration = { name = "client1" },
                 )
                 .getOrThrow()
         client2 =
-            MatrixClient.create(
+            createTestClient(
                     repositoriesModule = RepositoriesModule.inMemory(),
                     mediaStoreModule = MediaStoreModule.inMemory(),
                     cryptoDriverModule = CryptoDriverModule.vodozemac(),
                     authProviderData =
                         MatrixClientAuthProviderData.classicLogin(
                                 baseUrl = baseUrl,
-                                identifier = IdentifierType.User("user1"),
+                                identifier = IdentifierType.User(username("user1")),
                                 password = password,
                             )
                             .getOrThrow(),
@@ -99,20 +85,13 @@ class ExcludeUntrustedDevicesIT : TrixnityBaseTest() {
         client2.syncState.firstWithTimeout { it == SyncState.RUNNING }
     }
 
-    @AfterTest
-    fun afterEach() {
-        client1.close()
-        client2.close()
-        if (::client3.isInitialized) client3.close()
-    }
-
     private suspend fun createClient3(excludeNotCrossSignedDevices: Boolean): MatrixClient =
-        MatrixClient.create(
+        createTestClient(
                 repositoriesModule = RepositoriesModule.inMemory(),
                 mediaStoreModule = MediaStoreModule.inMemory(),
                 cryptoDriverModule = CryptoDriverModule.vodozemac(),
                 authProviderData =
-                    MatrixClientAuthProviderData.classicLoginWith(baseUrl) { it.register("user2", password) }
+                    MatrixClientAuthProviderData.classicLoginWith(baseUrl) { it.register(username("user2"), password) }
                         .getOrThrow(),
                 configuration = {
                     name = "client3"

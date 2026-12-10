@@ -13,6 +13,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 - Added missing indexes and fixed primary key ordering for exposed and room databases. Exposed based databases may need
   manual migrations.
+- Internal: integration test speedup
 
 ### Deprecated
 
@@ -39,6 +40,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - Fixed wrong transaction scope on chunking
 - Only update keys for 25 user ids in parallel
 - Fixed concurrency issue leading to stuck timeline loading
+- Fixed race condition in bootstrap process 
 
 ### Security
 

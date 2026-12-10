@@ -4,7 +4,6 @@ import de.connect2x.trixnity.client.CryptoDriverModule
 import de.connect2x.trixnity.client.MatrixClient
 import de.connect2x.trixnity.client.MediaStoreModule
 import de.connect2x.trixnity.client.RepositoriesModule
-import de.connect2x.trixnity.client.create
 import de.connect2x.trixnity.client.cryptodriver.vodozemac.vodozemac
 import de.connect2x.trixnity.client.key
 import de.connect2x.trixnity.client.media.inMemory
@@ -31,12 +30,9 @@ import de.connect2x.trixnity.core.model.events.m.room.EncryptionEventContent
 import de.connect2x.trixnity.core.model.events.m.room.Membership.JOIN
 import de.connect2x.trixnity.core.model.events.m.room.RoomMessageEventContent
 import de.connect2x.trixnity.crypto.key.DeviceTrustLevel
-import de.connect2x.trixnity.test.utils.TrixnityBaseTest
 import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
-import io.ktor.http.*
-import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.time.Duration.Companion.seconds
@@ -47,34 +43,17 @@ import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
-import org.testcontainers.junit.jupiter.Container
-import org.testcontainers.junit.jupiter.Testcontainers
 
-@Testcontainers
-class KeySharingIT : TrixnityBaseTest() {
+class KeySharingIT : SynapseTest() {
 
     private lateinit var startedClient1: StartedClient
     private lateinit var startedClient2: StartedClient
 
-    @Container val synapseDocker = synapseDocker()
-
     @BeforeTest
     fun beforeEach(): Unit = runBlocking {
-        val baseUrl =
-            URLBuilder(
-                    protocol = URLProtocol.HTTP,
-                    host = synapseDocker.host,
-                    port = synapseDocker.firstMappedPort,
-                )
-                .build()
-        startedClient1 = registerAndStartClient("client1", "user1", baseUrl, RepositoriesModule.exposed(newDatabase()))
-        startedClient2 = registerAndStartClient("client2", "user2", baseUrl, RepositoriesModule.exposed(newDatabase()))
-    }
-
-    @AfterTest
-    fun afterEach() {
-        startedClient1.client.close()
-        startedClient2.client.close()
+        val baseUrl = SynapseServers.standard
+        startedClient1 = registerAndStartClient("client1", username("user1"), baseUrl, RepositoriesModule.exposed(newDatabase()))
+        startedClient2 = registerAndStartClient("client2", username("user2"), baseUrl, RepositoriesModule.exposed(newDatabase()))
     }
 
     @Test
@@ -117,22 +96,16 @@ class KeySharingIT : TrixnityBaseTest() {
                     val database = newDatabase()
                     val repositoriesModule = RepositoriesModule.exposed(database)
 
-                    val baseUrl =
-                        URLBuilder(
-                                protocol = URLProtocol.HTTP,
-                                host = synapseDocker.host,
-                                port = synapseDocker.firstMappedPort,
-                            )
-                            .build()
+                    val baseUrl = SynapseServers.standard
                     val client3 =
-                        MatrixClient.create(
+                        createTestClient(
                                 repositoriesModule = repositoriesModule,
                                 mediaStoreModule = MediaStoreModule.inMemory(),
                                 cryptoDriverModule = CryptoDriverModule.vodozemac(),
                                 authProviderData =
                                     MatrixClientAuthProviderData.classicLogin(
                                             baseUrl = baseUrl,
-                                            identifier = IdentifierType.User("user1"),
+                                            identifier = IdentifierType.User(username("user1")),
                                             password = "user$1passw0rd",
                                         )
                                         .getOrThrow(),

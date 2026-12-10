@@ -10,6 +10,7 @@ import de.connect2x.trixnity.test.utils.runTest
 import kotlin.coroutines.CoroutineContext
 import kotlin.test.Test
 import kotlin.test.assertTrue
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -18,6 +19,8 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
 import org.koin.core.Koin
 import org.koin.dsl.koinApplication
 import org.koin.dsl.module
@@ -30,18 +33,32 @@ class RoomDatabaseLifecycleTest : TrixnityBaseTest() {
         val writeStarted = CompletableDeferred<Unit>()
         val finishWrite = CompletableDeferred<Unit>()
         var isCancelled = false
-        client.scope.launch {
-            client.transactionManager.writeTransaction {
-                writeStarted.complete(Unit)
-                finishWrite.await()
-                client.database.account().insert(RoomAccount())
+        val writer =
+            client.scope.launch {
+                client.transactionManager.writeTransaction {
+                    writeStarted.complete(Unit)
+                    finishWrite.await()
+                    client.database.account().insert(RoomAccount())
+                }
+                isCancelled = currentCoroutineContext().job.isCancelled
             }
-            isCancelled = currentCoroutineContext().job.isCancelled
+        writer.invokeOnCompletion { cause -> if (cause != null) writeStarted.completeExceptionally(cause) }
+
+        val clientJob = client.scope.coroutineContext.job
+        try {
+            withContext(Dispatchers.Default) {
+                withTimeout(25.seconds) {
+                    writeStarted.await()
+                    clientJob.cancel("Client is closing")
+                    finishWrite.complete(Unit)
+                    clientJob.join()
+                }
+            }
+        } finally {
+            finishWrite.complete(Unit)
+            clientJob.cancel()
         }
-        writeStarted.await()
-        client.scope.coroutineContext.job.cancel("Client is closing")
-        finishWrite.complete(Unit)
-        client.scope.coroutineContext.job.join()
+
         assertTrue(isCancelled)
     }
 

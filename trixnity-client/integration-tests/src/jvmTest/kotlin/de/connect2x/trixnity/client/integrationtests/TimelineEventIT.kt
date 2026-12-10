@@ -4,7 +4,6 @@ import de.connect2x.trixnity.client.CryptoDriverModule
 import de.connect2x.trixnity.client.MatrixClient
 import de.connect2x.trixnity.client.MediaStoreModule
 import de.connect2x.trixnity.client.RepositoriesModule
-import de.connect2x.trixnity.client.create
 import de.connect2x.trixnity.client.cryptodriver.vodozemac.vodozemac
 import de.connect2x.trixnity.client.flatten
 import de.connect2x.trixnity.client.flattenValues
@@ -27,7 +26,6 @@ import de.connect2x.trixnity.clientserverapi.client.classicLogin
 import de.connect2x.trixnity.clientserverapi.client.classicLoginWith
 import de.connect2x.trixnity.clientserverapi.model.authentication.IdentifierType
 import de.connect2x.trixnity.clientserverapi.model.room.CreateRoom
-import de.connect2x.trixnity.clientserverapi.model.room.DirectoryVisibility
 import de.connect2x.trixnity.clientserverapi.model.room.GetEvents.Direction.BACKWARDS
 import de.connect2x.trixnity.clientserverapi.model.room.GetEvents.Direction.FORWARDS
 import de.connect2x.trixnity.core.model.EventId
@@ -49,7 +47,6 @@ import de.connect2x.trixnity.core.serialization.events.EventContentSerializerMap
 import de.connect2x.trixnity.core.serialization.events.default
 import de.connect2x.trixnity.core.serialization.events.invoke
 import de.connect2x.trixnity.core.serialization.events.messageOf
-import de.connect2x.trixnity.test.utils.TrixnityBaseTest
 import io.kotest.matchers.collections.shouldHaveSize
 import io.kotest.matchers.collections.shouldNotContain
 import io.kotest.matchers.nulls.shouldNotBeNull
@@ -57,11 +54,9 @@ import io.kotest.matchers.shouldBe
 import io.kotest.matchers.shouldNotBe
 import io.kotest.matchers.types.shouldBeInstanceOf
 import io.ktor.http.*
-import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.time.Duration.Companion.seconds
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
@@ -89,11 +84,8 @@ import org.jetbrains.exposed.v1.r2dbc.R2dbcDatabase
 import org.jetbrains.exposed.v1.r2dbc.selectAll
 import org.jetbrains.exposed.v1.r2dbc.transactions.suspendTransaction
 import org.koin.dsl.module
-import org.testcontainers.junit.jupiter.Container
-import org.testcontainers.junit.jupiter.Testcontainers
 
-@Testcontainers
-class TimelineEventIT : TrixnityBaseTest() {
+class TimelineEventIT : SynapseTest() {
 
     private lateinit var client1: MatrixClient
     private lateinit var client2: MatrixClient
@@ -102,17 +94,9 @@ class TimelineEventIT : TrixnityBaseTest() {
     private lateinit var baseUrl: Url
     val password = "user$1passw0rd"
 
-    @Container val synapseDocker = synapseDocker()
-
     @BeforeTest
     fun beforeEach(): Unit = runBlocking {
-        baseUrl =
-            URLBuilder(
-                    protocol = URLProtocol.HTTP,
-                    host = synapseDocker.host,
-                    port = synapseDocker.firstMappedPort,
-                )
-                .build()
+        baseUrl = SynapseServers.standard
         database1 = newDatabase()
         database2 = newDatabase()
 
@@ -120,13 +104,13 @@ class TimelineEventIT : TrixnityBaseTest() {
         val repositoriesModule2 = RepositoriesModule.exposed(database2)
 
         client1 =
-            MatrixClient.create(
+            createTestClient(
                     repositoriesModule = repositoriesModule1,
                     mediaStoreModule = MediaStoreModule.inMemory(),
                     cryptoDriverModule = CryptoDriverModule.vodozemac(),
                     authProviderData =
                         MatrixClientAuthProviderData.classicLoginWith(baseUrl) {
-                                it.register("user1", password)
+                                it.register(username("user1"), password)
                             }
                             .getOrThrow(),
                     configuration = {
@@ -135,13 +119,13 @@ class TimelineEventIT : TrixnityBaseTest() {
                 )
                 .getOrThrow()
         client2 =
-            MatrixClient.create(
+            createTestClient(
                     repositoriesModule = repositoriesModule2,
                     mediaStoreModule = MediaStoreModule.inMemory(),
                     cryptoDriverModule = CryptoDriverModule.vodozemac(),
                     authProviderData =
                         MatrixClientAuthProviderData.classicLoginWith(baseUrl) {
-                                it.register("user2", password)
+                                it.register(username("user2"), password)
                             }
                             .getOrThrow(),
                     configuration = {
@@ -153,12 +137,6 @@ class TimelineEventIT : TrixnityBaseTest() {
         client2.startSync()
         client1.syncState.firstWithTimeout { it == SyncState.RUNNING }
         client2.syncState.firstWithTimeout { it == SyncState.RUNNING }
-    }
-
-    @AfterTest
-    fun afterEach() {
-        client1.close()
-        client2.close()
     }
 
     @Test
@@ -254,7 +232,7 @@ class TimelineEventIT : TrixnityBaseTest() {
                         .firstWithTimeout()
 
                 client1.room.getById(room).firstWithTimeout { it?.lastEventId == eventIdD }
-                val coroutineScope = CoroutineScope(Dispatchers.Default)
+                val coroutineScope = createTestScope()
                 val timelineEvent =
                     client1.room.getTimelineEvent(room, eventIdA).filterNotNull().stateIn(coroutineScope)
                 withCluePrintln("wait for D") {
@@ -324,13 +302,13 @@ class TimelineEventIT : TrixnityBaseTest() {
             withTimeout(180.seconds) {
                 val database = newDatabase()
                 val client =
-                    MatrixClient.create(
+                    createTestClient(
                             repositoriesModule = RepositoriesModule.exposed(database),
                             mediaStoreModule = MediaStoreModule.inMemory(),
                             cryptoDriverModule = CryptoDriverModule.vodozemac(),
                             authProviderData =
                                 MatrixClientAuthProviderData.classicLoginWith(baseUrl) {
-                                        it.register("user", password)
+                                        it.register(username("user"), password)
                                     }
                                     .getOrThrow(),
                         )
@@ -397,22 +375,16 @@ class TimelineEventIT : TrixnityBaseTest() {
 
                 client2.cancelSync()
 
-                val baseUrl =
-                    URLBuilder(
-                            protocol = URLProtocol.HTTP,
-                            host = synapseDocker.host,
-                            port = synapseDocker.firstMappedPort,
-                        )
-                        .build()
+                val baseUrl = SynapseServers.standard
                 val client3 =
-                    MatrixClient.create(
+                    createTestClient(
                             repositoriesModule = RepositoriesModule.inMemory(),
                             mediaStoreModule = MediaStoreModule.inMemory(),
                             cryptoDriverModule = CryptoDriverModule.vodozemac(),
                             authProviderData =
                                 MatrixClientAuthProviderData.classicLogin(
                                         baseUrl = baseUrl,
-                                        identifier = IdentifierType.User("user1"),
+                                        identifier = IdentifierType.User(username("user1")),
                                         password = "user$1passw0rd",
                                     )
                                     .getOrThrow(),
@@ -451,7 +423,7 @@ class TimelineEventIT : TrixnityBaseTest() {
                         .getTimelineEvents(room, startFrom)
                         .toFlowList(MutableStateFlow(31), MutableStateFlow(31))
                         .firstWithTimeout()
-                        .mapNotNull { it.firstWithTimeout().removeUnsigned() }
+                        .map { it.firstWithTimeout().forTimelineComparison() }
 
                 expectedTimeline shouldHaveSize 31
 
@@ -477,7 +449,7 @@ class TimelineEventIT : TrixnityBaseTest() {
                         .getTimelineEvents(room, startFrom)
                         .toFlowList(MutableStateFlow(31), MutableStateFlow(31))
                         .firstWithTimeout()
-                        .mapNotNull { it.firstWithTimeout().removeUnsigned() }
+                        .map { it.firstWithTimeout().forTimelineComparison() }
 
                 timelineFromGappySync shouldBe expectedTimeline
             }
@@ -518,7 +490,7 @@ class TimelineEventIT : TrixnityBaseTest() {
                         .getTimelineEvents(room, expectedTimeline.last().eventId, direction = FORWARDS)
                         .toFlowList(MutableStateFlow(100), MutableStateFlow(31))
                         .firstWithTimeout { list -> list.any { it.firstWithTimeout().nextEventId == null } }
-                        .mapNotNull { it.firstWithTimeout().removeUnsigned() }
+                        .map { it.firstWithTimeout().forTimelineComparison() }
 
                 // drop because the first event may have a gap due to the FORWARDS direction
                 timelineFromGappySync.reversed().dropLast(1) shouldBe expectedTimeline.dropLast(1)
@@ -580,7 +552,7 @@ class TimelineEventIT : TrixnityBaseTest() {
                                 last.eventId,
                             )
                         }
-                        .mapNotNull { it.firstWithTimeout().removeUnsigned() }
+                        .map { it.firstWithTimeout().forTimelineComparison() }
 
                 timelineFromGappySync shouldBe expectedTimeline
             }
@@ -682,7 +654,6 @@ class TimelineEventIT : TrixnityBaseTest() {
                     client1.api.room
                         .createRoom(
                             preset = CreateRoom.Request.Preset.PUBLIC,
-                            visibility = DirectoryVisibility.PUBLIC,
                             roomVersion = "11",
                         )
                         .getOrThrow()
@@ -729,7 +700,6 @@ class TimelineEventIT : TrixnityBaseTest() {
                     client1.api.room
                         .createRoom(
                             preset = CreateRoom.Request.Preset.PUBLIC,
-                            visibility = DirectoryVisibility.PUBLIC,
                             roomVersion = "11",
                         )
                         .getOrThrow()
@@ -783,13 +753,20 @@ class TimelineEventIT : TrixnityBaseTest() {
                     last.eventId,
                 )
             }
-            .mapNotNull { it.firstWithTimeout().removeUnsigned() }
+            .map { it.firstWithTimeout().forTimelineComparison() }
 
     @Suppress("UNCHECKED_CAST")
-    private fun TimelineEvent.removeUnsigned(): TimelineEvent? {
+    private fun TimelineEvent.forTimelineComparison(): TimelineEvent {
+        // Clients may sync the same events at different server-wide stream positions.
+        val normalizedGap = when (gap) {
+            is TimelineEvent.Gap.GapBefore -> TimelineEvent.Gap.GapBefore("before")
+            is TimelineEvent.Gap.GapAfter -> TimelineEvent.Gap.GapAfter("after")
+            is TimelineEvent.Gap.GapBoth -> TimelineEvent.Gap.GapBoth("before", "after")
+            null -> null
+        }
         return when (val event = event) {
-            is MessageEvent -> copy(event = event.copy(unsigned = null))
-            is StateEvent -> copy(event = (event as StateEvent<Nothing>).copy(unsigned = null))
+            is MessageEvent -> copy(event = event.copy(unsigned = null), gap = normalizedGap)
+            is StateEvent -> copy(event = (event as StateEvent<Nothing>).copy(unsigned = null), gap = normalizedGap)
         }
     }
 }

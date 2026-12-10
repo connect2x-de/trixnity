@@ -37,6 +37,7 @@ import io.kotest.matchers.shouldBe
 import kotlin.test.Test
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.Instant
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
@@ -71,6 +72,21 @@ class KeyStoreTest : TrixnityBaseTest() {
             storeScope = testScope.backgroundScope,
             clock = testScope.testClock,
         )
+
+    @Test
+    fun `refresh after upload waits for a query started after the upload`() = runTest {
+        val alice = UserId("alice", "server")
+        tm.writeTransaction { cut.updateOutdatedKeys { it + alice } }
+        val refresh = async(start = CoroutineStart.UNDISPATCHED) { cut.refreshKeysAfterUpload(alice) }
+
+        // Complete the query that was already in flight when the upload finished.
+        tm.writeTransaction { cut.updateOutdatedKeys { it - alice } }
+        cut.getOutdatedKeysFlow().first { alice in it }
+        refresh.isCompleted shouldBe false
+
+        tm.writeTransaction { cut.updateOutdatedKeys { it - alice } }
+        refresh.await()
+    }
 
     @Test
     fun `init » load values from database`() = runTest {

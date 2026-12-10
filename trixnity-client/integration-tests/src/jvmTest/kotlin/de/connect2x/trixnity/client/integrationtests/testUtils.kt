@@ -35,34 +35,10 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import org.jetbrains.exposed.v1.r2dbc.R2dbcDatabase
-import org.testcontainers.containers.BindMode
-import org.testcontainers.containers.GenericContainer
-import org.testcontainers.containers.Network
-import org.testcontainers.containers.wait.strategy.Wait
-import org.testcontainers.utility.DockerImageName
+import org.jetbrains.exposed.v1.r2dbc.transactions.suspendTransaction
 import kotlin.random.Random
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
-
-const val synapseVersion =
-    "v1.151.0" // TODO you should update this from time to time. https://github.com/element-hq/synapse/releases
-
-fun synapseDocker() =
-    GenericContainer<Nothing>(DockerImageName.parse("docker.io/matrixdotorg/synapse:$synapseVersion"))
-        .apply {
-            withEnv(
-                mapOf(
-                    "VIRTUAL_HOST" to "localhost",
-                    "VIRTUAL_PORT" to "8008",
-                    "UID" to "1000",
-                    "GID" to "1000"
-                )
-            )
-            withClasspathResourceMapping("data", "/data", BindMode.READ_WRITE)
-            withExposedPorts(8008)
-            waitingFor(Wait.forHealthcheck())
-            withNetwork(Network.SHARED)
-        }
 
 private val javaHttpClientEngine = Java.create() // reuse engine in all tests
 private const val defaultPassword = "user$1passw0rd"
@@ -87,21 +63,40 @@ suspend fun MatrixClientServerApiClient.register(
     return ClassicMatrixClientAuthProviderData(baseUrl, accessToken, expiresIn, refreshToken)
 }
 
-fun newDatabase() = R2dbcDatabase.connect("r2dbc:h2:mem:///${Random.nextString(22)};DB_CLOSE_DELAY=-1;")
+fun SynapseTest.newDatabase(url: String = "r2dbc:h2:mem:///${Random.nextString(22)}"): R2dbcDatabase {
+    val database = R2dbcDatabase.connect("$url;DB_CLOSE_DELAY=-1;")
+    onCleanup { suspendTransaction(database) { exec("SET DB_CLOSE_DELAY 0") } }
+    return database
+}
 
 data class StartedClient(
     val client: MatrixClient,
     val password: String
 )
 
-suspend fun registerAndStartClient(
+internal suspend fun SynapseTest.createTestClient(
+    repositoriesModule: RepositoriesModule,
+    mediaStoreModule: MediaStoreModule,
+    cryptoDriverModule: CryptoDriverModule,
+    authProviderData: MatrixClientAuthProviderData? = null,
+    configuration: MatrixClientConfiguration.() -> Unit = {},
+): Result<MatrixClient> = MatrixClient.create(
+    repositoriesModule = repositoriesModule,
+    mediaStoreModule = mediaStoreModule,
+    cryptoDriverModule = cryptoDriverModule,
+    authProviderData = authProviderData,
+    coroutineContext = createTestScope().coroutineContext,
+    configuration = configuration,
+).onSuccess { client -> onCleanup { client.closeSuspending() } }
+
+suspend fun SynapseTest.registerAndStartClient(
     name: String,
-    username: String = name,
+    username: String,
     baseUrl: Url,
     repositoriesModule: RepositoriesModule,
     configuration: MatrixClientConfiguration.() -> Unit = {}
 ): StartedClient {
-    val client = MatrixClient.create(
+    val client = createTestClient(
         repositoriesModule = repositoriesModule,
         mediaStoreModule = MediaStoreModule.inMemory(),
         cryptoDriverModule = CryptoDriverModule.vodozemac(),
@@ -119,14 +114,14 @@ suspend fun registerAndStartClient(
     return StartedClient(client, defaultPassword)
 }
 
-suspend fun startClient(
+suspend fun SynapseTest.startClient(
     name: String,
-    username: String = name,
+    username: String,
     baseUrl: Url,
     repositoriesModule: RepositoriesModule,
     configuration: MatrixClientConfiguration.() -> Unit = {}
 ): StartedClient {
-    val client = MatrixClient.create(
+    val client = createTestClient(
         repositoriesModule = repositoriesModule,
         mediaStoreModule = MediaStoreModule.inMemory(),
         cryptoDriverModule = CryptoDriverModule.vodozemac(),

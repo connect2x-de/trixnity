@@ -189,9 +189,10 @@ test:unit:js:
   artifacts: *artifact-reports
   rules:
     - *if-merge-request
-  script:
+  script: # parallelism can cause firefox to not be available, so limit it here
     - ./gradlew
       {js,wasmJs}Test
+      --max-workers=1
       --stacktrace
 
 test:integration:jvm:

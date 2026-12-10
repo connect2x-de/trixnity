@@ -5,7 +5,6 @@ import de.connect2x.trixnity.client.MatrixClient
 import de.connect2x.trixnity.client.MatrixClientConfiguration.DeleteRooms
 import de.connect2x.trixnity.client.MediaStoreModule
 import de.connect2x.trixnity.client.RepositoriesModule
-import de.connect2x.trixnity.client.create
 import de.connect2x.trixnity.client.cryptodriver.vodozemac.vodozemac
 import de.connect2x.trixnity.client.media.inMemory
 import de.connect2x.trixnity.client.room
@@ -17,23 +16,18 @@ import de.connect2x.trixnity.clientserverapi.client.classicLoginWith
 import de.connect2x.trixnity.core.model.events.InitialStateEvent
 import de.connect2x.trixnity.core.model.events.m.room.EncryptionEventContent
 import de.connect2x.trixnity.core.model.events.m.room.Membership.INVITE
-import de.connect2x.trixnity.test.utils.TrixnityBaseTest
 import io.ktor.http.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.jetbrains.exposed.v1.r2dbc.R2dbcDatabase
-import org.testcontainers.junit.jupiter.Container
-import org.testcontainers.junit.jupiter.Testcontainers
-import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
-@Testcontainers
-class ForgetRoomsIT : TrixnityBaseTest() {
+class ForgetRoomsIT : SynapseTest() {
 
     private lateinit var client1: MatrixClient
     private lateinit var client2: MatrixClient
@@ -42,39 +36,32 @@ class ForgetRoomsIT : TrixnityBaseTest() {
     private lateinit var baseUrl: Url
     val password = "user$1passw0rd"
 
-    @Container
-    val synapseDocker = synapseDocker()
-
     @BeforeTest
     fun beforeEach(): Unit = runBlocking {
-        baseUrl = URLBuilder(
-            protocol = URLProtocol.HTTP,
-            host = synapseDocker.host,
-            port = synapseDocker.firstMappedPort
-        ).build()
+        baseUrl = SynapseServers.standard
         database1 = newDatabase()
         database2 = newDatabase()
 
         val repositoriesModule1 = RepositoriesModule.exposed(database1)
         val repositoriesModule2 = RepositoriesModule.exposed(database2)
 
-        client1 = MatrixClient.create(
+        client1 = createTestClient(
             repositoriesModule = repositoriesModule1,
             mediaStoreModule = MediaStoreModule.inMemory(),
             cryptoDriverModule = CryptoDriverModule.vodozemac(),
             authProviderData = MatrixClientAuthProviderData.classicLoginWith(baseUrl) {
-                it.register("user1", password)
+                it.register(username("user1"), password)
             }.getOrThrow(),
             configuration = {
                 name = "client1"
             },
         ).getOrThrow()
-        client2 = MatrixClient.create(
+        client2 = createTestClient(
             repositoriesModule = repositoriesModule2,
             mediaStoreModule = MediaStoreModule.inMemory(),
             cryptoDriverModule = CryptoDriverModule.vodozemac(),
             authProviderData = MatrixClientAuthProviderData.classicLoginWith(baseUrl) {
-                it.register("user2", password)
+                it.register(username("user2"), password)
             }.getOrThrow(),
             configuration = {
                 name = "client2"
@@ -85,12 +72,6 @@ class ForgetRoomsIT : TrixnityBaseTest() {
         client2.startSync()
         client1.syncState.firstWithTimeout { it == SyncState.RUNNING }
         client2.syncState.firstWithTimeout { it == SyncState.RUNNING }
-    }
-
-    @AfterTest
-    fun afterEach() {
-        client1.close()
-        client2.close()
     }
 
     @Test

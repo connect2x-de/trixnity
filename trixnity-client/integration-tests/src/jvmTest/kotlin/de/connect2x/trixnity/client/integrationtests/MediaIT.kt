@@ -4,7 +4,6 @@ import de.connect2x.trixnity.client.CryptoDriverModule
 import de.connect2x.trixnity.client.MatrixClient
 import de.connect2x.trixnity.client.MediaStoreModule
 import de.connect2x.trixnity.client.RepositoriesModule
-import de.connect2x.trixnity.client.create
 import de.connect2x.trixnity.client.cryptodriver.vodozemac.vodozemac
 import de.connect2x.trixnity.client.media
 import de.connect2x.trixnity.client.media.inMemory
@@ -12,7 +11,6 @@ import de.connect2x.trixnity.client.store.repository.exposed.exposed
 import de.connect2x.trixnity.clientserverapi.client.MatrixClientAuthProviderData
 import de.connect2x.trixnity.clientserverapi.client.SyncState
 import de.connect2x.trixnity.clientserverapi.client.classicLoginWith
-import de.connect2x.trixnity.test.utils.TrixnityBaseTest
 import de.connect2x.trixnity.utils.toByteArrayFlow
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.shouldNotBe
@@ -21,49 +19,33 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.jetbrains.exposed.v1.r2dbc.R2dbcDatabase
-import org.testcontainers.junit.jupiter.Container
-import org.testcontainers.junit.jupiter.Testcontainers
-import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.time.Duration.Companion.seconds
 
-@Testcontainers
-class MediaIT : TrixnityBaseTest() {
+class MediaIT : SynapseTest() {
 
     private lateinit var client: MatrixClient
     private lateinit var database: R2dbcDatabase
 
-    @Container
-    val synapseDocker = synapseDocker()
-
     @BeforeTest
     fun beforeEach(): Unit = runBlocking {
         val password = "user$1passw0rd"
-        val baseUrl = URLBuilder(
-            protocol = URLProtocol.HTTP,
-            host = synapseDocker.host,
-            port = synapseDocker.firstMappedPort
-        ).build()
+        val baseUrl = SynapseServers.standard
         database = newDatabase()
 
         val repositoriesModule1 = RepositoriesModule.exposed(database)
 
-        client = MatrixClient.create(
+        client = createTestClient(
             repositoriesModule = repositoriesModule1,
             mediaStoreModule = MediaStoreModule.inMemory(),
             cryptoDriverModule = CryptoDriverModule.vodozemac(),
             authProviderData = MatrixClientAuthProviderData.classicLoginWith(baseUrl) {
-                it.register("user1", password)
+                it.register(username("user1"), password)
             }.getOrThrow()
         ).getOrThrow()
         client.startSync()
         client.syncState.firstWithTimeout { it == SyncState.RUNNING }
-    }
-
-    @AfterTest
-    fun afterEach() {
-        client.close()
     }
 
     @Test
