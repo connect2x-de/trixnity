@@ -7043,7 +7043,13 @@ public abstract interface class de/connect2x/trixnity/core/model/events/m/room/F
 	public abstract fun getSize ()Ljava/lang/Long;
 }
 
-public final class de/connect2x/trixnity/core/model/events/m/room/FileInfo : de/connect2x/trixnity/core/model/events/m/room/FileBasedInfo {
+public abstract interface class de/connect2x/trixnity/core/model/events/m/room/FileBasedInfoWithThumbnail : de/connect2x/trixnity/core/model/events/m/room/FileBasedInfo {
+	public abstract fun getThumbnailFile ()Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;
+	public abstract fun getThumbnailInfo ()Lde/connect2x/trixnity/core/model/events/m/room/ThumbnailInfo;
+	public abstract fun getThumbnailUrl ()Ljava/lang/String;
+}
+
+public final class de/connect2x/trixnity/core/model/events/m/room/FileInfo : de/connect2x/trixnity/core/model/events/m/room/FileBasedInfoWithThumbnail {
 	public static final field Companion Lde/connect2x/trixnity/core/model/events/m/room/FileInfo$Companion;
 	public fun <init> ()V
 	public fun <init> (Ljava/lang/String;Ljava/lang/Long;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;Lde/connect2x/trixnity/core/model/events/m/room/ThumbnailInfo;)V
@@ -7058,9 +7064,9 @@ public final class de/connect2x/trixnity/core/model/events/m/room/FileInfo : de/
 	public fun equals (Ljava/lang/Object;)Z
 	public fun getMimeType ()Ljava/lang/String;
 	public fun getSize ()Ljava/lang/Long;
-	public final fun getThumbnailFile ()Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;
-	public final fun getThumbnailInfo ()Lde/connect2x/trixnity/core/model/events/m/room/ThumbnailInfo;
-	public final fun getThumbnailUrl ()Ljava/lang/String;
+	public fun getThumbnailFile ()Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;
+	public fun getThumbnailInfo ()Lde/connect2x/trixnity/core/model/events/m/room/ThumbnailInfo;
+	public fun getThumbnailUrl ()Ljava/lang/String;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
@@ -7168,7 +7174,7 @@ public final class de/connect2x/trixnity/core/model/events/m/room/HistoryVisibil
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class de/connect2x/trixnity/core/model/events/m/room/ImageInfo : de/connect2x/trixnity/core/model/events/m/room/FileBasedInfo {
+public final class de/connect2x/trixnity/core/model/events/m/room/ImageInfo : de/connect2x/trixnity/core/model/events/m/room/FileBasedInfoWithThumbnail {
 	public static final field Companion Lde/connect2x/trixnity/core/model/events/m/room/ImageInfo$Companion;
 	public fun <init> ()V
 	public fun <init> (Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;Lde/connect2x/trixnity/core/model/events/m/room/ThumbnailInfo;Ljava/lang/Boolean;Ljava/lang/String;)V
@@ -7189,9 +7195,9 @@ public final class de/connect2x/trixnity/core/model/events/m/room/ImageInfo : de
 	public final fun getHeight ()Ljava/lang/Integer;
 	public fun getMimeType ()Ljava/lang/String;
 	public fun getSize ()Ljava/lang/Long;
-	public final fun getThumbnailFile ()Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;
-	public final fun getThumbnailInfo ()Lde/connect2x/trixnity/core/model/events/m/room/ThumbnailInfo;
-	public final fun getThumbnailUrl ()Ljava/lang/String;
+	public fun getThumbnailFile ()Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;
+	public fun getThumbnailInfo ()Lde/connect2x/trixnity/core/model/events/m/room/ThumbnailInfo;
+	public fun getThumbnailUrl ()Ljava/lang/String;
 	public final fun getWidth ()Ljava/lang/Integer;
 	public fun hashCode ()I
 	public final fun isAnimated ()Ljava/lang/Boolean;
@@ -8542,7 +8548,7 @@ public final class de/connect2x/trixnity/core/model/events/m/room/TopicEventCont
 	public static final field INSTANCE Lde/connect2x/trixnity/core/model/events/m/room/TopicEventContent$Serializer;
 }
 
-public final class de/connect2x/trixnity/core/model/events/m/room/VideoInfo : de/connect2x/trixnity/core/model/events/m/room/FileBasedInfo {
+public final class de/connect2x/trixnity/core/model/events/m/room/VideoInfo : de/connect2x/trixnity/core/model/events/m/room/FileBasedInfoWithThumbnail {
 	public static final field Companion Lde/connect2x/trixnity/core/model/events/m/room/VideoInfo$Companion;
 	public fun <init> ()V
 	public fun <init> (Ljava/lang/Long;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;Lde/connect2x/trixnity/core/model/events/m/room/ThumbnailInfo;)V
@@ -8562,9 +8568,9 @@ public final class de/connect2x/trixnity/core/model/events/m/room/VideoInfo : de
 	public final fun getHeight ()Ljava/lang/Integer;
 	public fun getMimeType ()Ljava/lang/String;
 	public fun getSize ()Ljava/lang/Long;
-	public final fun getThumbnailFile ()Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;
-	public final fun getThumbnailInfo ()Lde/connect2x/trixnity/core/model/events/m/room/ThumbnailInfo;
-	public final fun getThumbnailUrl ()Ljava/lang/String;
+	public fun getThumbnailFile ()Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;
+	public fun getThumbnailInfo ()Lde/connect2x/trixnity/core/model/events/m/room/ThumbnailInfo;
+	public fun getThumbnailUrl ()Ljava/lang/String;
 	public final fun getWidth ()Ljava/lang/Integer;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;

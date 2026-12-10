@@ -1,9 +1,8 @@
 package de.connect2x.trixnity.client.room.outbox
 
 import de.connect2x.trixnity.client.media.mappings.EventContentUriExtractor
-import de.connect2x.trixnity.core.model.events.m.room.ImageInfo
+import de.connect2x.trixnity.core.model.events.m.room.FileBasedInfoWithThumbnail
 import de.connect2x.trixnity.core.model.events.m.room.RoomMessageEventContent
-import de.connect2x.trixnity.core.model.events.m.room.VideoInfo
 import kotlinx.coroutines.coroutineScope
 
 class FileMessageEventContentUriExtractor() : EventContentUriExtractor<RoomMessageEventContent.FileBased.File> {
@@ -35,6 +34,4 @@ private fun <T : Any> setOfOrEmpty(of: T?): Set<T> = of?.let { setOf(it) } ?: em
 
 private fun RoomMessageEventContent.FileBased.getContentUri(): String? = this.file?.url ?: this.url
 
-private fun ImageInfo?.getThumbnailUri(): String? = this?.thumbnailFile?.url ?: this?.thumbnailUrl
-
-private fun VideoInfo?.getThumbnailUri(): String? = this?.thumbnailFile?.url ?: this?.thumbnailUrl
+private fun FileBasedInfoWithThumbnail?.getThumbnailUri(): String? = this?.thumbnailFile?.url ?: this?.thumbnailUrl

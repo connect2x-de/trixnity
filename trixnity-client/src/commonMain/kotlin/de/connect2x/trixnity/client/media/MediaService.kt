@@ -108,6 +108,31 @@ interface MediaService {
         )
     }
 
+    /**
+     * Checks whether the media of an `mxc://` or `upload://` [uri] is stored locally, so that [getMedia] does not need
+     * to download it.
+     */
+    suspend fun isMediaCached(uri: String): Boolean
+
+    /**
+     * Checks whether the media of [encryptedFile] is stored locally, so that [getEncryptedMedia] does not need to
+     * download it.
+     */
+    suspend fun isEncryptedMediaCached(encryptedFile: EncryptedFile): Boolean {
+        return isMediaCached(encryptedFile.url)
+    }
+
+    /**
+     * Checks whether the thumbnail of [uri] with the given size and [method] is stored locally, so that [getThumbnail]
+     * does not need to download it.
+     */
+    suspend fun isThumbnailCached(
+        uri: String,
+        width: Long,
+        height: Long,
+        method: ThumbnailResizingMethod = CROP,
+    ): Boolean
+
     suspend fun prepareUploadMedia(content: ByteArrayFlow, contentType: ContentType?): String
 
     suspend fun prepareUploadEncryptedMedia(content: ByteArrayFlow): EncryptedFile
@@ -282,7 +307,7 @@ class MediaServiceImpl(
         onProgress: ((FileTransferProgress) -> Unit)?,
         saveToCache: Boolean,
     ): Result<PlatformMedia> = kotlin.runCatching {
-        val thumbnailUrl = "$uri/${width}x$height/${api.json.encodeToJsonElement(method).jsonPrimitive.content}"
+        val thumbnailUrl = thumbnailCacheUri(uri, width, height, method)
         val existingMedia = mediaStore.getMedia(thumbnailUrl)
         if (existingMedia == null) {
             checkAvailableSpace(expectedSize)
@@ -304,6 +329,27 @@ class MediaServiceImpl(
                 }
                 .transformByteArrayFlow { it.onCompletion { if (!saveToCache) mediaStore.deleteMedia(thumbnailUrl) } }
         } else existingMedia
+    }
+
+    override suspend fun isMediaCached(uri: String): Boolean {
+        if (mediaStore.getMedia(uri) != null) return true
+        if (!uri.startsWith(UPLOAD_MEDIA_CACHE_URI_PREFIX)) return false
+        val mxcUri = mediaCacheMappingStore.getMediaCacheMapping(uri)?.mxcUri ?: return false
+        return mediaStore.getMedia(mxcUri) != null
+    }
+
+    override suspend fun isThumbnailCached(
+        uri: String,
+        width: Long,
+        height: Long,
+        method: ThumbnailResizingMethod,
+    ): Boolean {
+        return mediaStore.getMedia(thumbnailCacheUri(uri, width, height, method)) != null
+    }
+
+    private fun thumbnailCacheUri(uri: String, width: Long, height: Long, method: ThumbnailResizingMethod): String {
+        val methodName = api.json.encodeToJsonElement(method).jsonPrimitive.content
+        return "$uri/${width}x$height/$methodName"
     }
 
     private suspend fun MediaApiClient.downloadThumbnailDependingOnServerVersion(
