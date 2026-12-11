@@ -4901,6 +4901,11 @@ public final class de/connect2x/trixnity/clientserverapi/model/media/GetUrlPrevi
 	public static final field INSTANCE Lde/connect2x/trixnity/clientserverapi/model/media/GetUrlPreview$Response$Serializer;
 }
 
+public final class de/connect2x/trixnity/clientserverapi/model/media/GetUrlPreviewKt {
+	public static final fun toUrlPreview (Lde/connect2x/trixnity/clientserverapi/model/media/GetUrlPreview$Response;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;)Lde/connect2x/trixnity/core/model/events/m/UrlPreview;
+	public static synthetic fun toUrlPreview$default (Lde/connect2x/trixnity/clientserverapi/model/media/GetUrlPreview$Response;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;ILjava/lang/Object;)Lde/connect2x/trixnity/core/model/events/m/UrlPreview;
+}
+
 public final class de/connect2x/trixnity/clientserverapi/model/media/GetUrlPreviewLegacy : de/connect2x/trixnity/core/MatrixEndpoint {
 	public static final field Companion Lde/connect2x/trixnity/clientserverapi/model/media/GetUrlPreviewLegacy$Companion;
 	public fun <init> (Ljava/lang/String;Ljava/lang/Long;)V

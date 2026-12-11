@@ -2,11 +2,13 @@ package de.connect2x.trixnity.client.room.message
 
 import de.connect2x.trixnity.client.media.MediaService
 import de.connect2x.trixnity.client.room.RoomService
+import de.connect2x.trixnity.core.MSC4095
 import de.connect2x.trixnity.core.model.RoomId
 import de.connect2x.trixnity.core.model.UserId
 import de.connect2x.trixnity.core.model.events.MessageEventContent
 import de.connect2x.trixnity.core.model.events.m.Mentions
 import de.connect2x.trixnity.core.model.events.m.RelatesTo
+import de.connect2x.trixnity.core.model.events.m.UrlPreview
 import de.connect2x.trixnity.core.model.events.m.room.RoomMessageEventContent
 import de.connect2x.trixnity.utils.TrixnityDsl
 
@@ -28,6 +30,7 @@ class MessageBuilder(
         contentBuilder = { content }
     }
 
+    @MSC4095 var urlPreviews: List<UrlPreview>? = null
     var relatesTo: RelatesTo? = null
     var mentions: Mentions? = Mentions() // empty to enable general m.mentions feature, even if there is no mention
 
@@ -72,8 +75,10 @@ data class RoomMessageBuilderInfo(
     val formattedBody: String?,
     val relatesTo: RelatesTo?,
     val mentions: Mentions?,
+    @MSC4095 val urlPreviews: List<UrlPreview>? = null,
 )
 
+@OptIn(MSC4095::class)
 fun MessageBuilder.roomMessageBuilder(
     body: String,
     format: String?,
@@ -98,10 +103,12 @@ fun MessageBuilder.roomMessageBuilder(
                                             formattedBody = formattedBody,
                                             relatesTo = null,
                                             mentions = newContentMentions,
+                                            urlPreviews = urlPreviews,
                                         )
                                     )
                             ),
                         mentions = mentions,
+                        urlPreviews = urlPreviews,
                     )
                 )
 
@@ -114,6 +121,7 @@ fun MessageBuilder.roomMessageBuilder(
                         formattedBody = formattedBody,
                         relatesTo = relatesTo,
                         mentions = mentions,
+                        urlPreviews = urlPreviews,
                     )
                 )
             }
@@ -126,6 +134,7 @@ fun MessageBuilder.roomMessageBuilder(
                         formattedBody = formattedBody,
                         relatesTo = relatesTo,
                         mentions = mentions,
+                        urlPreviews = urlPreviews,
                     )
                 )
         }

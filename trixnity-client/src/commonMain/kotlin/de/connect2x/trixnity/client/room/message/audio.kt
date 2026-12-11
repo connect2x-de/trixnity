@@ -1,5 +1,6 @@
 package de.connect2x.trixnity.client.room.message
 
+import de.connect2x.trixnity.core.MSC4095
 import de.connect2x.trixnity.core.model.events.m.room.AudioInfo
 import de.connect2x.trixnity.core.model.events.m.room.EncryptedFile
 import de.connect2x.trixnity.core.model.events.m.room.RoomMessageEventContent
@@ -7,6 +8,7 @@ import de.connect2x.trixnity.utils.ByteArrayFlow
 import io.ktor.http.*
 import kotlinx.coroutines.flow.first
 
+@OptIn(MSC4095::class)
 suspend fun MessageBuilder.audio(
     body: String,
     audio: ByteArrayFlow,
@@ -41,6 +43,7 @@ suspend fun MessageBuilder.audio(
             file = encryptedFile,
             relatesTo = relatesTo,
             mentions = mentions,
+            urlPreviews = urlPreviews,
         )
     }
 }

@@ -1,9 +1,11 @@
 package de.connect2x.trixnity.core.model.events.m.room
 
+import de.connect2x.trixnity.core.MSC4095
 import de.connect2x.trixnity.core.model.UserId
 import de.connect2x.trixnity.core.model.events.MessageEventContent
 import de.connect2x.trixnity.core.model.events.m.Mentions
 import de.connect2x.trixnity.core.model.events.m.RelatesTo
+import de.connect2x.trixnity.core.model.events.m.UrlPreview
 import de.connect2x.trixnity.core.model.events.m.key.verification.VerificationMethod
 import de.connect2x.trixnity.core.model.events.m.key.verification.VerificationRequest as IVerificationRequest
 import kotlinx.serialization.KSerializer
@@ -23,12 +25,15 @@ import kotlinx.serialization.json.*
  *
  * @see <a href="https://spec.matrix.org/v1.10/client-server-api/#mroommessage">matrix spec</a>
  */
+@OptIn(MSC4095::class)
 @Serializable(with = RoomMessageEventContent.Serializer::class)
 sealed interface RoomMessageEventContent : MessageEventContent {
     val body: String
     val format: String?
     val formattedBody: String?
     val type: String
+
+    @MSC4095 val urlPreviews: List<UrlPreview>?
 
     sealed interface TextBased : RoomMessageEventContent {
         /** @see <a href="https://spec.matrix.org/v1.10/client-server-api/#mnotice">matrix spec</a> */
@@ -39,6 +44,7 @@ sealed interface RoomMessageEventContent : MessageEventContent {
             @SerialName("formatted_body") override val formattedBody: String? = null,
             @SerialName("m.relates_to") override val relatesTo: RelatesTo? = null,
             @SerialName("m.mentions") override val mentions: Mentions? = null,
+            @SerialName("m.url_previews") @MSC4095 override val urlPreviews: List<UrlPreview>? = null,
             @SerialName("external_url") override val externalUrl: String? = null,
         ) : TextBased {
             @SerialName("msgtype") override val type = TYPE
@@ -58,6 +64,7 @@ sealed interface RoomMessageEventContent : MessageEventContent {
             @SerialName("formatted_body") override val formattedBody: String? = null,
             @SerialName("m.relates_to") override val relatesTo: RelatesTo? = null,
             @SerialName("m.mentions") override val mentions: Mentions? = null,
+            @SerialName("m.url_previews") @MSC4095 override val urlPreviews: List<UrlPreview>? = null,
             @SerialName("external_url") override val externalUrl: String? = null,
         ) : TextBased {
             @SerialName("msgtype") override val type = TYPE
@@ -77,6 +84,7 @@ sealed interface RoomMessageEventContent : MessageEventContent {
             @SerialName("formatted_body") override val formattedBody: String? = null,
             @SerialName("m.relates_to") override val relatesTo: RelatesTo? = null,
             @SerialName("m.mentions") override val mentions: Mentions? = null,
+            @SerialName("m.url_previews") @MSC4095 override val urlPreviews: List<UrlPreview>? = null,
             @SerialName("external_url") override val externalUrl: String? = null,
         ) : TextBased {
             @SerialName("msgtype") override val type = TYPE
@@ -107,6 +115,7 @@ sealed interface RoomMessageEventContent : MessageEventContent {
             @SerialName("file") override val file: EncryptedFile? = null,
             @SerialName("m.relates_to") override val relatesTo: RelatesTo? = null,
             @SerialName("m.mentions") override val mentions: Mentions? = null,
+            @SerialName("m.url_previews") @MSC4095 override val urlPreviews: List<UrlPreview>? = null,
             @SerialName("external_url") override val externalUrl: String? = null,
         ) : FileBased {
             @SerialName("msgtype") override val type = TYPE
@@ -130,6 +139,7 @@ sealed interface RoomMessageEventContent : MessageEventContent {
             @SerialName("file") override val file: EncryptedFile? = null,
             @SerialName("m.relates_to") override val relatesTo: RelatesTo? = null,
             @SerialName("m.mentions") override val mentions: Mentions? = null,
+            @SerialName("m.url_previews") @MSC4095 override val urlPreviews: List<UrlPreview>? = null,
             @SerialName("external_url") override val externalUrl: String? = null,
         ) : FileBased {
             @SerialName("msgtype") override val type = TYPE
@@ -153,6 +163,7 @@ sealed interface RoomMessageEventContent : MessageEventContent {
             @SerialName("file") override val file: EncryptedFile? = null,
             @SerialName("m.relates_to") override val relatesTo: RelatesTo? = null,
             @SerialName("m.mentions") override val mentions: Mentions? = null,
+            @SerialName("m.url_previews") @MSC4095 override val urlPreviews: List<UrlPreview>? = null,
             @SerialName("external_url") override val externalUrl: String? = null,
         ) : FileBased {
             @SerialName("msgtype") override val type = TYPE
@@ -176,6 +187,7 @@ sealed interface RoomMessageEventContent : MessageEventContent {
             @SerialName("file") override val file: EncryptedFile? = null,
             @SerialName("m.relates_to") override val relatesTo: RelatesTo? = null,
             @SerialName("m.mentions") override val mentions: Mentions? = null,
+            @SerialName("m.url_previews") @MSC4095 override val urlPreviews: List<UrlPreview>? = null,
             @SerialName("external_url") override val externalUrl: String? = null,
         ) : FileBased {
             @SerialName("msgtype") override val type = TYPE
@@ -195,6 +207,7 @@ sealed interface RoomMessageEventContent : MessageEventContent {
         @SerialName("geo_uri") val geoUri: String,
         @SerialName("m.relates_to") override val relatesTo: RelatesTo? = null,
         @SerialName("m.mentions") override val mentions: Mentions? = null,
+        @SerialName("m.url_previews") @MSC4095 override val urlPreviews: List<UrlPreview>? = null,
         @SerialName("external_url") override val externalUrl: String? = null,
     ) : RoomMessageEventContent {
         @SerialName("msgtype") override val type = TYPE
@@ -221,6 +234,7 @@ sealed interface RoomMessageEventContent : MessageEventContent {
         @SerialName("formatted_body") override val formattedBody: String? = null,
         @SerialName("m.relates_to") override val relatesTo: RelatesTo? = null,
         @SerialName("m.mentions") override val mentions: Mentions? = null,
+        @SerialName("m.url_previews") @MSC4095 override val urlPreviews: List<UrlPreview>? = null,
         @SerialName("external_url") override val externalUrl: String? = null,
     ) : RoomMessageEventContent, IVerificationRequest {
         @SerialName("msgtype") override val type = TYPE
@@ -241,6 +255,7 @@ sealed interface RoomMessageEventContent : MessageEventContent {
         override val relatesTo: RelatesTo? = null,
         override val mentions: Mentions? = null,
         override val externalUrl: String? = null,
+        @MSC4095 override val urlPreviews: List<UrlPreview>? = null,
     ) : RoomMessageEventContent {
         override fun copyWith(relatesTo: RelatesTo?) = copy(relatesTo = relatesTo)
     }
@@ -275,7 +290,9 @@ sealed interface RoomMessageEventContent : MessageEventContent {
                     val mentions: Mentions? =
                         (jsonObj["m.mentions"] as? JsonObject)?.let { decoder.json.decodeFromJsonElement(it) }
                     val externalUrl: String? = (jsonObj["external_url"] as? JsonPrimitive)?.contentOrNull
-                    Unknown(type, body, jsonObj, format, formattedBody, relatesTo, mentions, externalUrl)
+                    val urlPreviews: List<UrlPreview>? =
+                        (jsonObj["m.url_previews"] as? JsonArray)?.let { decoder.json.decodeFromJsonElement(it) }
+                    Unknown(type, body, jsonObj, format, formattedBody, relatesTo, mentions, externalUrl, urlPreviews)
                 }
             }
         }
