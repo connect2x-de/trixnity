@@ -1324,6 +1324,9 @@ public abstract interface annotation class de/connect2x/trixnity/core/MSC3814 : 
 public abstract interface annotation class de/connect2x/trixnity/core/MSC4027 : java/lang/annotation/Annotation {
 }
 
+public abstract interface annotation class de/connect2x/trixnity/core/MSC4095 : java/lang/annotation/Annotation {
+}
+
 public abstract interface annotation class de/connect2x/trixnity/core/MSC4140 : java/lang/annotation/Annotation {
 }
 
@@ -3405,6 +3408,40 @@ public final class de/connect2x/trixnity/core/model/events/block/m/TopicContentB
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class de/connect2x/trixnity/core/model/events/block/m/UrlPreviewsContentBlock : de/connect2x/trixnity/core/model/events/block/EventContentBlock$Mixin {
+	public static final field Type Lde/connect2x/trixnity/core/model/events/block/m/UrlPreviewsContentBlock$Type;
+	public static final synthetic fun box-impl (Ljava/util/List;)Lde/connect2x/trixnity/core/model/events/block/m/UrlPreviewsContentBlock;
+	public static fun constructor-impl (Ljava/util/List;)Ljava/util/List;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/util/List;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/util/List;Ljava/util/List;)Z
+	public fun getType ()Lde/connect2x/trixnity/core/model/events/block/EventContentBlock$Type;
+	public static fun getType-impl (Ljava/util/List;)Lde/connect2x/trixnity/core/model/events/block/EventContentBlock$Type;
+	public final fun getUrlPreviews ()Ljava/util/List;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/util/List;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/util/List;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/util/List;
+}
+
+public final synthetic class de/connect2x/trixnity/core/model/events/block/m/UrlPreviewsContentBlock$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lde/connect2x/trixnity/core/model/events/block/m/UrlPreviewsContentBlock$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize-lTgTWh0 (Lkotlinx/serialization/encoding/Decoder;)Ljava/util/List;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize-RKbenHY (Lkotlinx/serialization/encoding/Encoder;Ljava/util/List;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class de/connect2x/trixnity/core/model/events/block/m/UrlPreviewsContentBlock$Type : de/connect2x/trixnity/core/model/events/block/EventContentBlock$Type {
+	public fun getValue ()Ljava/lang/String;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class de/connect2x/trixnity/core/model/events/m/DehydratedDeviceEventContent : de/connect2x/trixnity/core/model/events/m/secretstorage/SecretEventContent {
 	public static final field Companion Lde/connect2x/trixnity/core/model/events/m/DehydratedDeviceEventContent$Companion;
 	public fun <init> (Ljava/util/Map;)V
@@ -5133,6 +5170,66 @@ public final synthetic class de/connect2x/trixnity/core/model/events/m/TypingEve
 
 public final class de/connect2x/trixnity/core/model/events/m/TypingEventContent$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class de/connect2x/trixnity/core/model/events/m/UrlPreview {
+	public static final field Companion Lde/connect2x/trixnity/core/model/events/m/UrlPreview$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Ljava/lang/Long;
+	public final fun component11 ()Ljava/lang/String;
+	public final fun component12 ()Ljava/util/Map;
+	public final fun component2 ()Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;
+	public final fun component3 ()Ljava/lang/Long;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun component9 ()Ljava/lang/Long;
+	public final fun copy (Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Ljava/util/Map;)Lde/connect2x/trixnity/core/model/events/m/UrlPreview;
+	public static synthetic fun copy$default (Lde/connect2x/trixnity/core/model/events/m/UrlPreview;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Ljava/util/Map;ILjava/lang/Object;)Lde/connect2x/trixnity/core/model/events/m/UrlPreview;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getEncryptedFile ()Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;
+	public final fun getImageBlurhash ()Ljava/lang/String;
+	public final fun getImageHeight ()Ljava/lang/Long;
+	public final fun getImageSize ()Ljava/lang/Long;
+	public final fun getImageType ()Ljava/lang/String;
+	public final fun getImageUrl ()Ljava/lang/String;
+	public final fun getImageWidth ()Ljava/lang/Long;
+	public final fun getMatchedUrl ()Ljava/lang/String;
+	public final fun getOthers ()Ljava/util/Map;
+	public final fun getTitle ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class de/connect2x/trixnity/core/model/events/m/UrlPreview$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lde/connect2x/trixnity/core/model/events/m/UrlPreview$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lde/connect2x/trixnity/core/model/events/m/UrlPreview;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lde/connect2x/trixnity/core/model/events/m/UrlPreview;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class de/connect2x/trixnity/core/model/events/m/UrlPreview$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class de/connect2x/trixnity/core/model/events/m/UrlPreview$Serializer : kotlinx/serialization/KSerializer {
+	public static final field INSTANCE Lde/connect2x/trixnity/core/model/events/m/UrlPreview$Serializer;
+	public fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lde/connect2x/trixnity/core/model/events/m/UrlPreview;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public fun serialize (Lkotlinx/serialization/encoding/Encoder;Lde/connect2x/trixnity/core/model/events/m/UrlPreview;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
 }
 
 public abstract interface class de/connect2x/trixnity/core/model/events/m/call/CallEventContent : de/connect2x/trixnity/core/model/events/MessageEventContent {
@@ -7843,6 +7940,7 @@ public abstract interface class de/connect2x/trixnity/core/model/events/m/room/R
 	public abstract fun getFormat ()Ljava/lang/String;
 	public abstract fun getFormattedBody ()Ljava/lang/String;
 	public abstract fun getType ()Ljava/lang/String;
+	public abstract fun getUrlPreviews ()Ljava/util/List;
 }
 
 public final class de/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$Companion {
@@ -7859,10 +7957,11 @@ public abstract interface class de/connect2x/trixnity/core/model/events/m/room/R
 public final class de/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$FileBased$Audio : de/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$FileBased {
 	public static final field Companion Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$FileBased$Audio$Companion;
 	public static final field TYPE Ljava/lang/String;
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/AudioInfo;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/AudioInfo;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/AudioInfo;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/util/List;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/AudioInfo;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/util/List;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/lang/String;
-	public final fun component10 ()Ljava/lang/String;
+	public final fun component10 ()Ljava/util/List;
+	public final fun component11 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Ljava/lang/String;
 	public final fun component4 ()Ljava/lang/String;
@@ -7871,8 +7970,8 @@ public final class de/connect2x/trixnity/core/model/events/m/room/RoomMessageEve
 	public final fun component7 ()Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;
 	public final fun component8 ()Lde/connect2x/trixnity/core/model/events/m/RelatesTo;
 	public final fun component9 ()Lde/connect2x/trixnity/core/model/events/m/Mentions;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/AudioInfo;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$FileBased$Audio;
-	public static synthetic fun copy$default (Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$FileBased$Audio;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/AudioInfo;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;ILjava/lang/Object;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$FileBased$Audio;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/AudioInfo;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/util/List;Ljava/lang/String;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$FileBased$Audio;
+	public static synthetic fun copy$default (Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$FileBased$Audio;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/AudioInfo;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$FileBased$Audio;
 	public synthetic fun copyWith (Lde/connect2x/trixnity/core/model/events/m/RelatesTo;)Lde/connect2x/trixnity/core/model/events/MessageEventContent;
 	public fun copyWith (Lde/connect2x/trixnity/core/model/events/m/RelatesTo;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$FileBased$Audio;
 	public fun equals (Ljava/lang/Object;)Z
@@ -7888,6 +7987,7 @@ public final class de/connect2x/trixnity/core/model/events/m/room/RoomMessageEve
 	public fun getRelatesTo ()Lde/connect2x/trixnity/core/model/events/m/RelatesTo;
 	public fun getType ()Ljava/lang/String;
 	public fun getUrl ()Ljava/lang/String;
+	public fun getUrlPreviews ()Ljava/util/List;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
@@ -7910,10 +8010,11 @@ public final class de/connect2x/trixnity/core/model/events/m/room/RoomMessageEve
 public final class de/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$FileBased$File : de/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$FileBased {
 	public static final field Companion Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$FileBased$File$Companion;
 	public static final field TYPE Ljava/lang/String;
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/FileInfo;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/FileInfo;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/FileInfo;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/util/List;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/FileInfo;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/util/List;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/lang/String;
-	public final fun component10 ()Ljava/lang/String;
+	public final fun component10 ()Ljava/util/List;
+	public final fun component11 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Ljava/lang/String;
 	public final fun component4 ()Ljava/lang/String;
@@ -7922,8 +8023,8 @@ public final class de/connect2x/trixnity/core/model/events/m/room/RoomMessageEve
 	public final fun component7 ()Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;
 	public final fun component8 ()Lde/connect2x/trixnity/core/model/events/m/RelatesTo;
 	public final fun component9 ()Lde/connect2x/trixnity/core/model/events/m/Mentions;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/FileInfo;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$FileBased$File;
-	public static synthetic fun copy$default (Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$FileBased$File;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/FileInfo;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;ILjava/lang/Object;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$FileBased$File;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/FileInfo;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/util/List;Ljava/lang/String;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$FileBased$File;
+	public static synthetic fun copy$default (Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$FileBased$File;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/FileInfo;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$FileBased$File;
 	public synthetic fun copyWith (Lde/connect2x/trixnity/core/model/events/m/RelatesTo;)Lde/connect2x/trixnity/core/model/events/MessageEventContent;
 	public fun copyWith (Lde/connect2x/trixnity/core/model/events/m/RelatesTo;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$FileBased$File;
 	public fun equals (Ljava/lang/Object;)Z
@@ -7939,6 +8040,7 @@ public final class de/connect2x/trixnity/core/model/events/m/room/RoomMessageEve
 	public fun getRelatesTo ()Lde/connect2x/trixnity/core/model/events/m/RelatesTo;
 	public fun getType ()Ljava/lang/String;
 	public fun getUrl ()Ljava/lang/String;
+	public fun getUrlPreviews ()Ljava/util/List;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
@@ -7961,10 +8063,11 @@ public final class de/connect2x/trixnity/core/model/events/m/room/RoomMessageEve
 public final class de/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$FileBased$Image : de/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$FileBased {
 	public static final field Companion Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$FileBased$Image$Companion;
 	public static final field TYPE Ljava/lang/String;
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/ImageInfo;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/ImageInfo;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/ImageInfo;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/util/List;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/ImageInfo;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/util/List;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/lang/String;
-	public final fun component10 ()Ljava/lang/String;
+	public final fun component10 ()Ljava/util/List;
+	public final fun component11 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Ljava/lang/String;
 	public final fun component4 ()Ljava/lang/String;
@@ -7973,8 +8076,8 @@ public final class de/connect2x/trixnity/core/model/events/m/room/RoomMessageEve
 	public final fun component7 ()Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;
 	public final fun component8 ()Lde/connect2x/trixnity/core/model/events/m/RelatesTo;
 	public final fun component9 ()Lde/connect2x/trixnity/core/model/events/m/Mentions;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/ImageInfo;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$FileBased$Image;
-	public static synthetic fun copy$default (Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$FileBased$Image;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/ImageInfo;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;ILjava/lang/Object;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$FileBased$Image;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/ImageInfo;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/util/List;Ljava/lang/String;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$FileBased$Image;
+	public static synthetic fun copy$default (Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$FileBased$Image;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/ImageInfo;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$FileBased$Image;
 	public synthetic fun copyWith (Lde/connect2x/trixnity/core/model/events/m/RelatesTo;)Lde/connect2x/trixnity/core/model/events/MessageEventContent;
 	public fun copyWith (Lde/connect2x/trixnity/core/model/events/m/RelatesTo;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$FileBased$Image;
 	public fun equals (Ljava/lang/Object;)Z
@@ -7990,6 +8093,7 @@ public final class de/connect2x/trixnity/core/model/events/m/room/RoomMessageEve
 	public fun getRelatesTo ()Lde/connect2x/trixnity/core/model/events/m/RelatesTo;
 	public fun getType ()Ljava/lang/String;
 	public fun getUrl ()Ljava/lang/String;
+	public fun getUrlPreviews ()Ljava/util/List;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
@@ -8012,10 +8116,11 @@ public final class de/connect2x/trixnity/core/model/events/m/room/RoomMessageEve
 public final class de/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$FileBased$Video : de/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$FileBased {
 	public static final field Companion Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$FileBased$Video$Companion;
 	public static final field TYPE Ljava/lang/String;
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/VideoInfo;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/VideoInfo;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/VideoInfo;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/util/List;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/VideoInfo;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/util/List;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/lang/String;
-	public final fun component10 ()Ljava/lang/String;
+	public final fun component10 ()Ljava/util/List;
+	public final fun component11 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Ljava/lang/String;
 	public final fun component4 ()Ljava/lang/String;
@@ -8024,8 +8129,8 @@ public final class de/connect2x/trixnity/core/model/events/m/room/RoomMessageEve
 	public final fun component7 ()Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;
 	public final fun component8 ()Lde/connect2x/trixnity/core/model/events/m/RelatesTo;
 	public final fun component9 ()Lde/connect2x/trixnity/core/model/events/m/Mentions;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/VideoInfo;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$FileBased$Video;
-	public static synthetic fun copy$default (Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$FileBased$Video;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/VideoInfo;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;ILjava/lang/Object;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$FileBased$Video;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/VideoInfo;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/util/List;Ljava/lang/String;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$FileBased$Video;
+	public static synthetic fun copy$default (Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$FileBased$Video;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/VideoInfo;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/room/EncryptedFile;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$FileBased$Video;
 	public synthetic fun copyWith (Lde/connect2x/trixnity/core/model/events/m/RelatesTo;)Lde/connect2x/trixnity/core/model/events/MessageEventContent;
 	public fun copyWith (Lde/connect2x/trixnity/core/model/events/m/RelatesTo;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$FileBased$Video;
 	public fun equals (Ljava/lang/Object;)Z
@@ -8041,6 +8146,7 @@ public final class de/connect2x/trixnity/core/model/events/m/room/RoomMessageEve
 	public fun getRelatesTo ()Lde/connect2x/trixnity/core/model/events/m/RelatesTo;
 	public fun getType ()Ljava/lang/String;
 	public fun getUrl ()Ljava/lang/String;
+	public fun getUrlPreviews ()Ljava/util/List;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
@@ -8063,15 +8169,16 @@ public final class de/connect2x/trixnity/core/model/events/m/room/RoomMessageEve
 public final class de/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$Location : de/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent {
 	public static final field Companion Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$Location$Companion;
 	public static final field TYPE Ljava/lang/String;
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/util/List;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/util/List;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Lde/connect2x/trixnity/core/model/events/m/RelatesTo;
 	public final fun component4 ()Lde/connect2x/trixnity/core/model/events/m/Mentions;
-	public final fun component5 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$Location;
-	public static synthetic fun copy$default (Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$Location;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;ILjava/lang/Object;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$Location;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/util/List;Ljava/lang/String;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$Location;
+	public static synthetic fun copy$default (Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$Location;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$Location;
 	public synthetic fun copyWith (Lde/connect2x/trixnity/core/model/events/m/RelatesTo;)Lde/connect2x/trixnity/core/model/events/MessageEventContent;
 	public fun copyWith (Lde/connect2x/trixnity/core/model/events/m/RelatesTo;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$Location;
 	public fun equals (Ljava/lang/Object;)Z
@@ -8083,6 +8190,7 @@ public final class de/connect2x/trixnity/core/model/events/m/room/RoomMessageEve
 	public fun getMentions ()Lde/connect2x/trixnity/core/model/events/m/Mentions;
 	public fun getRelatesTo ()Lde/connect2x/trixnity/core/model/events/m/RelatesTo;
 	public fun getType ()Ljava/lang/String;
+	public fun getUrlPreviews ()Ljava/util/List;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
@@ -8117,16 +8225,17 @@ public abstract interface class de/connect2x/trixnity/core/model/events/m/room/R
 public final class de/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$TextBased$Emote : de/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$TextBased {
 	public static final field Companion Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$TextBased$Emote$Companion;
 	public static final field TYPE Ljava/lang/String;
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/util/List;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/util/List;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Ljava/lang/String;
 	public final fun component4 ()Lde/connect2x/trixnity/core/model/events/m/RelatesTo;
 	public final fun component5 ()Lde/connect2x/trixnity/core/model/events/m/Mentions;
-	public final fun component6 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$TextBased$Emote;
-	public static synthetic fun copy$default (Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$TextBased$Emote;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;ILjava/lang/Object;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$TextBased$Emote;
+	public final fun component6 ()Ljava/util/List;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/util/List;Ljava/lang/String;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$TextBased$Emote;
+	public static synthetic fun copy$default (Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$TextBased$Emote;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$TextBased$Emote;
 	public synthetic fun copyWith (Lde/connect2x/trixnity/core/model/events/m/RelatesTo;)Lde/connect2x/trixnity/core/model/events/MessageEventContent;
 	public fun copyWith (Lde/connect2x/trixnity/core/model/events/m/RelatesTo;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$TextBased$Emote;
 	public fun equals (Ljava/lang/Object;)Z
@@ -8137,6 +8246,7 @@ public final class de/connect2x/trixnity/core/model/events/m/room/RoomMessageEve
 	public fun getMentions ()Lde/connect2x/trixnity/core/model/events/m/Mentions;
 	public fun getRelatesTo ()Lde/connect2x/trixnity/core/model/events/m/RelatesTo;
 	public fun getType ()Ljava/lang/String;
+	public fun getUrlPreviews ()Ljava/util/List;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
@@ -8159,16 +8269,17 @@ public final class de/connect2x/trixnity/core/model/events/m/room/RoomMessageEve
 public final class de/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$TextBased$Notice : de/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$TextBased {
 	public static final field Companion Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$TextBased$Notice$Companion;
 	public static final field TYPE Ljava/lang/String;
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/util/List;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/util/List;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Ljava/lang/String;
 	public final fun component4 ()Lde/connect2x/trixnity/core/model/events/m/RelatesTo;
 	public final fun component5 ()Lde/connect2x/trixnity/core/model/events/m/Mentions;
-	public final fun component6 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$TextBased$Notice;
-	public static synthetic fun copy$default (Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$TextBased$Notice;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;ILjava/lang/Object;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$TextBased$Notice;
+	public final fun component6 ()Ljava/util/List;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/util/List;Ljava/lang/String;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$TextBased$Notice;
+	public static synthetic fun copy$default (Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$TextBased$Notice;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$TextBased$Notice;
 	public synthetic fun copyWith (Lde/connect2x/trixnity/core/model/events/m/RelatesTo;)Lde/connect2x/trixnity/core/model/events/MessageEventContent;
 	public fun copyWith (Lde/connect2x/trixnity/core/model/events/m/RelatesTo;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$TextBased$Notice;
 	public fun equals (Ljava/lang/Object;)Z
@@ -8179,6 +8290,7 @@ public final class de/connect2x/trixnity/core/model/events/m/room/RoomMessageEve
 	public fun getMentions ()Lde/connect2x/trixnity/core/model/events/m/Mentions;
 	public fun getRelatesTo ()Lde/connect2x/trixnity/core/model/events/m/RelatesTo;
 	public fun getType ()Ljava/lang/String;
+	public fun getUrlPreviews ()Ljava/util/List;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
@@ -8201,16 +8313,17 @@ public final class de/connect2x/trixnity/core/model/events/m/room/RoomMessageEve
 public final class de/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$TextBased$Text : de/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$TextBased {
 	public static final field Companion Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$TextBased$Text$Companion;
 	public static final field TYPE Ljava/lang/String;
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/util/List;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/util/List;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Ljava/lang/String;
 	public final fun component4 ()Lde/connect2x/trixnity/core/model/events/m/RelatesTo;
 	public final fun component5 ()Lde/connect2x/trixnity/core/model/events/m/Mentions;
-	public final fun component6 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$TextBased$Text;
-	public static synthetic fun copy$default (Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$TextBased$Text;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;ILjava/lang/Object;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$TextBased$Text;
+	public final fun component6 ()Ljava/util/List;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/util/List;Ljava/lang/String;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$TextBased$Text;
+	public static synthetic fun copy$default (Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$TextBased$Text;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$TextBased$Text;
 	public synthetic fun copyWith (Lde/connect2x/trixnity/core/model/events/m/RelatesTo;)Lde/connect2x/trixnity/core/model/events/MessageEventContent;
 	public fun copyWith (Lde/connect2x/trixnity/core/model/events/m/RelatesTo;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$TextBased$Text;
 	public fun equals (Ljava/lang/Object;)Z
@@ -8221,6 +8334,7 @@ public final class de/connect2x/trixnity/core/model/events/m/room/RoomMessageEve
 	public fun getMentions ()Lde/connect2x/trixnity/core/model/events/m/Mentions;
 	public fun getRelatesTo ()Lde/connect2x/trixnity/core/model/events/m/RelatesTo;
 	public fun getType ()Ljava/lang/String;
+	public fun getUrlPreviews ()Ljava/util/List;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
@@ -8241,8 +8355,8 @@ public final class de/connect2x/trixnity/core/model/events/m/room/RoomMessageEve
 }
 
 public final class de/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$Unknown : de/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent {
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Lkotlinx/serialization/json/JsonObject;
@@ -8251,8 +8365,9 @@ public final class de/connect2x/trixnity/core/model/events/m/room/RoomMessageEve
 	public final fun component6 ()Lde/connect2x/trixnity/core/model/events/m/RelatesTo;
 	public final fun component7 ()Lde/connect2x/trixnity/core/model/events/m/Mentions;
 	public final fun component8 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$Unknown;
-	public static synthetic fun copy$default (Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$Unknown;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;ILjava/lang/Object;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$Unknown;
+	public final fun component9 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;Ljava/util/List;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$Unknown;
+	public static synthetic fun copy$default (Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$Unknown;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$Unknown;
 	public synthetic fun copyWith (Lde/connect2x/trixnity/core/model/events/m/RelatesTo;)Lde/connect2x/trixnity/core/model/events/MessageEventContent;
 	public fun copyWith (Lde/connect2x/trixnity/core/model/events/m/RelatesTo;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$Unknown;
 	public fun equals (Ljava/lang/Object;)Z
@@ -8264,6 +8379,7 @@ public final class de/connect2x/trixnity/core/model/events/m/room/RoomMessageEve
 	public final fun getRaw ()Lkotlinx/serialization/json/JsonObject;
 	public fun getRelatesTo ()Lde/connect2x/trixnity/core/model/events/m/RelatesTo;
 	public fun getType ()Ljava/lang/String;
+	public fun getUrlPreviews ()Ljava/util/List;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
@@ -8271,9 +8387,10 @@ public final class de/connect2x/trixnity/core/model/events/m/room/RoomMessageEve
 public final class de/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$VerificationRequest : de/connect2x/trixnity/core/model/events/m/key/verification/VerificationRequest, de/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent {
 	public static final field Companion Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$VerificationRequest$Companion;
 	public static final field TYPE Ljava/lang/String;
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/util/List;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/util/List;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Ljava/lang/String;
 	public final fun component2-hu1aZbM ()Ljava/lang/String;
 	public final fun component3 ()Ljava/util/Set;
 	public final fun component4 ()Ljava/lang/String;
@@ -8281,9 +8398,9 @@ public final class de/connect2x/trixnity/core/model/events/m/room/RoomMessageEve
 	public final fun component6 ()Ljava/lang/String;
 	public final fun component7 ()Lde/connect2x/trixnity/core/model/events/m/RelatesTo;
 	public final fun component8 ()Lde/connect2x/trixnity/core/model/events/m/Mentions;
-	public final fun component9 ()Ljava/lang/String;
-	public final fun copy-2-fAGYg (Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$VerificationRequest;
-	public static synthetic fun copy-2-fAGYg$default (Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$VerificationRequest;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/lang/String;ILjava/lang/Object;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$VerificationRequest;
+	public final fun component9 ()Ljava/util/List;
+	public final fun copy-KMP3vrA (Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/util/List;Ljava/lang/String;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$VerificationRequest;
+	public static synthetic fun copy-KMP3vrA$default (Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$VerificationRequest;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$VerificationRequest;
 	public synthetic fun copyWith (Lde/connect2x/trixnity/core/model/events/m/RelatesTo;)Lde/connect2x/trixnity/core/model/events/MessageEventContent;
 	public fun copyWith (Lde/connect2x/trixnity/core/model/events/m/RelatesTo;)Lde/connect2x/trixnity/core/model/events/m/room/RoomMessageEventContent$VerificationRequest;
 	public fun equals (Ljava/lang/Object;)Z
@@ -8297,6 +8414,7 @@ public final class de/connect2x/trixnity/core/model/events/m/room/RoomMessageEve
 	public fun getRelatesTo ()Lde/connect2x/trixnity/core/model/events/m/RelatesTo;
 	public final fun getTo-hu1aZbM ()Ljava/lang/String;
 	public fun getType ()Ljava/lang/String;
+	public fun getUrlPreviews ()Ljava/util/List;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }

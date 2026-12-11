@@ -1472,9 +1472,11 @@ public final class de/connect2x/trixnity/client/room/message/MessageBuilder {
 	public final fun getRelatesTo ()Lde/connect2x/trixnity/core/model/events/m/RelatesTo;
 	public final fun getRoomId-7hZGZBE ()Ljava/lang/String;
 	public final fun getRoomService ()Lde/connect2x/trixnity/client/room/RoomService;
+	public final fun getUrlPreviews ()Ljava/util/List;
 	public final fun setContentBuilder (Lkotlin/jvm/functions/Function2;)V
 	public final fun setMentions (Lde/connect2x/trixnity/core/model/events/m/Mentions;)V
 	public final fun setRelatesTo (Lde/connect2x/trixnity/core/model/events/m/RelatesTo;)V
+	public final fun setUrlPreviews (Ljava/util/List;)V
 }
 
 public final class de/connect2x/trixnity/client/room/message/MessageBuilderKt {
@@ -1517,20 +1519,23 @@ public final class de/connect2x/trixnity/client/room/message/ReplyKt {
 }
 
 public final class de/connect2x/trixnity/client/room/message/RoomMessageBuilderInfo {
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Ljava/lang/String;
 	public final fun component4 ()Lde/connect2x/trixnity/core/model/events/m/RelatesTo;
 	public final fun component5 ()Lde/connect2x/trixnity/core/model/events/m/Mentions;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;)Lde/connect2x/trixnity/client/room/message/RoomMessageBuilderInfo;
-	public static synthetic fun copy$default (Lde/connect2x/trixnity/client/room/message/RoomMessageBuilderInfo;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;ILjava/lang/Object;)Lde/connect2x/trixnity/client/room/message/RoomMessageBuilderInfo;
+	public final fun component6 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/util/List;)Lde/connect2x/trixnity/client/room/message/RoomMessageBuilderInfo;
+	public static synthetic fun copy$default (Lde/connect2x/trixnity/client/room/message/RoomMessageBuilderInfo;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Lde/connect2x/trixnity/core/model/events/m/Mentions;Ljava/util/List;ILjava/lang/Object;)Lde/connect2x/trixnity/client/room/message/RoomMessageBuilderInfo;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getBody ()Ljava/lang/String;
 	public final fun getFormat ()Ljava/lang/String;
 	public final fun getFormattedBody ()Ljava/lang/String;
 	public final fun getMentions ()Lde/connect2x/trixnity/core/model/events/m/Mentions;
 	public final fun getRelatesTo ()Lde/connect2x/trixnity/core/model/events/m/RelatesTo;
+	public final fun getUrlPreviews ()Ljava/util/List;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
@@ -1547,6 +1552,12 @@ public final class de/connect2x/trixnity/client/room/message/ThreadKt {
 	public static synthetic fun thread$default (Lde/connect2x/trixnity/client/room/message/MessageBuilder;Lde/connect2x/trixnity/core/model/events/ClientEvent$RoomEvent$MessageEvent;ZILjava/lang/Object;)V
 	public static final fun thread-9n9dhP0 (Lde/connect2x/trixnity/client/room/message/MessageBuilder;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;Z)V
 	public static synthetic fun thread-9n9dhP0$default (Lde/connect2x/trixnity/client/room/message/MessageBuilder;Ljava/lang/String;Lde/connect2x/trixnity/core/model/events/m/RelatesTo;ZILjava/lang/Object;)V
+}
+
+public final class de/connect2x/trixnity/client/room/message/UrlPreviewsKt {
+	public static final fun noUrlPreviews (Lde/connect2x/trixnity/client/room/message/MessageBuilder;)V
+	public static final fun urlPreviewWhitelist (Lde/connect2x/trixnity/client/room/message/MessageBuilder;Ljava/util/List;)V
+	public static final fun urlPreviews (Lde/connect2x/trixnity/client/room/message/MessageBuilder;Ljava/util/List;)V
 }
 
 public final class de/connect2x/trixnity/client/room/message/UtilsKt {

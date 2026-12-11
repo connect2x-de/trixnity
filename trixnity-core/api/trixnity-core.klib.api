@@ -36,6 +36,10 @@ open annotation class de.connect2x.trixnity.core/MSC4027 : kotlin/Annotation { /
     constructor <init>() // de.connect2x.trixnity.core/MSC4027.<init>|<init>(){}[0]
 }
 
+open annotation class de.connect2x.trixnity.core/MSC4095 : kotlin/Annotation { // de.connect2x.trixnity.core/MSC4095|null[0]
+    constructor <init>() // de.connect2x.trixnity.core/MSC4095.<init>|<init>(){}[0]
+}
+
 open annotation class de.connect2x.trixnity.core/MSC4140 : kotlin/Annotation { // de.connect2x.trixnity.core/MSC4140|null[0]
     constructor <init>() // de.connect2x.trixnity.core/MSC4140.<init>|<init>(){}[0]
 }
@@ -2687,6 +2691,8 @@ sealed interface de.connect2x.trixnity.core.model.events.m.room/RoomMessageEvent
         abstract fun <get-formattedBody>(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.formattedBody.<get-formattedBody>|<get-formattedBody>(){}[0]
     abstract val type // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.type|{}type[0]
         abstract fun <get-type>(): kotlin/String // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.type.<get-type>|<get-type>(){}[0]
+    abstract val urlPreviews // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.urlPreviews|{}urlPreviews[0]
+        abstract fun <get-urlPreviews>(): kotlin.collections/List<de.connect2x.trixnity.core.model.events.m/UrlPreview>? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.urlPreviews.<get-urlPreviews>|<get-urlPreviews>(){}[0]
 
     sealed interface FileBased : de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent { // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased|null[0]
         abstract val file // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.file|{}file[0]
@@ -2699,7 +2705,7 @@ sealed interface de.connect2x.trixnity.core.model.events.m.room/RoomMessageEvent
             abstract fun <get-url>(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.url.<get-url>|<get-url>(){}[0]
 
         final class Audio : de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased { // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Audio|null[0]
-            constructor <init>(kotlin/String, kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m.room/AudioInfo? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m.room/EncryptedFile? = ..., de.connect2x.trixnity.core.model.events.m/RelatesTo? = ..., de.connect2x.trixnity.core.model.events.m/Mentions? = ..., kotlin/String? = ...) // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Audio.<init>|<init>(kotlin.String;kotlin.String?;kotlin.String?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.room.AudioInfo?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.room.EncryptedFile?;de.connect2x.trixnity.core.model.events.m.RelatesTo?;de.connect2x.trixnity.core.model.events.m.Mentions?;kotlin.String?){}[0]
+            constructor <init>(kotlin/String, kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m.room/AudioInfo? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m.room/EncryptedFile? = ..., de.connect2x.trixnity.core.model.events.m/RelatesTo? = ..., de.connect2x.trixnity.core.model.events.m/Mentions? = ..., kotlin.collections/List<de.connect2x.trixnity.core.model.events.m/UrlPreview>? = ..., kotlin/String? = ...) // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Audio.<init>|<init>(kotlin.String;kotlin.String?;kotlin.String?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.room.AudioInfo?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.room.EncryptedFile?;de.connect2x.trixnity.core.model.events.m.RelatesTo?;de.connect2x.trixnity.core.model.events.m.Mentions?;kotlin.collections.List<de.connect2x.trixnity.core.model.events.m.UrlPreview>?;kotlin.String?){}[0]
 
             final val body // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Audio.body|{}body[0]
                 final fun <get-body>(): kotlin/String // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Audio.body.<get-body>|<get-body>(){}[0]
@@ -2723,9 +2729,12 @@ sealed interface de.connect2x.trixnity.core.model.events.m.room/RoomMessageEvent
                 final fun <get-type>(): kotlin/String // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Audio.type.<get-type>|<get-type>(){}[0]
             final val url // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Audio.url|{}url[0]
                 final fun <get-url>(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Audio.url.<get-url>|<get-url>(){}[0]
+            final val urlPreviews // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Audio.urlPreviews|{}urlPreviews[0]
+                final fun <get-urlPreviews>(): kotlin.collections/List<de.connect2x.trixnity.core.model.events.m/UrlPreview>? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Audio.urlPreviews.<get-urlPreviews>|<get-urlPreviews>(){}[0]
 
             final fun component1(): kotlin/String // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Audio.component1|component1(){}[0]
-            final fun component10(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Audio.component10|component10(){}[0]
+            final fun component10(): kotlin.collections/List<de.connect2x.trixnity.core.model.events.m/UrlPreview>? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Audio.component10|component10(){}[0]
+            final fun component11(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Audio.component11|component11(){}[0]
             final fun component2(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Audio.component2|component2(){}[0]
             final fun component3(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Audio.component3|component3(){}[0]
             final fun component4(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Audio.component4|component4(){}[0]
@@ -2734,7 +2743,7 @@ sealed interface de.connect2x.trixnity.core.model.events.m.room/RoomMessageEvent
             final fun component7(): de.connect2x.trixnity.core.model.events.m.room/EncryptedFile? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Audio.component7|component7(){}[0]
             final fun component8(): de.connect2x.trixnity.core.model.events.m/RelatesTo? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Audio.component8|component8(){}[0]
             final fun component9(): de.connect2x.trixnity.core.model.events.m/Mentions? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Audio.component9|component9(){}[0]
-            final fun copy(kotlin/String = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m.room/AudioInfo? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m.room/EncryptedFile? = ..., de.connect2x.trixnity.core.model.events.m/RelatesTo? = ..., de.connect2x.trixnity.core.model.events.m/Mentions? = ..., kotlin/String? = ...): de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Audio // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Audio.copy|copy(kotlin.String;kotlin.String?;kotlin.String?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.room.AudioInfo?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.room.EncryptedFile?;de.connect2x.trixnity.core.model.events.m.RelatesTo?;de.connect2x.trixnity.core.model.events.m.Mentions?;kotlin.String?){}[0]
+            final fun copy(kotlin/String = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m.room/AudioInfo? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m.room/EncryptedFile? = ..., de.connect2x.trixnity.core.model.events.m/RelatesTo? = ..., de.connect2x.trixnity.core.model.events.m/Mentions? = ..., kotlin.collections/List<de.connect2x.trixnity.core.model.events.m/UrlPreview>? = ..., kotlin/String? = ...): de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Audio // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Audio.copy|copy(kotlin.String;kotlin.String?;kotlin.String?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.room.AudioInfo?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.room.EncryptedFile?;de.connect2x.trixnity.core.model.events.m.RelatesTo?;de.connect2x.trixnity.core.model.events.m.Mentions?;kotlin.collections.List<de.connect2x.trixnity.core.model.events.m.UrlPreview>?;kotlin.String?){}[0]
             final fun copyWith(de.connect2x.trixnity.core.model.events.m/RelatesTo?): de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Audio // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Audio.copyWith|copyWith(de.connect2x.trixnity.core.model.events.m.RelatesTo?){}[0]
             final fun equals(kotlin/Any?): kotlin/Boolean // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Audio.equals|equals(kotlin.Any?){}[0]
             final fun hashCode(): kotlin/Int // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Audio.hashCode|hashCode(){}[0]
@@ -2753,12 +2762,14 @@ sealed interface de.connect2x.trixnity.core.model.events.m.room/RoomMessageEvent
                 final const val TYPE // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Audio.Companion.TYPE|{}TYPE[0]
                     final fun <get-TYPE>(): kotlin/String // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Audio.Companion.TYPE.<get-TYPE>|<get-TYPE>(){}[0]
 
+                final val $childSerializers // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Audio.Companion.$childSerializers|{}$childSerializers[0]
+
                 final fun serializer(): kotlinx.serialization/KSerializer<de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Audio> // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Audio.Companion.serializer|serializer(){}[0]
             }
         }
 
         final class File : de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased { // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.File|null[0]
-            constructor <init>(kotlin/String, kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m.room/FileInfo? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m.room/EncryptedFile? = ..., de.connect2x.trixnity.core.model.events.m/RelatesTo? = ..., de.connect2x.trixnity.core.model.events.m/Mentions? = ..., kotlin/String? = ...) // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.File.<init>|<init>(kotlin.String;kotlin.String?;kotlin.String?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.room.FileInfo?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.room.EncryptedFile?;de.connect2x.trixnity.core.model.events.m.RelatesTo?;de.connect2x.trixnity.core.model.events.m.Mentions?;kotlin.String?){}[0]
+            constructor <init>(kotlin/String, kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m.room/FileInfo? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m.room/EncryptedFile? = ..., de.connect2x.trixnity.core.model.events.m/RelatesTo? = ..., de.connect2x.trixnity.core.model.events.m/Mentions? = ..., kotlin.collections/List<de.connect2x.trixnity.core.model.events.m/UrlPreview>? = ..., kotlin/String? = ...) // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.File.<init>|<init>(kotlin.String;kotlin.String?;kotlin.String?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.room.FileInfo?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.room.EncryptedFile?;de.connect2x.trixnity.core.model.events.m.RelatesTo?;de.connect2x.trixnity.core.model.events.m.Mentions?;kotlin.collections.List<de.connect2x.trixnity.core.model.events.m.UrlPreview>?;kotlin.String?){}[0]
 
             final val body // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.File.body|{}body[0]
                 final fun <get-body>(): kotlin/String // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.File.body.<get-body>|<get-body>(){}[0]
@@ -2782,9 +2793,12 @@ sealed interface de.connect2x.trixnity.core.model.events.m.room/RoomMessageEvent
                 final fun <get-type>(): kotlin/String // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.File.type.<get-type>|<get-type>(){}[0]
             final val url // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.File.url|{}url[0]
                 final fun <get-url>(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.File.url.<get-url>|<get-url>(){}[0]
+            final val urlPreviews // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.File.urlPreviews|{}urlPreviews[0]
+                final fun <get-urlPreviews>(): kotlin.collections/List<de.connect2x.trixnity.core.model.events.m/UrlPreview>? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.File.urlPreviews.<get-urlPreviews>|<get-urlPreviews>(){}[0]
 
             final fun component1(): kotlin/String // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.File.component1|component1(){}[0]
-            final fun component10(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.File.component10|component10(){}[0]
+            final fun component10(): kotlin.collections/List<de.connect2x.trixnity.core.model.events.m/UrlPreview>? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.File.component10|component10(){}[0]
+            final fun component11(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.File.component11|component11(){}[0]
             final fun component2(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.File.component2|component2(){}[0]
             final fun component3(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.File.component3|component3(){}[0]
             final fun component4(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.File.component4|component4(){}[0]
@@ -2793,7 +2807,7 @@ sealed interface de.connect2x.trixnity.core.model.events.m.room/RoomMessageEvent
             final fun component7(): de.connect2x.trixnity.core.model.events.m.room/EncryptedFile? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.File.component7|component7(){}[0]
             final fun component8(): de.connect2x.trixnity.core.model.events.m/RelatesTo? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.File.component8|component8(){}[0]
             final fun component9(): de.connect2x.trixnity.core.model.events.m/Mentions? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.File.component9|component9(){}[0]
-            final fun copy(kotlin/String = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m.room/FileInfo? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m.room/EncryptedFile? = ..., de.connect2x.trixnity.core.model.events.m/RelatesTo? = ..., de.connect2x.trixnity.core.model.events.m/Mentions? = ..., kotlin/String? = ...): de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.File // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.File.copy|copy(kotlin.String;kotlin.String?;kotlin.String?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.room.FileInfo?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.room.EncryptedFile?;de.connect2x.trixnity.core.model.events.m.RelatesTo?;de.connect2x.trixnity.core.model.events.m.Mentions?;kotlin.String?){}[0]
+            final fun copy(kotlin/String = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m.room/FileInfo? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m.room/EncryptedFile? = ..., de.connect2x.trixnity.core.model.events.m/RelatesTo? = ..., de.connect2x.trixnity.core.model.events.m/Mentions? = ..., kotlin.collections/List<de.connect2x.trixnity.core.model.events.m/UrlPreview>? = ..., kotlin/String? = ...): de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.File // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.File.copy|copy(kotlin.String;kotlin.String?;kotlin.String?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.room.FileInfo?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.room.EncryptedFile?;de.connect2x.trixnity.core.model.events.m.RelatesTo?;de.connect2x.trixnity.core.model.events.m.Mentions?;kotlin.collections.List<de.connect2x.trixnity.core.model.events.m.UrlPreview>?;kotlin.String?){}[0]
             final fun copyWith(de.connect2x.trixnity.core.model.events.m/RelatesTo?): de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.File // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.File.copyWith|copyWith(de.connect2x.trixnity.core.model.events.m.RelatesTo?){}[0]
             final fun equals(kotlin/Any?): kotlin/Boolean // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.File.equals|equals(kotlin.Any?){}[0]
             final fun hashCode(): kotlin/Int // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.File.hashCode|hashCode(){}[0]
@@ -2812,12 +2826,14 @@ sealed interface de.connect2x.trixnity.core.model.events.m.room/RoomMessageEvent
                 final const val TYPE // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.File.Companion.TYPE|{}TYPE[0]
                     final fun <get-TYPE>(): kotlin/String // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.File.Companion.TYPE.<get-TYPE>|<get-TYPE>(){}[0]
 
+                final val $childSerializers // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.File.Companion.$childSerializers|{}$childSerializers[0]
+
                 final fun serializer(): kotlinx.serialization/KSerializer<de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.File> // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.File.Companion.serializer|serializer(){}[0]
             }
         }
 
         final class Image : de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased { // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Image|null[0]
-            constructor <init>(kotlin/String, kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m.room/ImageInfo? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m.room/EncryptedFile? = ..., de.connect2x.trixnity.core.model.events.m/RelatesTo? = ..., de.connect2x.trixnity.core.model.events.m/Mentions? = ..., kotlin/String? = ...) // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Image.<init>|<init>(kotlin.String;kotlin.String?;kotlin.String?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.room.ImageInfo?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.room.EncryptedFile?;de.connect2x.trixnity.core.model.events.m.RelatesTo?;de.connect2x.trixnity.core.model.events.m.Mentions?;kotlin.String?){}[0]
+            constructor <init>(kotlin/String, kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m.room/ImageInfo? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m.room/EncryptedFile? = ..., de.connect2x.trixnity.core.model.events.m/RelatesTo? = ..., de.connect2x.trixnity.core.model.events.m/Mentions? = ..., kotlin.collections/List<de.connect2x.trixnity.core.model.events.m/UrlPreview>? = ..., kotlin/String? = ...) // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Image.<init>|<init>(kotlin.String;kotlin.String?;kotlin.String?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.room.ImageInfo?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.room.EncryptedFile?;de.connect2x.trixnity.core.model.events.m.RelatesTo?;de.connect2x.trixnity.core.model.events.m.Mentions?;kotlin.collections.List<de.connect2x.trixnity.core.model.events.m.UrlPreview>?;kotlin.String?){}[0]
 
             final val body // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Image.body|{}body[0]
                 final fun <get-body>(): kotlin/String // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Image.body.<get-body>|<get-body>(){}[0]
@@ -2841,9 +2857,12 @@ sealed interface de.connect2x.trixnity.core.model.events.m.room/RoomMessageEvent
                 final fun <get-type>(): kotlin/String // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Image.type.<get-type>|<get-type>(){}[0]
             final val url // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Image.url|{}url[0]
                 final fun <get-url>(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Image.url.<get-url>|<get-url>(){}[0]
+            final val urlPreviews // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Image.urlPreviews|{}urlPreviews[0]
+                final fun <get-urlPreviews>(): kotlin.collections/List<de.connect2x.trixnity.core.model.events.m/UrlPreview>? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Image.urlPreviews.<get-urlPreviews>|<get-urlPreviews>(){}[0]
 
             final fun component1(): kotlin/String // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Image.component1|component1(){}[0]
-            final fun component10(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Image.component10|component10(){}[0]
+            final fun component10(): kotlin.collections/List<de.connect2x.trixnity.core.model.events.m/UrlPreview>? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Image.component10|component10(){}[0]
+            final fun component11(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Image.component11|component11(){}[0]
             final fun component2(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Image.component2|component2(){}[0]
             final fun component3(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Image.component3|component3(){}[0]
             final fun component4(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Image.component4|component4(){}[0]
@@ -2852,7 +2871,7 @@ sealed interface de.connect2x.trixnity.core.model.events.m.room/RoomMessageEvent
             final fun component7(): de.connect2x.trixnity.core.model.events.m.room/EncryptedFile? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Image.component7|component7(){}[0]
             final fun component8(): de.connect2x.trixnity.core.model.events.m/RelatesTo? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Image.component8|component8(){}[0]
             final fun component9(): de.connect2x.trixnity.core.model.events.m/Mentions? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Image.component9|component9(){}[0]
-            final fun copy(kotlin/String = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m.room/ImageInfo? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m.room/EncryptedFile? = ..., de.connect2x.trixnity.core.model.events.m/RelatesTo? = ..., de.connect2x.trixnity.core.model.events.m/Mentions? = ..., kotlin/String? = ...): de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Image // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Image.copy|copy(kotlin.String;kotlin.String?;kotlin.String?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.room.ImageInfo?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.room.EncryptedFile?;de.connect2x.trixnity.core.model.events.m.RelatesTo?;de.connect2x.trixnity.core.model.events.m.Mentions?;kotlin.String?){}[0]
+            final fun copy(kotlin/String = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m.room/ImageInfo? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m.room/EncryptedFile? = ..., de.connect2x.trixnity.core.model.events.m/RelatesTo? = ..., de.connect2x.trixnity.core.model.events.m/Mentions? = ..., kotlin.collections/List<de.connect2x.trixnity.core.model.events.m/UrlPreview>? = ..., kotlin/String? = ...): de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Image // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Image.copy|copy(kotlin.String;kotlin.String?;kotlin.String?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.room.ImageInfo?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.room.EncryptedFile?;de.connect2x.trixnity.core.model.events.m.RelatesTo?;de.connect2x.trixnity.core.model.events.m.Mentions?;kotlin.collections.List<de.connect2x.trixnity.core.model.events.m.UrlPreview>?;kotlin.String?){}[0]
             final fun copyWith(de.connect2x.trixnity.core.model.events.m/RelatesTo?): de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Image // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Image.copyWith|copyWith(de.connect2x.trixnity.core.model.events.m.RelatesTo?){}[0]
             final fun equals(kotlin/Any?): kotlin/Boolean // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Image.equals|equals(kotlin.Any?){}[0]
             final fun hashCode(): kotlin/Int // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Image.hashCode|hashCode(){}[0]
@@ -2871,12 +2890,14 @@ sealed interface de.connect2x.trixnity.core.model.events.m.room/RoomMessageEvent
                 final const val TYPE // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Image.Companion.TYPE|{}TYPE[0]
                     final fun <get-TYPE>(): kotlin/String // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Image.Companion.TYPE.<get-TYPE>|<get-TYPE>(){}[0]
 
+                final val $childSerializers // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Image.Companion.$childSerializers|{}$childSerializers[0]
+
                 final fun serializer(): kotlinx.serialization/KSerializer<de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Image> // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Image.Companion.serializer|serializer(){}[0]
             }
         }
 
         final class Video : de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased { // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Video|null[0]
-            constructor <init>(kotlin/String, kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m.room/VideoInfo? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m.room/EncryptedFile? = ..., de.connect2x.trixnity.core.model.events.m/RelatesTo? = ..., de.connect2x.trixnity.core.model.events.m/Mentions? = ..., kotlin/String? = ...) // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Video.<init>|<init>(kotlin.String;kotlin.String?;kotlin.String?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.room.VideoInfo?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.room.EncryptedFile?;de.connect2x.trixnity.core.model.events.m.RelatesTo?;de.connect2x.trixnity.core.model.events.m.Mentions?;kotlin.String?){}[0]
+            constructor <init>(kotlin/String, kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m.room/VideoInfo? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m.room/EncryptedFile? = ..., de.connect2x.trixnity.core.model.events.m/RelatesTo? = ..., de.connect2x.trixnity.core.model.events.m/Mentions? = ..., kotlin.collections/List<de.connect2x.trixnity.core.model.events.m/UrlPreview>? = ..., kotlin/String? = ...) // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Video.<init>|<init>(kotlin.String;kotlin.String?;kotlin.String?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.room.VideoInfo?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.room.EncryptedFile?;de.connect2x.trixnity.core.model.events.m.RelatesTo?;de.connect2x.trixnity.core.model.events.m.Mentions?;kotlin.collections.List<de.connect2x.trixnity.core.model.events.m.UrlPreview>?;kotlin.String?){}[0]
 
             final val body // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Video.body|{}body[0]
                 final fun <get-body>(): kotlin/String // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Video.body.<get-body>|<get-body>(){}[0]
@@ -2900,9 +2921,12 @@ sealed interface de.connect2x.trixnity.core.model.events.m.room/RoomMessageEvent
                 final fun <get-type>(): kotlin/String // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Video.type.<get-type>|<get-type>(){}[0]
             final val url // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Video.url|{}url[0]
                 final fun <get-url>(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Video.url.<get-url>|<get-url>(){}[0]
+            final val urlPreviews // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Video.urlPreviews|{}urlPreviews[0]
+                final fun <get-urlPreviews>(): kotlin.collections/List<de.connect2x.trixnity.core.model.events.m/UrlPreview>? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Video.urlPreviews.<get-urlPreviews>|<get-urlPreviews>(){}[0]
 
             final fun component1(): kotlin/String // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Video.component1|component1(){}[0]
-            final fun component10(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Video.component10|component10(){}[0]
+            final fun component10(): kotlin.collections/List<de.connect2x.trixnity.core.model.events.m/UrlPreview>? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Video.component10|component10(){}[0]
+            final fun component11(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Video.component11|component11(){}[0]
             final fun component2(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Video.component2|component2(){}[0]
             final fun component3(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Video.component3|component3(){}[0]
             final fun component4(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Video.component4|component4(){}[0]
@@ -2911,7 +2935,7 @@ sealed interface de.connect2x.trixnity.core.model.events.m.room/RoomMessageEvent
             final fun component7(): de.connect2x.trixnity.core.model.events.m.room/EncryptedFile? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Video.component7|component7(){}[0]
             final fun component8(): de.connect2x.trixnity.core.model.events.m/RelatesTo? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Video.component8|component8(){}[0]
             final fun component9(): de.connect2x.trixnity.core.model.events.m/Mentions? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Video.component9|component9(){}[0]
-            final fun copy(kotlin/String = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m.room/VideoInfo? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m.room/EncryptedFile? = ..., de.connect2x.trixnity.core.model.events.m/RelatesTo? = ..., de.connect2x.trixnity.core.model.events.m/Mentions? = ..., kotlin/String? = ...): de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Video // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Video.copy|copy(kotlin.String;kotlin.String?;kotlin.String?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.room.VideoInfo?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.room.EncryptedFile?;de.connect2x.trixnity.core.model.events.m.RelatesTo?;de.connect2x.trixnity.core.model.events.m.Mentions?;kotlin.String?){}[0]
+            final fun copy(kotlin/String = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m.room/VideoInfo? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m.room/EncryptedFile? = ..., de.connect2x.trixnity.core.model.events.m/RelatesTo? = ..., de.connect2x.trixnity.core.model.events.m/Mentions? = ..., kotlin.collections/List<de.connect2x.trixnity.core.model.events.m/UrlPreview>? = ..., kotlin/String? = ...): de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Video // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Video.copy|copy(kotlin.String;kotlin.String?;kotlin.String?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.room.VideoInfo?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.room.EncryptedFile?;de.connect2x.trixnity.core.model.events.m.RelatesTo?;de.connect2x.trixnity.core.model.events.m.Mentions?;kotlin.collections.List<de.connect2x.trixnity.core.model.events.m.UrlPreview>?;kotlin.String?){}[0]
             final fun copyWith(de.connect2x.trixnity.core.model.events.m/RelatesTo?): de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Video // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Video.copyWith|copyWith(de.connect2x.trixnity.core.model.events.m.RelatesTo?){}[0]
             final fun equals(kotlin/Any?): kotlin/Boolean // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Video.equals|equals(kotlin.Any?){}[0]
             final fun hashCode(): kotlin/Int // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Video.hashCode|hashCode(){}[0]
@@ -2930,6 +2954,8 @@ sealed interface de.connect2x.trixnity.core.model.events.m.room/RoomMessageEvent
                 final const val TYPE // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Video.Companion.TYPE|{}TYPE[0]
                     final fun <get-TYPE>(): kotlin/String // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Video.Companion.TYPE.<get-TYPE>|<get-TYPE>(){}[0]
 
+                final val $childSerializers // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Video.Companion.$childSerializers|{}$childSerializers[0]
+
                 final fun serializer(): kotlinx.serialization/KSerializer<de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Video> // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.FileBased.Video.Companion.serializer|serializer(){}[0]
             }
         }
@@ -2937,7 +2963,7 @@ sealed interface de.connect2x.trixnity.core.model.events.m.room/RoomMessageEvent
 
     sealed interface TextBased : de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent { // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased|null[0]
         final class Emote : de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased { // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Emote|null[0]
-            constructor <init>(kotlin/String, kotlin/String? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m/RelatesTo? = ..., de.connect2x.trixnity.core.model.events.m/Mentions? = ..., kotlin/String? = ...) // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Emote.<init>|<init>(kotlin.String;kotlin.String?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.RelatesTo?;de.connect2x.trixnity.core.model.events.m.Mentions?;kotlin.String?){}[0]
+            constructor <init>(kotlin/String, kotlin/String? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m/RelatesTo? = ..., de.connect2x.trixnity.core.model.events.m/Mentions? = ..., kotlin.collections/List<de.connect2x.trixnity.core.model.events.m/UrlPreview>? = ..., kotlin/String? = ...) // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Emote.<init>|<init>(kotlin.String;kotlin.String?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.RelatesTo?;de.connect2x.trixnity.core.model.events.m.Mentions?;kotlin.collections.List<de.connect2x.trixnity.core.model.events.m.UrlPreview>?;kotlin.String?){}[0]
 
             final val body // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Emote.body|{}body[0]
                 final fun <get-body>(): kotlin/String // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Emote.body.<get-body>|<get-body>(){}[0]
@@ -2953,14 +2979,17 @@ sealed interface de.connect2x.trixnity.core.model.events.m.room/RoomMessageEvent
                 final fun <get-relatesTo>(): de.connect2x.trixnity.core.model.events.m/RelatesTo? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Emote.relatesTo.<get-relatesTo>|<get-relatesTo>(){}[0]
             final val type // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Emote.type|{}type[0]
                 final fun <get-type>(): kotlin/String // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Emote.type.<get-type>|<get-type>(){}[0]
+            final val urlPreviews // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Emote.urlPreviews|{}urlPreviews[0]
+                final fun <get-urlPreviews>(): kotlin.collections/List<de.connect2x.trixnity.core.model.events.m/UrlPreview>? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Emote.urlPreviews.<get-urlPreviews>|<get-urlPreviews>(){}[0]
 
             final fun component1(): kotlin/String // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Emote.component1|component1(){}[0]
             final fun component2(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Emote.component2|component2(){}[0]
             final fun component3(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Emote.component3|component3(){}[0]
             final fun component4(): de.connect2x.trixnity.core.model.events.m/RelatesTo? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Emote.component4|component4(){}[0]
             final fun component5(): de.connect2x.trixnity.core.model.events.m/Mentions? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Emote.component5|component5(){}[0]
-            final fun component6(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Emote.component6|component6(){}[0]
-            final fun copy(kotlin/String = ..., kotlin/String? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m/RelatesTo? = ..., de.connect2x.trixnity.core.model.events.m/Mentions? = ..., kotlin/String? = ...): de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Emote // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Emote.copy|copy(kotlin.String;kotlin.String?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.RelatesTo?;de.connect2x.trixnity.core.model.events.m.Mentions?;kotlin.String?){}[0]
+            final fun component6(): kotlin.collections/List<de.connect2x.trixnity.core.model.events.m/UrlPreview>? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Emote.component6|component6(){}[0]
+            final fun component7(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Emote.component7|component7(){}[0]
+            final fun copy(kotlin/String = ..., kotlin/String? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m/RelatesTo? = ..., de.connect2x.trixnity.core.model.events.m/Mentions? = ..., kotlin.collections/List<de.connect2x.trixnity.core.model.events.m/UrlPreview>? = ..., kotlin/String? = ...): de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Emote // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Emote.copy|copy(kotlin.String;kotlin.String?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.RelatesTo?;de.connect2x.trixnity.core.model.events.m.Mentions?;kotlin.collections.List<de.connect2x.trixnity.core.model.events.m.UrlPreview>?;kotlin.String?){}[0]
             final fun copyWith(de.connect2x.trixnity.core.model.events.m/RelatesTo?): de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Emote // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Emote.copyWith|copyWith(de.connect2x.trixnity.core.model.events.m.RelatesTo?){}[0]
             final fun equals(kotlin/Any?): kotlin/Boolean // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Emote.equals|equals(kotlin.Any?){}[0]
             final fun hashCode(): kotlin/Int // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Emote.hashCode|hashCode(){}[0]
@@ -2979,12 +3008,14 @@ sealed interface de.connect2x.trixnity.core.model.events.m.room/RoomMessageEvent
                 final const val TYPE // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Emote.Companion.TYPE|{}TYPE[0]
                     final fun <get-TYPE>(): kotlin/String // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Emote.Companion.TYPE.<get-TYPE>|<get-TYPE>(){}[0]
 
+                final val $childSerializers // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Emote.Companion.$childSerializers|{}$childSerializers[0]
+
                 final fun serializer(): kotlinx.serialization/KSerializer<de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Emote> // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Emote.Companion.serializer|serializer(){}[0]
             }
         }
 
         final class Notice : de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased { // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Notice|null[0]
-            constructor <init>(kotlin/String, kotlin/String? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m/RelatesTo? = ..., de.connect2x.trixnity.core.model.events.m/Mentions? = ..., kotlin/String? = ...) // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Notice.<init>|<init>(kotlin.String;kotlin.String?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.RelatesTo?;de.connect2x.trixnity.core.model.events.m.Mentions?;kotlin.String?){}[0]
+            constructor <init>(kotlin/String, kotlin/String? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m/RelatesTo? = ..., de.connect2x.trixnity.core.model.events.m/Mentions? = ..., kotlin.collections/List<de.connect2x.trixnity.core.model.events.m/UrlPreview>? = ..., kotlin/String? = ...) // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Notice.<init>|<init>(kotlin.String;kotlin.String?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.RelatesTo?;de.connect2x.trixnity.core.model.events.m.Mentions?;kotlin.collections.List<de.connect2x.trixnity.core.model.events.m.UrlPreview>?;kotlin.String?){}[0]
 
             final val body // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Notice.body|{}body[0]
                 final fun <get-body>(): kotlin/String // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Notice.body.<get-body>|<get-body>(){}[0]
@@ -3000,14 +3031,17 @@ sealed interface de.connect2x.trixnity.core.model.events.m.room/RoomMessageEvent
                 final fun <get-relatesTo>(): de.connect2x.trixnity.core.model.events.m/RelatesTo? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Notice.relatesTo.<get-relatesTo>|<get-relatesTo>(){}[0]
             final val type // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Notice.type|{}type[0]
                 final fun <get-type>(): kotlin/String // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Notice.type.<get-type>|<get-type>(){}[0]
+            final val urlPreviews // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Notice.urlPreviews|{}urlPreviews[0]
+                final fun <get-urlPreviews>(): kotlin.collections/List<de.connect2x.trixnity.core.model.events.m/UrlPreview>? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Notice.urlPreviews.<get-urlPreviews>|<get-urlPreviews>(){}[0]
 
             final fun component1(): kotlin/String // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Notice.component1|component1(){}[0]
             final fun component2(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Notice.component2|component2(){}[0]
             final fun component3(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Notice.component3|component3(){}[0]
             final fun component4(): de.connect2x.trixnity.core.model.events.m/RelatesTo? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Notice.component4|component4(){}[0]
             final fun component5(): de.connect2x.trixnity.core.model.events.m/Mentions? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Notice.component5|component5(){}[0]
-            final fun component6(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Notice.component6|component6(){}[0]
-            final fun copy(kotlin/String = ..., kotlin/String? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m/RelatesTo? = ..., de.connect2x.trixnity.core.model.events.m/Mentions? = ..., kotlin/String? = ...): de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Notice // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Notice.copy|copy(kotlin.String;kotlin.String?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.RelatesTo?;de.connect2x.trixnity.core.model.events.m.Mentions?;kotlin.String?){}[0]
+            final fun component6(): kotlin.collections/List<de.connect2x.trixnity.core.model.events.m/UrlPreview>? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Notice.component6|component6(){}[0]
+            final fun component7(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Notice.component7|component7(){}[0]
+            final fun copy(kotlin/String = ..., kotlin/String? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m/RelatesTo? = ..., de.connect2x.trixnity.core.model.events.m/Mentions? = ..., kotlin.collections/List<de.connect2x.trixnity.core.model.events.m/UrlPreview>? = ..., kotlin/String? = ...): de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Notice // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Notice.copy|copy(kotlin.String;kotlin.String?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.RelatesTo?;de.connect2x.trixnity.core.model.events.m.Mentions?;kotlin.collections.List<de.connect2x.trixnity.core.model.events.m.UrlPreview>?;kotlin.String?){}[0]
             final fun copyWith(de.connect2x.trixnity.core.model.events.m/RelatesTo?): de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Notice // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Notice.copyWith|copyWith(de.connect2x.trixnity.core.model.events.m.RelatesTo?){}[0]
             final fun equals(kotlin/Any?): kotlin/Boolean // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Notice.equals|equals(kotlin.Any?){}[0]
             final fun hashCode(): kotlin/Int // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Notice.hashCode|hashCode(){}[0]
@@ -3026,12 +3060,14 @@ sealed interface de.connect2x.trixnity.core.model.events.m.room/RoomMessageEvent
                 final const val TYPE // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Notice.Companion.TYPE|{}TYPE[0]
                     final fun <get-TYPE>(): kotlin/String // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Notice.Companion.TYPE.<get-TYPE>|<get-TYPE>(){}[0]
 
+                final val $childSerializers // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Notice.Companion.$childSerializers|{}$childSerializers[0]
+
                 final fun serializer(): kotlinx.serialization/KSerializer<de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Notice> // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Notice.Companion.serializer|serializer(){}[0]
             }
         }
 
         final class Text : de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased { // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Text|null[0]
-            constructor <init>(kotlin/String, kotlin/String? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m/RelatesTo? = ..., de.connect2x.trixnity.core.model.events.m/Mentions? = ..., kotlin/String? = ...) // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Text.<init>|<init>(kotlin.String;kotlin.String?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.RelatesTo?;de.connect2x.trixnity.core.model.events.m.Mentions?;kotlin.String?){}[0]
+            constructor <init>(kotlin/String, kotlin/String? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m/RelatesTo? = ..., de.connect2x.trixnity.core.model.events.m/Mentions? = ..., kotlin.collections/List<de.connect2x.trixnity.core.model.events.m/UrlPreview>? = ..., kotlin/String? = ...) // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Text.<init>|<init>(kotlin.String;kotlin.String?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.RelatesTo?;de.connect2x.trixnity.core.model.events.m.Mentions?;kotlin.collections.List<de.connect2x.trixnity.core.model.events.m.UrlPreview>?;kotlin.String?){}[0]
 
             final val body // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Text.body|{}body[0]
                 final fun <get-body>(): kotlin/String // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Text.body.<get-body>|<get-body>(){}[0]
@@ -3047,14 +3083,17 @@ sealed interface de.connect2x.trixnity.core.model.events.m.room/RoomMessageEvent
                 final fun <get-relatesTo>(): de.connect2x.trixnity.core.model.events.m/RelatesTo? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Text.relatesTo.<get-relatesTo>|<get-relatesTo>(){}[0]
             final val type // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Text.type|{}type[0]
                 final fun <get-type>(): kotlin/String // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Text.type.<get-type>|<get-type>(){}[0]
+            final val urlPreviews // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Text.urlPreviews|{}urlPreviews[0]
+                final fun <get-urlPreviews>(): kotlin.collections/List<de.connect2x.trixnity.core.model.events.m/UrlPreview>? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Text.urlPreviews.<get-urlPreviews>|<get-urlPreviews>(){}[0]
 
             final fun component1(): kotlin/String // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Text.component1|component1(){}[0]
             final fun component2(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Text.component2|component2(){}[0]
             final fun component3(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Text.component3|component3(){}[0]
             final fun component4(): de.connect2x.trixnity.core.model.events.m/RelatesTo? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Text.component4|component4(){}[0]
             final fun component5(): de.connect2x.trixnity.core.model.events.m/Mentions? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Text.component5|component5(){}[0]
-            final fun component6(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Text.component6|component6(){}[0]
-            final fun copy(kotlin/String = ..., kotlin/String? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m/RelatesTo? = ..., de.connect2x.trixnity.core.model.events.m/Mentions? = ..., kotlin/String? = ...): de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Text // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Text.copy|copy(kotlin.String;kotlin.String?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.RelatesTo?;de.connect2x.trixnity.core.model.events.m.Mentions?;kotlin.String?){}[0]
+            final fun component6(): kotlin.collections/List<de.connect2x.trixnity.core.model.events.m/UrlPreview>? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Text.component6|component6(){}[0]
+            final fun component7(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Text.component7|component7(){}[0]
+            final fun copy(kotlin/String = ..., kotlin/String? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m/RelatesTo? = ..., de.connect2x.trixnity.core.model.events.m/Mentions? = ..., kotlin.collections/List<de.connect2x.trixnity.core.model.events.m/UrlPreview>? = ..., kotlin/String? = ...): de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Text // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Text.copy|copy(kotlin.String;kotlin.String?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.RelatesTo?;de.connect2x.trixnity.core.model.events.m.Mentions?;kotlin.collections.List<de.connect2x.trixnity.core.model.events.m.UrlPreview>?;kotlin.String?){}[0]
             final fun copyWith(de.connect2x.trixnity.core.model.events.m/RelatesTo?): de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Text // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Text.copyWith|copyWith(de.connect2x.trixnity.core.model.events.m.RelatesTo?){}[0]
             final fun equals(kotlin/Any?): kotlin/Boolean // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Text.equals|equals(kotlin.Any?){}[0]
             final fun hashCode(): kotlin/Int // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Text.hashCode|hashCode(){}[0]
@@ -3073,13 +3112,15 @@ sealed interface de.connect2x.trixnity.core.model.events.m.room/RoomMessageEvent
                 final const val TYPE // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Text.Companion.TYPE|{}TYPE[0]
                     final fun <get-TYPE>(): kotlin/String // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Text.Companion.TYPE.<get-TYPE>|<get-TYPE>(){}[0]
 
+                final val $childSerializers // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Text.Companion.$childSerializers|{}$childSerializers[0]
+
                 final fun serializer(): kotlinx.serialization/KSerializer<de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Text> // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.TextBased.Text.Companion.serializer|serializer(){}[0]
             }
         }
     }
 
     final class Location : de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent { // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Location|null[0]
-        constructor <init>(kotlin/String, kotlin/String, de.connect2x.trixnity.core.model.events.m/RelatesTo? = ..., de.connect2x.trixnity.core.model.events.m/Mentions? = ..., kotlin/String? = ...) // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Location.<init>|<init>(kotlin.String;kotlin.String;de.connect2x.trixnity.core.model.events.m.RelatesTo?;de.connect2x.trixnity.core.model.events.m.Mentions?;kotlin.String?){}[0]
+        constructor <init>(kotlin/String, kotlin/String, de.connect2x.trixnity.core.model.events.m/RelatesTo? = ..., de.connect2x.trixnity.core.model.events.m/Mentions? = ..., kotlin.collections/List<de.connect2x.trixnity.core.model.events.m/UrlPreview>? = ..., kotlin/String? = ...) // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Location.<init>|<init>(kotlin.String;kotlin.String;de.connect2x.trixnity.core.model.events.m.RelatesTo?;de.connect2x.trixnity.core.model.events.m.Mentions?;kotlin.collections.List<de.connect2x.trixnity.core.model.events.m.UrlPreview>?;kotlin.String?){}[0]
 
         final val body // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Location.body|{}body[0]
             final fun <get-body>(): kotlin/String // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Location.body.<get-body>|<get-body>(){}[0]
@@ -3097,13 +3138,16 @@ sealed interface de.connect2x.trixnity.core.model.events.m.room/RoomMessageEvent
             final fun <get-relatesTo>(): de.connect2x.trixnity.core.model.events.m/RelatesTo? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Location.relatesTo.<get-relatesTo>|<get-relatesTo>(){}[0]
         final val type // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Location.type|{}type[0]
             final fun <get-type>(): kotlin/String // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Location.type.<get-type>|<get-type>(){}[0]
+        final val urlPreviews // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Location.urlPreviews|{}urlPreviews[0]
+            final fun <get-urlPreviews>(): kotlin.collections/List<de.connect2x.trixnity.core.model.events.m/UrlPreview>? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Location.urlPreviews.<get-urlPreviews>|<get-urlPreviews>(){}[0]
 
         final fun component1(): kotlin/String // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Location.component1|component1(){}[0]
         final fun component2(): kotlin/String // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Location.component2|component2(){}[0]
         final fun component3(): de.connect2x.trixnity.core.model.events.m/RelatesTo? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Location.component3|component3(){}[0]
         final fun component4(): de.connect2x.trixnity.core.model.events.m/Mentions? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Location.component4|component4(){}[0]
-        final fun component5(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Location.component5|component5(){}[0]
-        final fun copy(kotlin/String = ..., kotlin/String = ..., de.connect2x.trixnity.core.model.events.m/RelatesTo? = ..., de.connect2x.trixnity.core.model.events.m/Mentions? = ..., kotlin/String? = ...): de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Location // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Location.copy|copy(kotlin.String;kotlin.String;de.connect2x.trixnity.core.model.events.m.RelatesTo?;de.connect2x.trixnity.core.model.events.m.Mentions?;kotlin.String?){}[0]
+        final fun component5(): kotlin.collections/List<de.connect2x.trixnity.core.model.events.m/UrlPreview>? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Location.component5|component5(){}[0]
+        final fun component6(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Location.component6|component6(){}[0]
+        final fun copy(kotlin/String = ..., kotlin/String = ..., de.connect2x.trixnity.core.model.events.m/RelatesTo? = ..., de.connect2x.trixnity.core.model.events.m/Mentions? = ..., kotlin.collections/List<de.connect2x.trixnity.core.model.events.m/UrlPreview>? = ..., kotlin/String? = ...): de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Location // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Location.copy|copy(kotlin.String;kotlin.String;de.connect2x.trixnity.core.model.events.m.RelatesTo?;de.connect2x.trixnity.core.model.events.m.Mentions?;kotlin.collections.List<de.connect2x.trixnity.core.model.events.m.UrlPreview>?;kotlin.String?){}[0]
         final fun copyWith(de.connect2x.trixnity.core.model.events.m/RelatesTo?): de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Location // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Location.copyWith|copyWith(de.connect2x.trixnity.core.model.events.m.RelatesTo?){}[0]
         final fun equals(kotlin/Any?): kotlin/Boolean // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Location.equals|equals(kotlin.Any?){}[0]
         final fun hashCode(): kotlin/Int // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Location.hashCode|hashCode(){}[0]
@@ -3122,12 +3166,14 @@ sealed interface de.connect2x.trixnity.core.model.events.m.room/RoomMessageEvent
             final const val TYPE // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Location.Companion.TYPE|{}TYPE[0]
                 final fun <get-TYPE>(): kotlin/String // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Location.Companion.TYPE.<get-TYPE>|<get-TYPE>(){}[0]
 
+            final val $childSerializers // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Location.Companion.$childSerializers|{}$childSerializers[0]
+
             final fun serializer(): kotlinx.serialization/KSerializer<de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Location> // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Location.Companion.serializer|serializer(){}[0]
         }
     }
 
     final class Unknown : de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent { // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Unknown|null[0]
-        constructor <init>(kotlin/String, kotlin/String, kotlinx.serialization.json/JsonObject, kotlin/String? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m/RelatesTo? = ..., de.connect2x.trixnity.core.model.events.m/Mentions? = ..., kotlin/String? = ...) // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Unknown.<init>|<init>(kotlin.String;kotlin.String;kotlinx.serialization.json.JsonObject;kotlin.String?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.RelatesTo?;de.connect2x.trixnity.core.model.events.m.Mentions?;kotlin.String?){}[0]
+        constructor <init>(kotlin/String, kotlin/String, kotlinx.serialization.json/JsonObject, kotlin/String? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m/RelatesTo? = ..., de.connect2x.trixnity.core.model.events.m/Mentions? = ..., kotlin/String? = ..., kotlin.collections/List<de.connect2x.trixnity.core.model.events.m/UrlPreview>? = ...) // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Unknown.<init>|<init>(kotlin.String;kotlin.String;kotlinx.serialization.json.JsonObject;kotlin.String?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.RelatesTo?;de.connect2x.trixnity.core.model.events.m.Mentions?;kotlin.String?;kotlin.collections.List<de.connect2x.trixnity.core.model.events.m.UrlPreview>?){}[0]
 
         final val body // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Unknown.body|{}body[0]
             final fun <get-body>(): kotlin/String // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Unknown.body.<get-body>|<get-body>(){}[0]
@@ -3145,6 +3191,8 @@ sealed interface de.connect2x.trixnity.core.model.events.m.room/RoomMessageEvent
             final fun <get-relatesTo>(): de.connect2x.trixnity.core.model.events.m/RelatesTo? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Unknown.relatesTo.<get-relatesTo>|<get-relatesTo>(){}[0]
         final val type // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Unknown.type|{}type[0]
             final fun <get-type>(): kotlin/String // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Unknown.type.<get-type>|<get-type>(){}[0]
+        final val urlPreviews // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Unknown.urlPreviews|{}urlPreviews[0]
+            final fun <get-urlPreviews>(): kotlin.collections/List<de.connect2x.trixnity.core.model.events.m/UrlPreview>? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Unknown.urlPreviews.<get-urlPreviews>|<get-urlPreviews>(){}[0]
 
         final fun component1(): kotlin/String // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Unknown.component1|component1(){}[0]
         final fun component2(): kotlin/String // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Unknown.component2|component2(){}[0]
@@ -3154,7 +3202,8 @@ sealed interface de.connect2x.trixnity.core.model.events.m.room/RoomMessageEvent
         final fun component6(): de.connect2x.trixnity.core.model.events.m/RelatesTo? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Unknown.component6|component6(){}[0]
         final fun component7(): de.connect2x.trixnity.core.model.events.m/Mentions? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Unknown.component7|component7(){}[0]
         final fun component8(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Unknown.component8|component8(){}[0]
-        final fun copy(kotlin/String = ..., kotlin/String = ..., kotlinx.serialization.json/JsonObject = ..., kotlin/String? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m/RelatesTo? = ..., de.connect2x.trixnity.core.model.events.m/Mentions? = ..., kotlin/String? = ...): de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Unknown // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Unknown.copy|copy(kotlin.String;kotlin.String;kotlinx.serialization.json.JsonObject;kotlin.String?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.RelatesTo?;de.connect2x.trixnity.core.model.events.m.Mentions?;kotlin.String?){}[0]
+        final fun component9(): kotlin.collections/List<de.connect2x.trixnity.core.model.events.m/UrlPreview>? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Unknown.component9|component9(){}[0]
+        final fun copy(kotlin/String = ..., kotlin/String = ..., kotlinx.serialization.json/JsonObject = ..., kotlin/String? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m/RelatesTo? = ..., de.connect2x.trixnity.core.model.events.m/Mentions? = ..., kotlin/String? = ..., kotlin.collections/List<de.connect2x.trixnity.core.model.events.m/UrlPreview>? = ...): de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Unknown // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Unknown.copy|copy(kotlin.String;kotlin.String;kotlinx.serialization.json.JsonObject;kotlin.String?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.RelatesTo?;de.connect2x.trixnity.core.model.events.m.Mentions?;kotlin.String?;kotlin.collections.List<de.connect2x.trixnity.core.model.events.m.UrlPreview>?){}[0]
         final fun copyWith(de.connect2x.trixnity.core.model.events.m/RelatesTo?): de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Unknown // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Unknown.copyWith|copyWith(de.connect2x.trixnity.core.model.events.m.RelatesTo?){}[0]
         final fun equals(kotlin/Any?): kotlin/Boolean // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Unknown.equals|equals(kotlin.Any?){}[0]
         final fun hashCode(): kotlin/Int // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.Unknown.hashCode|hashCode(){}[0]
@@ -3162,7 +3211,7 @@ sealed interface de.connect2x.trixnity.core.model.events.m.room/RoomMessageEvent
     }
 
     final class VerificationRequest : de.connect2x.trixnity.core.model.events.m.key.verification/VerificationRequest, de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent { // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.VerificationRequest|null[0]
-        constructor <init>(kotlin/String, de.connect2x.trixnity.core.model/UserId, kotlin.collections/Set<de.connect2x.trixnity.core.model.events.m.key.verification/VerificationMethod>, kotlin/String = ..., kotlin/String? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m/RelatesTo? = ..., de.connect2x.trixnity.core.model.events.m/Mentions? = ..., kotlin/String? = ...) // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.VerificationRequest.<init>|<init>(kotlin.String;de.connect2x.trixnity.core.model.UserId;kotlin.collections.Set<de.connect2x.trixnity.core.model.events.m.key.verification.VerificationMethod>;kotlin.String;kotlin.String?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.RelatesTo?;de.connect2x.trixnity.core.model.events.m.Mentions?;kotlin.String?){}[0]
+        constructor <init>(kotlin/String, de.connect2x.trixnity.core.model/UserId, kotlin.collections/Set<de.connect2x.trixnity.core.model.events.m.key.verification/VerificationMethod>, kotlin/String = ..., kotlin/String? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m/RelatesTo? = ..., de.connect2x.trixnity.core.model.events.m/Mentions? = ..., kotlin.collections/List<de.connect2x.trixnity.core.model.events.m/UrlPreview>? = ..., kotlin/String? = ...) // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.VerificationRequest.<init>|<init>(kotlin.String;de.connect2x.trixnity.core.model.UserId;kotlin.collections.Set<de.connect2x.trixnity.core.model.events.m.key.verification.VerificationMethod>;kotlin.String;kotlin.String?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.RelatesTo?;de.connect2x.trixnity.core.model.events.m.Mentions?;kotlin.collections.List<de.connect2x.trixnity.core.model.events.m.UrlPreview>?;kotlin.String?){}[0]
 
         final val body // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.VerificationRequest.body|{}body[0]
             final fun <get-body>(): kotlin/String // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.VerificationRequest.body.<get-body>|<get-body>(){}[0]
@@ -3184,8 +3233,11 @@ sealed interface de.connect2x.trixnity.core.model.events.m.room/RoomMessageEvent
             final fun <get-to>(): de.connect2x.trixnity.core.model/UserId // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.VerificationRequest.to.<get-to>|<get-to>(){}[0]
         final val type // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.VerificationRequest.type|{}type[0]
             final fun <get-type>(): kotlin/String // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.VerificationRequest.type.<get-type>|<get-type>(){}[0]
+        final val urlPreviews // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.VerificationRequest.urlPreviews|{}urlPreviews[0]
+            final fun <get-urlPreviews>(): kotlin.collections/List<de.connect2x.trixnity.core.model.events.m/UrlPreview>? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.VerificationRequest.urlPreviews.<get-urlPreviews>|<get-urlPreviews>(){}[0]
 
         final fun component1(): kotlin/String // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.VerificationRequest.component1|component1(){}[0]
+        final fun component10(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.VerificationRequest.component10|component10(){}[0]
         final fun component2(): de.connect2x.trixnity.core.model/UserId // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.VerificationRequest.component2|component2(){}[0]
         final fun component3(): kotlin.collections/Set<de.connect2x.trixnity.core.model.events.m.key.verification/VerificationMethod> // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.VerificationRequest.component3|component3(){}[0]
         final fun component4(): kotlin/String // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.VerificationRequest.component4|component4(){}[0]
@@ -3193,8 +3245,8 @@ sealed interface de.connect2x.trixnity.core.model.events.m.room/RoomMessageEvent
         final fun component6(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.VerificationRequest.component6|component6(){}[0]
         final fun component7(): de.connect2x.trixnity.core.model.events.m/RelatesTo? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.VerificationRequest.component7|component7(){}[0]
         final fun component8(): de.connect2x.trixnity.core.model.events.m/Mentions? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.VerificationRequest.component8|component8(){}[0]
-        final fun component9(): kotlin/String? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.VerificationRequest.component9|component9(){}[0]
-        final fun copy(kotlin/String = ..., de.connect2x.trixnity.core.model/UserId = ..., kotlin.collections/Set<de.connect2x.trixnity.core.model.events.m.key.verification/VerificationMethod> = ..., kotlin/String = ..., kotlin/String? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m/RelatesTo? = ..., de.connect2x.trixnity.core.model.events.m/Mentions? = ..., kotlin/String? = ...): de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.VerificationRequest // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.VerificationRequest.copy|copy(kotlin.String;de.connect2x.trixnity.core.model.UserId;kotlin.collections.Set<de.connect2x.trixnity.core.model.events.m.key.verification.VerificationMethod>;kotlin.String;kotlin.String?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.RelatesTo?;de.connect2x.trixnity.core.model.events.m.Mentions?;kotlin.String?){}[0]
+        final fun component9(): kotlin.collections/List<de.connect2x.trixnity.core.model.events.m/UrlPreview>? // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.VerificationRequest.component9|component9(){}[0]
+        final fun copy(kotlin/String = ..., de.connect2x.trixnity.core.model/UserId = ..., kotlin.collections/Set<de.connect2x.trixnity.core.model.events.m.key.verification/VerificationMethod> = ..., kotlin/String = ..., kotlin/String? = ..., kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m/RelatesTo? = ..., de.connect2x.trixnity.core.model.events.m/Mentions? = ..., kotlin.collections/List<de.connect2x.trixnity.core.model.events.m/UrlPreview>? = ..., kotlin/String? = ...): de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.VerificationRequest // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.VerificationRequest.copy|copy(kotlin.String;de.connect2x.trixnity.core.model.UserId;kotlin.collections.Set<de.connect2x.trixnity.core.model.events.m.key.verification.VerificationMethod>;kotlin.String;kotlin.String?;kotlin.String?;de.connect2x.trixnity.core.model.events.m.RelatesTo?;de.connect2x.trixnity.core.model.events.m.Mentions?;kotlin.collections.List<de.connect2x.trixnity.core.model.events.m.UrlPreview>?;kotlin.String?){}[0]
         final fun copyWith(de.connect2x.trixnity.core.model.events.m/RelatesTo?): de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.VerificationRequest // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.VerificationRequest.copyWith|copyWith(de.connect2x.trixnity.core.model.events.m.RelatesTo?){}[0]
         final fun equals(kotlin/Any?): kotlin/Boolean // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.VerificationRequest.equals|equals(kotlin.Any?){}[0]
         final fun hashCode(): kotlin/Int // de.connect2x.trixnity.core.model.events.m.room/RoomMessageEventContent.VerificationRequest.hashCode|hashCode(){}[0]
@@ -10604,6 +10656,73 @@ final class de.connect2x.trixnity.core.model.events.m/TypingEventContent : de.co
     }
 }
 
+final class de.connect2x.trixnity.core.model.events.m/UrlPreview { // de.connect2x.trixnity.core.model.events.m/UrlPreview|null[0]
+    constructor <init>(kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m.room/EncryptedFile? = ..., kotlin/Long? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/Long? = ..., kotlin/Long? = ..., kotlin/String? = ..., kotlin.collections/Map<kotlin/String, kotlinx.serialization.json/JsonElement> = ...) // de.connect2x.trixnity.core.model.events.m/UrlPreview.<init>|<init>(kotlin.String?;de.connect2x.trixnity.core.model.events.m.room.EncryptedFile?;kotlin.Long?;kotlin.String?;kotlin.String?;kotlin.String?;kotlin.String?;kotlin.String?;kotlin.Long?;kotlin.Long?;kotlin.String?;kotlin.collections.Map<kotlin.String,kotlinx.serialization.json.JsonElement>){}[0]
+
+    final val description // de.connect2x.trixnity.core.model.events.m/UrlPreview.description|{}description[0]
+        final fun <get-description>(): kotlin/String? // de.connect2x.trixnity.core.model.events.m/UrlPreview.description.<get-description>|<get-description>(){}[0]
+    final val encryptedFile // de.connect2x.trixnity.core.model.events.m/UrlPreview.encryptedFile|{}encryptedFile[0]
+        final fun <get-encryptedFile>(): de.connect2x.trixnity.core.model.events.m.room/EncryptedFile? // de.connect2x.trixnity.core.model.events.m/UrlPreview.encryptedFile.<get-encryptedFile>|<get-encryptedFile>(){}[0]
+    final val imageBlurhash // de.connect2x.trixnity.core.model.events.m/UrlPreview.imageBlurhash|{}imageBlurhash[0]
+        final fun <get-imageBlurhash>(): kotlin/String? // de.connect2x.trixnity.core.model.events.m/UrlPreview.imageBlurhash.<get-imageBlurhash>|<get-imageBlurhash>(){}[0]
+    final val imageHeight // de.connect2x.trixnity.core.model.events.m/UrlPreview.imageHeight|{}imageHeight[0]
+        final fun <get-imageHeight>(): kotlin/Long? // de.connect2x.trixnity.core.model.events.m/UrlPreview.imageHeight.<get-imageHeight>|<get-imageHeight>(){}[0]
+    final val imageSize // de.connect2x.trixnity.core.model.events.m/UrlPreview.imageSize|{}imageSize[0]
+        final fun <get-imageSize>(): kotlin/Long? // de.connect2x.trixnity.core.model.events.m/UrlPreview.imageSize.<get-imageSize>|<get-imageSize>(){}[0]
+    final val imageType // de.connect2x.trixnity.core.model.events.m/UrlPreview.imageType|{}imageType[0]
+        final fun <get-imageType>(): kotlin/String? // de.connect2x.trixnity.core.model.events.m/UrlPreview.imageType.<get-imageType>|<get-imageType>(){}[0]
+    final val imageUrl // de.connect2x.trixnity.core.model.events.m/UrlPreview.imageUrl|{}imageUrl[0]
+        final fun <get-imageUrl>(): kotlin/String? // de.connect2x.trixnity.core.model.events.m/UrlPreview.imageUrl.<get-imageUrl>|<get-imageUrl>(){}[0]
+    final val imageWidth // de.connect2x.trixnity.core.model.events.m/UrlPreview.imageWidth|{}imageWidth[0]
+        final fun <get-imageWidth>(): kotlin/Long? // de.connect2x.trixnity.core.model.events.m/UrlPreview.imageWidth.<get-imageWidth>|<get-imageWidth>(){}[0]
+    final val matchedUrl // de.connect2x.trixnity.core.model.events.m/UrlPreview.matchedUrl|{}matchedUrl[0]
+        final fun <get-matchedUrl>(): kotlin/String? // de.connect2x.trixnity.core.model.events.m/UrlPreview.matchedUrl.<get-matchedUrl>|<get-matchedUrl>(){}[0]
+    final val others // de.connect2x.trixnity.core.model.events.m/UrlPreview.others|{}others[0]
+        final fun <get-others>(): kotlin.collections/Map<kotlin/String, kotlinx.serialization.json/JsonElement> // de.connect2x.trixnity.core.model.events.m/UrlPreview.others.<get-others>|<get-others>(){}[0]
+    final val title // de.connect2x.trixnity.core.model.events.m/UrlPreview.title|{}title[0]
+        final fun <get-title>(): kotlin/String? // de.connect2x.trixnity.core.model.events.m/UrlPreview.title.<get-title>|<get-title>(){}[0]
+    final val url // de.connect2x.trixnity.core.model.events.m/UrlPreview.url|{}url[0]
+        final fun <get-url>(): kotlin/String? // de.connect2x.trixnity.core.model.events.m/UrlPreview.url.<get-url>|<get-url>(){}[0]
+
+    final fun component1(): kotlin/String? // de.connect2x.trixnity.core.model.events.m/UrlPreview.component1|component1(){}[0]
+    final fun component10(): kotlin/Long? // de.connect2x.trixnity.core.model.events.m/UrlPreview.component10|component10(){}[0]
+    final fun component11(): kotlin/String? // de.connect2x.trixnity.core.model.events.m/UrlPreview.component11|component11(){}[0]
+    final fun component12(): kotlin.collections/Map<kotlin/String, kotlinx.serialization.json/JsonElement> // de.connect2x.trixnity.core.model.events.m/UrlPreview.component12|component12(){}[0]
+    final fun component2(): de.connect2x.trixnity.core.model.events.m.room/EncryptedFile? // de.connect2x.trixnity.core.model.events.m/UrlPreview.component2|component2(){}[0]
+    final fun component3(): kotlin/Long? // de.connect2x.trixnity.core.model.events.m/UrlPreview.component3|component3(){}[0]
+    final fun component4(): kotlin/String? // de.connect2x.trixnity.core.model.events.m/UrlPreview.component4|component4(){}[0]
+    final fun component5(): kotlin/String? // de.connect2x.trixnity.core.model.events.m/UrlPreview.component5|component5(){}[0]
+    final fun component6(): kotlin/String? // de.connect2x.trixnity.core.model.events.m/UrlPreview.component6|component6(){}[0]
+    final fun component7(): kotlin/String? // de.connect2x.trixnity.core.model.events.m/UrlPreview.component7|component7(){}[0]
+    final fun component8(): kotlin/String? // de.connect2x.trixnity.core.model.events.m/UrlPreview.component8|component8(){}[0]
+    final fun component9(): kotlin/Long? // de.connect2x.trixnity.core.model.events.m/UrlPreview.component9|component9(){}[0]
+    final fun copy(kotlin/String? = ..., de.connect2x.trixnity.core.model.events.m.room/EncryptedFile? = ..., kotlin/Long? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/Long? = ..., kotlin/Long? = ..., kotlin/String? = ..., kotlin.collections/Map<kotlin/String, kotlinx.serialization.json/JsonElement> = ...): de.connect2x.trixnity.core.model.events.m/UrlPreview // de.connect2x.trixnity.core.model.events.m/UrlPreview.copy|copy(kotlin.String?;de.connect2x.trixnity.core.model.events.m.room.EncryptedFile?;kotlin.Long?;kotlin.String?;kotlin.String?;kotlin.String?;kotlin.String?;kotlin.String?;kotlin.Long?;kotlin.Long?;kotlin.String?;kotlin.collections.Map<kotlin.String,kotlinx.serialization.json.JsonElement>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // de.connect2x.trixnity.core.model.events.m/UrlPreview.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // de.connect2x.trixnity.core.model.events.m/UrlPreview.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // de.connect2x.trixnity.core.model.events.m/UrlPreview.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<de.connect2x.trixnity.core.model.events.m/UrlPreview> { // de.connect2x.trixnity.core.model.events.m/UrlPreview.$serializer|null[0]
+        final val descriptor // de.connect2x.trixnity.core.model.events.m/UrlPreview.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // de.connect2x.trixnity.core.model.events.m/UrlPreview.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // de.connect2x.trixnity.core.model.events.m/UrlPreview.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): de.connect2x.trixnity.core.model.events.m/UrlPreview // de.connect2x.trixnity.core.model.events.m/UrlPreview.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, de.connect2x.trixnity.core.model.events.m/UrlPreview) // de.connect2x.trixnity.core.model.events.m/UrlPreview.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;de.connect2x.trixnity.core.model.events.m.UrlPreview){}[0]
+    }
+
+    final object Companion { // de.connect2x.trixnity.core.model.events.m/UrlPreview.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<de.connect2x.trixnity.core.model.events.m/UrlPreview> // de.connect2x.trixnity.core.model.events.m/UrlPreview.Companion.serializer|serializer(){}[0]
+    }
+
+    final object Serializer : kotlinx.serialization/KSerializer<de.connect2x.trixnity.core.model.events.m/UrlPreview> { // de.connect2x.trixnity.core.model.events.m/UrlPreview.Serializer|null[0]
+        final val descriptor // de.connect2x.trixnity.core.model.events.m/UrlPreview.Serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // de.connect2x.trixnity.core.model.events.m/UrlPreview.Serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): de.connect2x.trixnity.core.model.events.m/UrlPreview // de.connect2x.trixnity.core.model.events.m/UrlPreview.Serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, de.connect2x.trixnity.core.model.events.m/UrlPreview) // de.connect2x.trixnity.core.model.events.m/UrlPreview.Serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;de.connect2x.trixnity.core.model.events.m.UrlPreview){}[0]
+    }
+}
+
 final class de.connect2x.trixnity.core.model.events/EventType { // de.connect2x.trixnity.core.model.events/EventType|null[0]
     constructor <init>(kotlin.reflect/KClass<out de.connect2x.trixnity.core.model.events/EventContent>?, kotlin/String) // de.connect2x.trixnity.core.model.events/EventType.<init>|<init>(kotlin.reflect.KClass<out|de.connect2x.trixnity.core.model.events.EventContent>?;kotlin.String){}[0]
 
@@ -11548,6 +11667,37 @@ final value class de.connect2x.trixnity.core.model.events.block.m/TopicContentBl
 
         final fun serializer(): kotlinx.serialization/KSerializer<de.connect2x.trixnity.core.model.events.block.m/TopicContentBlock> // de.connect2x.trixnity.core.model.events.block.m/TopicContentBlock.Type.serializer|serializer(){}[0]
         final fun toString(): kotlin/String // de.connect2x.trixnity.core.model.events.block.m/TopicContentBlock.Type.toString|toString(){}[0]
+    }
+}
+
+final value class de.connect2x.trixnity.core.model.events.block.m/UrlPreviewsContentBlock : de.connect2x.trixnity.core.model.events.block/EventContentBlock.Mixin { // de.connect2x.trixnity.core.model.events.block.m/UrlPreviewsContentBlock|null[0]
+    constructor <init>(kotlin.collections/List<de.connect2x.trixnity.core.model.events.m/UrlPreview>) // de.connect2x.trixnity.core.model.events.block.m/UrlPreviewsContentBlock.<init>|<init>(kotlin.collections.List<de.connect2x.trixnity.core.model.events.m.UrlPreview>){}[0]
+
+    final val type // de.connect2x.trixnity.core.model.events.block.m/UrlPreviewsContentBlock.type|{}type[0]
+        final fun <get-type>(): de.connect2x.trixnity.core.model.events.block/EventContentBlock.Type<de.connect2x.trixnity.core.model.events.block.m/UrlPreviewsContentBlock> // de.connect2x.trixnity.core.model.events.block.m/UrlPreviewsContentBlock.type.<get-type>|<get-type>(){}[0]
+    final val urlPreviews // de.connect2x.trixnity.core.model.events.block.m/UrlPreviewsContentBlock.urlPreviews|{}urlPreviews[0]
+        final fun <get-urlPreviews>(): kotlin.collections/List<de.connect2x.trixnity.core.model.events.m/UrlPreview> // de.connect2x.trixnity.core.model.events.block.m/UrlPreviewsContentBlock.urlPreviews.<get-urlPreviews>|<get-urlPreviews>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // de.connect2x.trixnity.core.model.events.block.m/UrlPreviewsContentBlock.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // de.connect2x.trixnity.core.model.events.block.m/UrlPreviewsContentBlock.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // de.connect2x.trixnity.core.model.events.block.m/UrlPreviewsContentBlock.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<de.connect2x.trixnity.core.model.events.block.m/UrlPreviewsContentBlock> { // de.connect2x.trixnity.core.model.events.block.m/UrlPreviewsContentBlock.$serializer|null[0]
+        final val descriptor // de.connect2x.trixnity.core.model.events.block.m/UrlPreviewsContentBlock.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // de.connect2x.trixnity.core.model.events.block.m/UrlPreviewsContentBlock.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // de.connect2x.trixnity.core.model.events.block.m/UrlPreviewsContentBlock.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): de.connect2x.trixnity.core.model.events.block.m/UrlPreviewsContentBlock // de.connect2x.trixnity.core.model.events.block.m/UrlPreviewsContentBlock.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, de.connect2x.trixnity.core.model.events.block.m/UrlPreviewsContentBlock) // de.connect2x.trixnity.core.model.events.block.m/UrlPreviewsContentBlock.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;de.connect2x.trixnity.core.model.events.block.m.UrlPreviewsContentBlock){}[0]
+    }
+
+    final object Type : de.connect2x.trixnity.core.model.events.block/EventContentBlock.Type<de.connect2x.trixnity.core.model.events.block.m/UrlPreviewsContentBlock> { // de.connect2x.trixnity.core.model.events.block.m/UrlPreviewsContentBlock.Type|null[0]
+        final val $childSerializers // de.connect2x.trixnity.core.model.events.block.m/UrlPreviewsContentBlock.Type.$childSerializers|{}$childSerializers[0]
+        final val value // de.connect2x.trixnity.core.model.events.block.m/UrlPreviewsContentBlock.Type.value|{}value[0]
+            final fun <get-value>(): kotlin/String // de.connect2x.trixnity.core.model.events.block.m/UrlPreviewsContentBlock.Type.value.<get-value>|<get-value>(){}[0]
+
+        final fun serializer(): kotlinx.serialization/KSerializer<de.connect2x.trixnity.core.model.events.block.m/UrlPreviewsContentBlock> // de.connect2x.trixnity.core.model.events.block.m/UrlPreviewsContentBlock.Type.serializer|serializer(){}[0]
+        final fun toString(): kotlin/String // de.connect2x.trixnity.core.model.events.block.m/UrlPreviewsContentBlock.Type.toString|toString(){}[0]
     }
 }
 

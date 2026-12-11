@@ -5,6 +5,7 @@ import de.connect2x.trixnity.client.mocks.RoomServiceMock
 import de.connect2x.trixnity.client.store.Room
 import de.connect2x.trixnity.client.store.TimelineEvent
 import de.connect2x.trixnity.core.MSC4027
+import de.connect2x.trixnity.core.MSC4095
 import de.connect2x.trixnity.core.model.EventId
 import de.connect2x.trixnity.core.model.RoomId
 import de.connect2x.trixnity.core.model.UserId
@@ -12,6 +13,7 @@ import de.connect2x.trixnity.core.model.events.ClientEvent.RoomEvent.MessageEven
 import de.connect2x.trixnity.core.model.events.m.Mentions
 import de.connect2x.trixnity.core.model.events.m.ReactionEventContent
 import de.connect2x.trixnity.core.model.events.m.RelatesTo
+import de.connect2x.trixnity.core.model.events.m.UrlPreview
 import de.connect2x.trixnity.core.model.events.m.room.*
 import de.connect2x.trixnity.test.utils.TrixnityBaseTest
 import de.connect2x.trixnity.test.utils.runTest
@@ -25,6 +27,7 @@ import kotlin.test.Test
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
 
+@OptIn(MSC4095::class)
 class MessageBuilderTest : TrixnityBaseTest() {
 
     private val ownUserId = UserId("me", "server")
@@ -505,6 +508,66 @@ class MessageBuilderTest : TrixnityBaseTest() {
                 url = null,
                 file = encryptedFile,
                 mentions = Mentions(),
+            )
+    }
+
+    @Test
+    fun `url previews » bundle url previews`() = runTest {
+        val previews = listOf(UrlPreview("https://matrix.org", title = "Matrix.org"))
+        MessageBuilder(encryptedRoom, roomService, mediaService, ownUserId).build {
+            urlPreviews(previews)
+            text(body = "https://matrix.org")
+        } shouldBe
+            RoomMessageEventContent.TextBased.Text("https://matrix.org", mentions = Mentions(), urlPreviews = previews)
+    }
+
+    @Test
+    fun `url previews » whitelist urls without bundling preview data`() = runTest {
+        MessageBuilder(encryptedRoom, roomService, mediaService, ownUserId).build {
+            urlPreviewWhitelist(listOf("https://matrix.org", "https://element.io"))
+            text(body = "https://matrix.org and https://element.io")
+        } shouldBe
+            RoomMessageEventContent.TextBased.Text(
+                "https://matrix.org and https://element.io",
+                mentions = Mentions(),
+                urlPreviews = listOf(UrlPreview("https://matrix.org"), UrlPreview("https://element.io")),
+            )
+    }
+
+    @Test
+    fun `url previews » disable previews`() = runTest {
+        MessageBuilder(encryptedRoom, roomService, mediaService, ownUserId).build {
+            noUrlPreviews()
+            text(body = "https://matrix.org")
+        } shouldBe
+            RoomMessageEventContent.TextBased.Text(
+                "https://matrix.org",
+                mentions = Mentions(),
+                urlPreviews = emptyList(),
+            )
+    }
+
+    @Test
+    fun `url previews » bundle previews in an edited message`() = runTest {
+        val previews = listOf(UrlPreview("https://matrix.org"))
+        MessageBuilder(encryptedRoom, roomService, mediaService, ownUserId).build {
+            replace(timelineEvent(EventId("bla")))
+            urlPreviews(previews)
+            text(body = "https://matrix.org")
+        } shouldBe
+            RoomMessageEventContent.TextBased.Text(
+                "* https://matrix.org",
+                relatesTo =
+                    RelatesTo.Replace(
+                        EventId("bla"),
+                        RoomMessageEventContent.TextBased.Text(
+                            "https://matrix.org",
+                            mentions = Mentions(),
+                            urlPreviews = previews,
+                        ),
+                    ),
+                mentions = Mentions(),
+                urlPreviews = previews,
             )
     }
 

@@ -2,12 +2,14 @@ package de.connect2x.trixnity.core.serialization.events
 
 import de.connect2x.trixnity.core.MSC3644
 import de.connect2x.trixnity.core.MSC3814
+import de.connect2x.trixnity.core.MSC4095
 import de.connect2x.trixnity.core.MSC4143
 import de.connect2x.trixnity.core.MSC4193
 import de.connect2x.trixnity.core.MSC4195
 import de.connect2x.trixnity.core.model.events.block.m.RelatesToContentBlock
 import de.connect2x.trixnity.core.model.events.block.m.TextContentBlock
 import de.connect2x.trixnity.core.model.events.block.m.TopicContentBlock
+import de.connect2x.trixnity.core.model.events.block.m.UrlPreviewsContentBlock
 import de.connect2x.trixnity.core.model.events.m.DehydratedDeviceEventContent
 import de.connect2x.trixnity.core.model.events.m.DirectEventContent
 import de.connect2x.trixnity.core.model.events.m.DummyEventContent
@@ -191,6 +193,7 @@ private val eventContentSerializerMappingsDefault = EventContentSerializerMappin
     blockOf(TextContentBlock)
     blockOf(TopicContentBlock)
     @OptIn(MSC3644::class) blockOf(RelatesToContentBlock)
+    @OptIn(MSC4095::class) blockOf(UrlPreviewsContentBlock)
 }
 
 val EventContentSerializerMappings.Companion.default
