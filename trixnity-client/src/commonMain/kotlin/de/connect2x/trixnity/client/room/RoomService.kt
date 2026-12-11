@@ -941,7 +941,7 @@ class RoomServiceImpl(
                 }
             }
 
-        return currentDrafts.flatMapLatest { it.getOrElse(roomId) { flowOf(null) } }
+        return currentDrafts.flatMapLatest { it.getOrElse(roomId) { flowOf(null) } }.distinctUntilChanged()
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)
