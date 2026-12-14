@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 13,
-    "identityHash": "034d7ccce79ac99545e7778836bd7133",
+    "identityHash": "01140da27b0bfbb87b2f6befd3b13d50",
     "entities": [
       {
         "tableName": "Account",
@@ -741,19 +741,7 @@
             "type",
             "stateKey"
           ]
-        },
-        "indices": [
-          {
-            "name": "index_RoomState_type_stateKey",
-            "unique": false,
-            "columnNames": [
-              "type",
-              "stateKey"
-            ],
-            "orders": [],
-            "createSql": "CREATE INDEX IF NOT EXISTS `index_RoomState_type_stateKey` ON `${TABLE_NAME}` (`type`, `stateKey`)"
-          }
-        ]
+        }
       },
       {
         "tableName": "RoomUser",
@@ -1175,7 +1163,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '034d7ccce79ac99545e7778836bd7133')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '01140da27b0bfbb87b2f6befd3b13d50')"
     ]
   }
 }
