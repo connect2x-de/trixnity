@@ -9,6 +9,20 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ### Added
 
+### Changed
+
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+## 5.13.0
+
+### Added
+
 - Support MSC4095 bundled URL previews
 - Added `UserService.getLastKnownPresence` to observe the latest stored presence report
 - `MediaService.isMediaCached`, `MediaService.isEncryptedMediaCached` and `MediaService.isThumbnailCached` to check
@@ -20,11 +34,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 - Added missing indexes and fixed primary key ordering for exposed and room databases. Room does auto migrations.
   Exposed based databases may need manual migrations!
-- Internal: integration test speedup
-
-### Deprecated
-
-### Removed
+- Integration test speedup
 
 ### Fixed
 
@@ -32,8 +42,6 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - Made the `trixnity-vodozemac-binaries` archive tasks compatible with the configuration cache
 - Re-enabled debug builds of `trixnity-vodozemac-binaries`, which are needed for Android tests
 - Close registered AutoCloseable singletons on explicit MatrixClient shutdown
-
-### Security
 
 ## 5.12.2
 
