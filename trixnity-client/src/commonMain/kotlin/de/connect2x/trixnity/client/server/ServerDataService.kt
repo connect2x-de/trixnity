@@ -67,7 +67,7 @@ class ServerDataService(
                             return@async null
                         api.rtc
                             .getTransports()
-                            .onFailure { log.warn(it) { "failed get server capabilities" } }
+                            .onFailure { log.warn(it) { "failed get server rtc transports" } }
                             .getOrNull()
                     }
                     val newOAuth2ServerMetadataAsync = async {
@@ -90,7 +90,7 @@ class ServerDataService(
                                     capabilities = newCapabilities,
                                     auth = newOAuth2ServerMetadata,
                                     rtcTransports = newRtcTransports,
-                                )
+                                ),
                             )
                         }
                         delay(1.days)
