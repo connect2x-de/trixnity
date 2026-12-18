@@ -90,7 +90,7 @@ class ServerDataService(
                                     capabilities = newCapabilities,
                                     auth = newOAuth2ServerMetadata,
                                     rtcTransports = newRtcTransports,
-                                ),
+                                )
                             )
                         }
                         delay(1.days)
